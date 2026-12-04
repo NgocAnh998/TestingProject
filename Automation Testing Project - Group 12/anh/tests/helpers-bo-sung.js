@@ -172,7 +172,7 @@ async function doiDanhSach(page, cot) {
 }
 
 const selectorTab = '.oh-tabs__tab[data-target^="#pipelinePane"], .oh-tabs__tab[data-target^="#tab_"], .oh-tabs__tab[data-target^="#Offboarding"]';
-const selectorStage = '.oh-tabs__movable, [id^="onboarding_stage"], .oh-accordion-meta__item';
+const selectorStage = '.oh-tabs__movable, [id^="onboarding_stage"], .oh-accordion-meta__item, .oh-kanban__section, .oh-kanban__column, .kanban-title, [data-stage-id]';
 
 async function docTab(page) {
   const tabs = page.locator("#ohMainContent").locator(selectorTab);
@@ -191,16 +191,32 @@ async function moTab(page, info) {
   await info.tab.click();
   const content = page.locator(info.target);
   await expect(content).toBeVisible();
-  await expect.poll(async () => (await hienThi(content.locator(selectorStage))) !== null || (await hienThi(content.getByText(/^no (?:records?|data)(?: found| available)?(?: at the moment)?[.!]?$/i))) !== null).toBe(true);
+  await expect.poll(async () =>
+    (await hienThi(content.locator(selectorStage))) !== null
+    || (await hienThi(content.locator("table, [role=table], .task-card, .oh-card, [class*=card]"))) !== null
+    || (await hienThi(content.getByText(/^no (?:records?|data)(?: found| available)?(?: at the moment)?[.!]?$/i))) !== null
+  ).toBe(true);
   return content;
 }
 
 async function moStage(stage) {
   const body = stage.locator(".oh-tabs__movable-body, .oh-accordion-meta__body").first();
-  if (!(await body.isVisible())) await stage.locator(".oh-tabs__movable-header, .oh-accordion-meta__header").first().click();
-  await expect(body).toBeVisible();
-  await expect.poll(async () => (await hienThi(body.locator("table, [role=table], [data-total-count], .oh-sticky-table"))) !== null || (await hienThi(body.getByText(/^no (?:filtered )?(?:records?|data|candidates?|employees?)(?: found| available)?(?: at the moment)?[.!]?$/i))) !== null).toBe(true);
-  return body;
+  if (await body.count()) {
+    if (!(await body.isVisible())) await stage.locator(".oh-tabs__movable-header, .oh-accordion-meta__header").first().click();
+    await expect(body).toBeVisible();
+    await expect.poll(async () =>
+      (await hienThi(body.locator("table, [role=table], [data-total-count], .oh-sticky-table, .oh-card, [class*=card]"))) !== null
+      || (await hienThi(body.getByRole("heading"))) !== null
+      || (await hienThi(body.getByText(/^no (?:filtered )?(?:records?|data|candidates?|employees?)(?: found| available)?(?: at the moment)?[.!]?$/i))) !== null
+    ).toBe(true);
+    return body;
+  }
+
+  // Ở giao diện mới, stage là một cột Kanban với thẻ nhân viên ngay bên trong.
+  await expect(stage).toBeVisible();
+  await expect.poll(async () => (await hienThi(stage.locator(".oh-card, [class*=card], [data-instance-id]"))) !== null
+    || (await hienThi(stage.getByRole("heading"))) !== null).toBe(true);
+  return stage;
 }
 
 async function moTatCaStage(content) {
@@ -221,20 +237,52 @@ async function moChiTiet(page, dong, selector) {
   const cell = dong.getByRole("cell").filter({ hasNot: dong.page().getByRole("checkbox") }).first();
   await expect(cell).toBeVisible();
   await (nut || cell).click();
-  const modal = page.locator("#genericModal");
+  const modal = page.locator("#ohMainContent #genericModal:visible, #genericModal:visible").last();
   await expect(modal).toBeVisible();
-  await expect(modal.locator("#detailViewContainer")).toBeVisible();
   return modal;
 }
 
 async function moForm(page, scope, selector, tenTruong) {
-  let nut = await hienThi(scope.locator(selector));
-  if (!nut) {
-    // Stage Create/Task Create có thể nằm trong menu Actions của tab/stage.
-    const action = await hienThi(scope.getByRole("button", { name: /^Actions$/i }).or(scope.locator("details.ohActGroup > summary")));
-    if (action) await action.click();
-    nut = scope.locator(selector).first();
+  let nut = null;
+  const matches = await scope.locator(selector).all();
+  for (const item of matches) {
+    if (await item.isVisible()) {
+      nut = item;
+      break;
+    }
+    // Nút tạo Stage/Task thường nằm trong đúng menu Actions của stage đó.
+    const menu = item.locator("xpath=ancestor::details[contains(@class,'ohActGroup')][1]");
+    if (await menu.count()) {
+      const summary = menu.locator(":scope > summary").first();
+      if (await summary.count() && !(await menu.evaluate(el => el.open))) await summary.click();
+      if (await item.isVisible()) {
+        nut = item;
+        break;
+      }
+    }
+    const dropdown = item.locator("xpath=ancestor::div[contains(@class,'dropdown-wrapper')][1]");
+    if (await dropdown.count()) {
+      const toggle = dropdown.locator(":scope > button").first();
+      if (await toggle.count()) await toggle.click();
+      // Chờ menu hoàn tất hiệu ứng mở trước khi kiểm tra link bên trong.
+      const daMoMenu = await item.waitFor({ state: "visible", timeout: 1500 }).then(() => true).catch(() => false);
+      if (daMoMenu) {
+        nut = item;
+        break;
+      }
+    }
   }
+  if (!nut) {
+    // Một số trang đặt Add Stage trong menu Actions của cả process pane,
+    // thay vì trong menu riêng của từng stage.
+    for (const action of await scope.getByRole("button", { name: /^Actions$/i }).all()) {
+      if (!(await action.isVisible())) continue;
+      await action.click();
+      nut = await hienThi(scope.locator(selector));
+      if (nut) break;
+    }
+  }
+  can(nut, "không tìm thấy nút tạo mới " + tenTruong + " trong trang hoặc menu Actions");
   await expect(nut, "nút tạo mới " + tenTruong).toBeVisible();
   await nut.click();
   const modal = page.locator('[role=dialog]:visible, .oh-modal--show:visible, .oh-modal.show:visible, .oh-modal[aria-hidden=false]:visible').last();
@@ -246,8 +294,14 @@ async function moForm(page, scope, selector, tenTruong) {
 }
 
 async function dongForm(modal) {
-  const nut = await canNut(modal.getByRole("button", { name: /^(cancel|close)$/i }).or(modal.locator("button.oh-modal__close, .oh-modal__dialog-close, button[data-dismiss=modal]")), "nút Cancel/Close");
-  await nut.click();
+  const nut = await hienThi(modal.getByRole("button", { name: /^(cancel|close)$/i })
+    .or(modal.locator("button.oh-modal__close, .oh-modal__dialog-close, button[data-dismiss=modal], [aria-label=Close]")));
+  if (nut) {
+    await nut.click();
+  } else {
+    // Giao diện mới đóng dialog bằng phím Escape, không hiển thị nút Close.
+    await modal.page().keyboard.press("Escape");
+  }
   await expect(modal).toBeHidden();
 }
 

@@ -41,9 +41,10 @@ async function kiemTraTruongLocUI(panel) {
 
 async function kiemTraUngVienUI(page) {
   const main = page.locator("#ohMainContent");
-  const cot = main.getByRole("columnheader", { name: /^(candidate( name)?|name)$/i })
-    .or(main.locator(".oh-sticky-table__th").filter({ hasText: /^(candidate( name)?|name)$/i }));
-  const rong = main.getByText(/^(no (?:matching )?(?:search results?|records?|candidates?|data|results?)(?: found| available)?)[.!]?$/i);
+  // Sort icon/font của Horilla có thể nằm trong accessible name của tiêu đề.
+  // Giới hạn tìm kiếm trong th của bảng Candidate để bỏ qua biểu tượng và menu.
+  const cot = main.locator("table thead th, .oh-sticky-table__th").filter({ hasText: /candidate/i });
+  const rong = main.getByText(/^(no (?:filtered |matching )?(?:search results?|records?|candidates?|data|results?)(?: found| available)?(?: at the moment)?)[.!]?$/i);
   await expect.poll(async () => {
     for (const o of await cot.all()) if (await o.isVisible()) return true;
     for (const o of await rong.all()) if (await o.isVisible()) return true;
