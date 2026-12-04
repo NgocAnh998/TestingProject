@@ -15,9 +15,8 @@ async function hienThi(locator) {
 }
 
 async function canNut(locator, lyDo) {
-  const nut = locator.first();
-  await expect(nut, lyDo).toBeVisible();
-  return nut;
+  await expect.poll(async () => (await hienThi(locator)) !== null, { message: lyDo }).toBe(true);
+  return hienThi(locator);
 }
 
 function chuanHoa(chuoi) {
@@ -36,8 +35,13 @@ async function docBang(scope, cacCot, tatCaBang = false) {
     let tieuDe = b.getByRole("columnheader");
     if (!(await tieuDe.count())) tieuDe = b.locator(".oh-sticky-table__thead .oh-sticky-table__th");
     // innerText loại bỏ menu sắp xếp/cột ẩn nằm trong header.
-    const ds = await tieuDe.allInnerTexts();
-    const viTri = cacCot.map(c => ds.findIndex(t => c.test(t.trim())));
+    const ds = await tieuDe.evaluateAll(nodes => nodes.map(node => {
+      const clone = node.cloneNode(true);
+      // Bỏ icon Font Awesome và menu tùy chỉnh cột; giữ nguyên nhãn cột.
+      clone.querySelectorAll("i, svg, ion-icon, button, [aria-hidden=true]").forEach(e => e.remove());
+      return clone.textContent.replace(/[\uE000-\uF8FF]/g, "").replace(/\s+/g, " ").trim();
+    }));
+    const viTri = cacCot.map(c => ds.findIndex(t => c.test(t)));
     if (viTri.some(i => i < 0)) continue;
     let dong = b.getByRole("row").filter({ has: b.page().getByRole("cell") });
     if (!(await dong.count())) dong = b.locator(".oh-sticky-table__tbody > .oh-sticky-table__tr");
@@ -83,7 +87,7 @@ async function capNhat(page, thaoTac) {
 
 async function oTimKiem(page) {
   const main = page.locator("#ohMainContent");
-  const o = main.locator('input[aria-label="Search Input"]:visible, input[name="search"]:visible, input[placeholder="Search"]:visible').first();
+  const o = main.locator('#ms-search-input:visible, input[aria-label="Search Input"]:visible, input[name="search"]:visible, input[placeholder="Search"]:visible').first();
   await expect(o, "ô tìm kiếm chính").toBeEditable();
   return o;
 }
@@ -156,7 +160,10 @@ async function huyLoc(page, panel) {
 // Đợi danh sách được tải bằng HTMX; không skip chỉ vì DOM chưa render.
 async function doiDanhSach(page, cot) {
   const main = page.locator("#ohMainContent");
-  const header = main.getByRole("columnheader", { name: cot });
+  // Tiêu đề accessibility có thể chứa glyph sắp xếp như "  Date".
+  const header = main.getByRole("columnheader", {
+    name: new RegExp(cot.source.replace(/\^/g, "").replace(/\$/g, ""), cot.flags)
+  });
   const rong = main.getByText(/^no (?:filtered |matching )?(?:records?|search results?|candidates?|data)(?: found| available)?(?: at the moment)?[.!]?$/i);
   await expect.poll(async () => (await hienThi(header)) !== null || (await hienThi(rong)) !== null, { message: "Chờ bảng hoặc thông báo rỗng" }).toBe(true);
 }
@@ -209,10 +216,11 @@ async function moChiTiet(page, dong, selector) {
   can(nut || trenDong, "control xem chi tiết đúng dòng");
   // Dòng CBV có hx-get chi tiết; bấm ô dữ liệu, tránh checkbox và nút sửa/xóa.
   const cell = dong.getByRole("cell").filter({ hasNot: dong.page().getByRole("checkbox") }).first();
+  await expect(cell).toBeVisible();
   await (nut || cell).click();
-  const modal = page.locator('#genericModal:visible, .oh-modal--show:visible, [role=dialog][aria-hidden=false]:visible').last();
+  const modal = page.locator("#genericModal");
   await expect(modal).toBeVisible();
-  await expect(modal.locator("#detailViewContainer").or(modal.getByText(/^Details$/i)).first()).toBeVisible();
+  await expect(modal.locator("#detailViewContainer")).toBeVisible();
   return modal;
 }
 

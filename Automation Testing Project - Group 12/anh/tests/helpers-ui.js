@@ -3,25 +3,30 @@ const { expect } = require("@playwright/test");
 // Snapshot Admin trong ALL-ERROR-CONTEXT.md: nút có tên "Filter Filter"
 // vì ảnh Filter cũng góp vào accessible name. Không tìm exact "Filter".
 async function moLocUI(page) {
+  // ID và class drawer lấy từ snapshot Admin + template modern_filter.
+  // Tên accessible của nút có thể là Filter, Filter Filter hoặc kèm badge.
   const main = page.locator("#ohMainContent");
-  const nut = main.getByRole("button", { name: /^(Filter\s*)+$/i }).first();
+  const nut = main.locator("#modernFilterTrigger:visible").first();
+  const panel = main.locator("#modernFilterPanel").first();
   await expect(nut).toBeVisible();
-  await nut.click();
-  const tieuDe = main.getByRole("heading", { name: /^Filter\b/i }).first();
+  await expect(panel).toBeAttached();
+  if (!(await panel.evaluate(el => el.classList.contains("oh-filter-panel--open")))) {
+    await nut.click();
+  }
+  await expect(panel).toHaveClass(/(?:^|\s)oh-filter-panel--open(?:\s|$)/);
+  const tieuDe = panel.getByRole("heading", { name: /^Filter\b/i }).first();
   await expect(tieuDe).toBeVisible();
-  // Lấy container chứa cả tiêu đề và nút Apply, không lấy riêng heading.
-  const panel = tieuDe.locator("xpath=ancestor::*[.//button[normalize-space(.)='Apply' or normalize-space(.)='Apply Filters']][1]");
-  await expect(panel).toBeVisible();
-  await expect(tieuDe).toBeInViewport();
   await expect(panel.getByRole("button", { name: /^Apply( Filters?)?$/i }).first()).toBeEnabled();
   return { panel, tieuDe };
 }
 
 async function dongLocUI(page, loc) {
-  await loc.panel.getByRole("button", { name: /^Close$/i }).first().click();
-  // Drawer có thể vẫn attached nhưng trượt ra ngoài viewport.
-  await expect(loc.tieuDe).not.toBeInViewport();
-  await expect(page.locator("#ohMainContent").getByRole("button", { name: /^(Filter\s*)+$/i }).first()).toBeVisible();
+  const close = loc.panel.locator(".oh-filter-panel__close").first();
+  await expect(close).toBeVisible();
+  await close.click();
+  // Drawer vẫn trong DOM sau khi đóng. Kiểm tra class, không dùng toBeHidden.
+  await expect(loc.panel).not.toHaveClass(/(?:^|\s)oh-filter-panel--open(?:\s|$)/);
+  await expect(page.locator("#ohMainContent #modernFilterTrigger:visible").first()).toBeVisible();
 }
 
 async function kiemTraTruongLocUI(panel) {
