@@ -1,4 +1,5 @@
 const { test, expect } = require("@playwright/test");
+const { moLocUI, dongLocUI } = require("./helpers-ui");
 const { moTrang, dongDuLieu, cotTheoTen, bangCoCot, kiemTraNgayISO, canDuLieu, kiemTraTieuDe, kiemTraDanhSach, taiLaiTrang, moBoLoc, dongBoLoc } = require("./helpers");
 
 async function docCotLichSu(page, tenCot) {
@@ -81,16 +82,15 @@ test("UI-AT-02 Danh sách và cột lịch sử chấm công", async ({ page }) 
 
 test("UI-AT-03 Mở bộ lọc và kiểm tra trường lọc", async ({ page }) => {
   await moTrang(page, duongDanChamCong.caNhan);
-  const bangLoc = await moBoLoc(page);
-  await expect(bangLoc).toContainText(/attendance date/i);
-  await expect(bangLoc).toContainText(/min hour|validated|ot approved/i);
-  await expect(bangLoc.locator("input:visible, select:visible, textarea:visible").first()).toBeEnabled();
+  const { panel } = await moLocUI(page);
+  await expect(panel.getByRole("textbox", { name: "Attendance Date", exact: true })).toBeEnabled();
+  await expect(panel).toContainText(/min hour|validated|ot approved/i);
 });
 
 test("UI-AT-04 Đóng bộ lọc chấm công", async ({ page }) => {
   await moTrang(page, duongDanChamCong.caNhan);
-  const bangLoc = await moBoLoc(page);
-  await dongBoLoc(page, bangLoc);
+  const loc = await moLocUI(page);
+  await dongLocUI(page, loc);
 });
 
 test("UI-AT-05 Tải lại lịch sử chấm công", async ({ page }) => {
