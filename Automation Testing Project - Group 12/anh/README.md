@@ -1,13 +1,13 @@
 # Bộ kiểm thử Horilla của Ngọc Ánh
 
-Sử dụng JavaScript + Playwright với tài khoản Admin của Horilla Demo. Giữ 12 ca nghiệp vụ trên main, tích hợp các tình huống giao diện từ bản ZIP anh_horilla_patched_v3 thành 14 ca bổ sung, không tạo/sửa/xóa dữ liệu nhân viên.
+Sử dụng JavaScript + Playwright với tài khoản Admin của Horilla Demo. Giữ nguyên 26 ca hiện có và bổ sung 34 ca theo Excel 60TC phiên bản 2.3, chỉ sử dụng phiên Admin; không tạo/sửa/xóa dữ liệu nhân viên.
 
-| Module | Nghiệp vụ (Excel v2) | UI bổ sung | Tổng tự động |
+| Module | Ca cũ | Ca bổ sung | Tổng |
 |---|---:|---:|---:|
-| Attendance | 5 | 6 | 11 |
-| Onboarding | 3 | 4 | 7 |
-| Offboarding | 4 | 4 | 8 |
-| Tổng | 12 | 14 | 26 |
+| Attendance | 11 | 9 | 20 |
+| Onboarding | 7 | 13 | 20 |
+| Offboarding | 8 | 12 | 20 |
+| Tổng | 26 | 34 | 60 |
 
 ## Đối chiếu với 33 ca trong ZIP
 
@@ -58,4 +58,6 @@ npm run report
 
 ## Ghi nhận kết quả
 
-Workbook Excel v2 hiện có 88 ca (12 Playwright, 76 thủ công) chưa được chỉnh sửa trong lần tích hợp code này. 14 ca UI là bộ bổ sung; dùng bảng ánh xạ trên để đối chiếu với ZIP. Không tự ghi kết quả PASS khi chưa chạy. Test bị chặn do thiếu dữ liệu hoặc control tùy chọn cần ghi rõ lý do. UI-OF-02 chỉ kiểm tra thao tác nhập/xóa, UI-OF-03 kiểm tra thao tác chuyển chế độ và danh sách còn hiển thị; không khẳng định tính đúng của thuật toán tìm kiếm hay chế độ xem. Bộ mới cần chạy thật với phiên Admin hợp lệ để xác nhận selector và kết quả.
+Workbook 60TC phiên bản 2.3 có 60 mã thiết kế, mỗi module 20. File Excel cũ đang lưu trong repo không phải bản 60TC; sử dụng file 60TC do thành viên cập nhật. Các ca bổ sung có assertion dữ liệu và điều kiện tiên quyết; nếu thiếu dữ liệu hoặc control, skip và ghi lý do. Các form chỉ kiểm tra validation HTML5 hoặc Cancel, không gửi POST. Chưa chạy xác minh DOM trên demo; không coi có script là PASS. Tài liệu tham chiếu template: https://github.com/horilla/horilla-hr/tree/master (phiên bản có thể khác demo).
+
+Chạy `npx playwright test --project=anh --list` để kiểm tra 60 ca. Chạy với phiên Admin hợp lệ rồi cập nhật Actual Result, Status và Evidence trong Excel. Xem lý do Skip/Fail và điều chỉnh locator theo UI thật.
