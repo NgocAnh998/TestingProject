@@ -66,7 +66,7 @@ module.exports = defineConfig({
     },
     {
       name: 'anh',
-      testDir: './Member01',
+      testDir: './23130017_DoanNgocAnh',
       testMatch: /.*\.spec\.js/,
       use: { video: 'on' },
     },
