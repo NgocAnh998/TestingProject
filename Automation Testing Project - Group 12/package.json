@@ -16,10 +16,10 @@
     "report": "playwright show-report \"Test Report - Group 12/html-report\"",
     "check:coverage": "node nam/scripts/check-coverage.cjs",
     "prepare:data": "node nam/scripts/prepare-test-files.cjs",
-    "test:anh": "playwright test --project=anh",
-    "test:anh:attendance": "playwright test --project=anh 23130017_DoanNgocAnh/Attendence",
-    "test:anh:onboarding": "playwright test --project=anh 23130017_DoanNgocAnh/Onboarding",
-    "test:anh:offboarding": "playwright test --project=anh 23130017_DoanNgocAnh/Offboarding"
+    "test:anh": "playwright test --project=23130017_DoanNgocAnh",
+    "test:anh:attendance": "playwright test --project=23130017_DoanNgocAnh 23130017_DoanNgocAnh/Attendence",
+    "test:anh:onboarding": "playwright test --project=23130017_DoanNgocAnh 23130017_DoanNgocAnh/Onboarding",
+    "test:anh:offboarding": "playwright test --project=23130017_DoanNgocAnh 23130017_DoanNgocAnh/Offboarding"
   },
   "devDependencies": {
     "@playwright/test": "^1.64.1",
