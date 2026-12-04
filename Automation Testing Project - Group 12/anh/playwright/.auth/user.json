@@ -1,0 +1,43 @@
+{
+  "cookies": [
+    {
+      "name": "csrftoken",
+      "value": "bdxpirEKlTKtD0tmbaAPRNjJs77JCSNM",
+      "domain": "hr.demo.horilla.com",
+      "path": "/",
+      "expires": 1826011299.563379,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "sessionid",
+      "value": "gmi35eqxee12wii1xecmp3snytrslw8l",
+      "domain": "hr.demo.horilla.com",
+      "path": "/",
+      "expires": 1794604903.731933,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "https://hr.demo.horilla.com",
+      "localStorage": [
+        {
+          "name": "previousUnreadCount",
+          "value": "0"
+        },
+        {
+          "name": "hlv_last_company",
+          "value": "1"
+        },
+        {
+          "name": "md_auto_refresh",
+          "value": "on"
+        }
+      ]
+    }
+  ]
+}

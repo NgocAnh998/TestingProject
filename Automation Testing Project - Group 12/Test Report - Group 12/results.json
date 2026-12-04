@@ -1,0 +1,2877 @@
+{
+  "config": {
+    "argv": [
+      "D:\\DevTools\\NodeJs\\node.exe",
+      "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--project=anh"
+    ],
+    "configFile": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\playwright.config.js",
+    "rootDir": "D:/University/Nam4/Test/Project/TestingProject/Automation Testing Project - Group 12",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 5400000,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/University/Nam4/Test/Project/TestingProject/Automation Testing Project - Group 12/test-results/2026-11-13T09-21-54-328Z",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "hieu-setup",
+        "name": "hieu-setup",
+        "testDir": "D:/University/Nam4/Test/Project/TestingProject/Automation Testing Project - Group 12/hieu",
+        "testIgnore": [],
+        "testMatch": [
+          "/auth\\.setup\\.js/"
+        ],
+        "timeout": 150000
+      },
+      {
+        "outputDir": "D:/University/Nam4/Test/Project/TestingProject/Automation Testing Project - Group 12/test-results/2026-11-13T09-21-54-328Z",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "hieu",
+        "name": "hieu",
+        "testDir": "D:/University/Nam4/Test/Project/TestingProject/Automation Testing Project - Group 12/hieu",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.js/"
+        ],
+        "timeout": 150000
+      },
+      {
+        "outputDir": "D:/University/Nam4/Test/Project/TestingProject/Automation Testing Project - Group 12/test-results/2026-11-13T09-21-54-328Z",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "hoa",
+        "name": "hoa",
+        "testDir": "D:/University/Nam4/Test/Project/TestingProject/Automation Testing Project - Group 12/hoa",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.js/"
+        ],
+        "timeout": 150000
+      },
+      {
+        "outputDir": "D:/University/Nam4/Test/Project/TestingProject/Automation Testing Project - Group 12/test-results/2026-11-13T09-21-54-328Z",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "loc",
+        "name": "loc",
+        "testDir": "D:/University/Nam4/Test/Project/TestingProject/Automation Testing Project - Group 12/loc",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.js/"
+        ],
+        "timeout": 150000
+      },
+      {
+        "outputDir": "D:/University/Nam4/Test/Project/TestingProject/Automation Testing Project - Group 12/test-results/2026-11-13T09-21-54-328Z",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "nam-setup",
+        "name": "nam-setup",
+        "testDir": "D:/University/Nam4/Test/Project/TestingProject/Automation Testing Project - Group 12/nam/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/auth\\.setup\\.js/"
+        ],
+        "timeout": 150000
+      },
+      {
+        "outputDir": "D:/University/Nam4/Test/Project/TestingProject/Automation Testing Project - Group 12/test-results/2026-11-13T09-21-54-328Z",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "nam",
+        "name": "nam",
+        "testDir": "D:/University/Nam4/Test/Project/TestingProject/Automation Testing Project - Group 12/nam/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.js/"
+        ],
+        "timeout": 150000
+      },
+      {
+        "outputDir": "D:/University/Nam4/Test/Project/TestingProject/Automation Testing Project - Group 12/test-results/2026-11-13T09-21-54-328Z",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "anh",
+        "name": "anh",
+        "testDir": "D:/University/Nam4/Test/Project/TestingProject/Automation Testing Project - Group 12/anh/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.js/"
+        ],
+        "timeout": 150000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "anh",
+        "testDir": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\anh\\tests",
+        "snapshotDir": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\anh\\tests",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 150000,
+        "use": {
+          "baseURL": "https://hr.demo.horilla.com",
+          "headless": true,
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "locale": "en-US",
+          "timezoneId": "Asia/Ho_Chi_Minh",
+          "actionTimeout": 20000,
+          "navigationTimeout": 40000,
+          "screenshot": "on",
+          "video": "retain-on-failure",
+          "trace": "retain-on-failure",
+          "storageState": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\anh\\playwright\\.auth\\user.json"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "anh"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "Test Report - Group 12/html-report",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "Test Report - Group 12/results.json"
+        }
+      ],
+      [
+        "junit",
+        {
+          "outputFile": "Test Report - Group 12/junit.xml"
+        }
+      ],
+      [
+        "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\scripts\\evidence-reporter.js",
+        null
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "anh\\tests\\attendance.spec.js",
+      "file": "anh/tests/attendance.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Attendance - phạm vi Admin trên Horilla Demo",
+          "file": "anh/tests/attendance.spec.js",
+          "line": 21,
+          "column": 6,
+          "specs": [
+            {
+              "title": "AT01 - Mở trang Attendance",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 20938,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:21:54.898Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\attendance-Attendance---ph-fbfc8--AT01---Mở-trang-Attendance-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b59cef2c191e6be43e3f-330be50d7e28aee795be",
+              "file": "anh/tests/attendance.spec.js",
+              "line": 22,
+              "column": 3
+            },
+            {
+              "title": "AT02 - Dashboard có vùng nội dung tổng quan",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 19810,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:22:17.006Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\attendance-Attendance---ph-ea97d--có-vùng-nội-dung-tổng-quan-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b59cef2c191e6be43e3f-3b6a9b54908172a7deba",
+              "file": "anh/tests/attendance.spec.js",
+              "line": 27,
+              "column": 3
+            },
+            {
+              "title": "AT03 - Dashboard không hiển thị lỗi ứng dụng",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 20013,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:22:36.835Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\attendance-Attendance---ph-3c37a-không-hiển-thị-lỗi-ứng-dụng-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b59cef2c191e6be43e3f-a70e631841b9ac21e180",
+              "file": "anh/tests/attendance.spec.js",
+              "line": 34,
+              "column": 3
+            },
+            {
+              "title": "AT04 - Mở My Attendances",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17167,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:22:56.875Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\attendance-Attendance---ph-b98f2-mo-AT04---Mở-My-Attendances-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b59cef2c191e6be43e3f-c983e6b46c4b813a7193",
+              "file": "anh/tests/attendance.spec.js",
+              "line": 39,
+              "column": 3
+            },
+            {
+              "title": "AT05 - My Attendances hiển thị danh sách hoặc trạng thái rỗng",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 16800,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:23:14.052Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\attendance-Attendance---ph-3f563-h-sách-hoặc-trạng-thái-rỗng-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b59cef2c191e6be43e3f-d0ce081660fe38724c93",
+              "file": "anh/tests/attendance.spec.js",
+              "line": 44,
+              "column": 3
+            },
+            {
+              "title": "AT06 - My Attendances có các cột thông tin chấm công",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 16938,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:23:30.859Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\attendance-Attendance---ph-a49a2-các-cột-thông-tin-chấm-công-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b59cef2c191e6be43e3f-5da8ffea055f81ee13a5",
+              "file": "anh/tests/attendance.spec.js",
+              "line": 49,
+              "column": 3
+            },
+            {
+              "title": "AT07 - Bộ lọc My Attendances hiển thị các trường chấm công",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 16912,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:23:47.807Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\attendance-Attendance---ph-d2110-ển-thị-các-trường-chấm-công-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b59cef2c191e6be43e3f-36a2fe995156b275d2da",
+              "file": "anh/tests/attendance.spec.js",
+              "line": 56,
+              "column": 3
+            },
+            {
+              "title": "AT08 - Mở bảng bộ lọc My Attendances",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17030,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:24:04.731Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\attendance-Attendance---ph-1eee3--bảng-bộ-lọc-My-Attendances-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b59cef2c191e6be43e3f-ff23808ccd1fb2040d90",
+              "file": "anh/tests/attendance.spec.js",
+              "line": 64,
+              "column": 3
+            },
+            {
+              "title": "AT09 - Đóng bảng bộ lọc My Attendances",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17379,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:24:21.771Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\attendance-Attendance---ph-5dcb0--bảng-bộ-lọc-My-Attendances-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b59cef2c191e6be43e3f-3ce2ef03968240a5f216",
+              "file": "anh/tests/attendance.spec.js",
+              "line": 70,
+              "column": 3
+            },
+            {
+              "title": "AT10 - Bảng bộ lọc có thể thao tác với trường lọc",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 18087,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:24:39.159Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\attendance-Attendance---ph-0713f-thể-thao-tác-với-trường-lọc-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b59cef2c191e6be43e3f-ddebfe4e4527789fae1b",
+              "file": "anh/tests/attendance.spec.js",
+              "line": 76,
+              "column": 3
+            },
+            {
+              "title": "AT11 - Mở Monthly Summary",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 16466,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:24:57.255Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\attendance-Attendance---ph-12d9b-o-AT11---Mở-Monthly-Summary-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b59cef2c191e6be43e3f-1a5275554d8e93b7f78f",
+              "file": "anh/tests/attendance.spec.js",
+              "line": 86,
+              "column": 3
+            },
+            {
+              "title": "AT12 - Monthly Summary hiển thị dữ liệu hoặc trạng thái rỗng",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 16686,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:25:13.731Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\attendance-Attendance---ph-bd681-ữ-liệu-hoặc-trạng-thái-rỗng-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b59cef2c191e6be43e3f-e76608480b6856ac3617",
+              "file": "anh/tests/attendance.spec.js",
+              "line": 91,
+              "column": 3
+            },
+            {
+              "title": "AT13 - Tải lại My Attendances không phát sinh lỗi",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 40882,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:25:30.426Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\attendance-Attendance---ph-e023e-ndances-không-phát-sinh-lỗi-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b59cef2c191e6be43e3f-ee7fab4b2b512153d5b8",
+              "file": "anh/tests/attendance.spec.js",
+              "line": 96,
+              "column": 3
+            },
+            {
+              "title": "AT14 - Tải lại Monthly Summary không phát sinh lỗi",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 28079,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:26:11.316Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\attendance-Attendance---ph-fb1e7-Summary-không-phát-sinh-lỗi-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b59cef2c191e6be43e3f-e9b7bcbebd89878f42a9",
+              "file": "anh/tests/attendance.spec.js",
+              "line": 102,
+              "column": 3
+            },
+            {
+              "title": "AT15 - Mở trang Attendances dành cho Admin",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17406,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:26:39.403Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\attendance-Attendance---ph-b3114--Attendances-dành-cho-Admin-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b59cef2c191e6be43e3f-b023a1c90ca1ea9374c0",
+              "file": "anh/tests/attendance.spec.js",
+              "line": 107,
+              "column": 3
+            },
+            {
+              "title": "AT16 - Attendances hiển thị bảng hoặc trạng thái không có dữ liệu",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 31391,
+                      "error": {
+                        "message": "Error: Trang không hiển thị bảng, danh sách, card/kanban, biểu đồ hoặc trạng thái rỗng\n\nTrang không hiển thị bảng, danh sách, card/kanban, biểu đồ hoặc trạng thái rỗng\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate",
+                        "stack": "Error: Trang không hiển thị bảng, danh sách, card/kanban, biểu đồ hoặc trạng thái rỗng\n\nTrang không hiển thị bảng, danh sách, card/kanban, biểu đồ hoặc trạng thái rỗng\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate\n    at assertListOrEmpty (D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\anh\\tests\\helpers.js:189:6)\n    at D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\anh\\tests\\attendance.spec.js:114:11",
+                        "location": {
+                          "file": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\anh\\tests\\helpers.js",
+                          "column": 6,
+                          "line": 189
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39manh\\tests\\helpers.js:189\n\n\u001b[0m \u001b[90m 187 |\u001b[39m     timeout\u001b[33m:\u001b[39m \u001b[35m15000\u001b[39m\u001b[33m,\u001b[39m\n \u001b[90m 188 |\u001b[39m     intervals\u001b[33m:\u001b[39m [\u001b[35m250\u001b[39m\u001b[33m,\u001b[39m \u001b[35m500\u001b[39m\u001b[33m,\u001b[39m \u001b[35m1000\u001b[39m\u001b[33m,\u001b[39m \u001b[35m1500\u001b[39m]\u001b[33m,\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 189 |\u001b[39m   })\u001b[33m.\u001b[39mtoBeTruthy()\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 190 |\u001b[39m }\n \u001b[90m 191 |\u001b[39m\n \u001b[90m 192 |\u001b[39m \u001b[36masync\u001b[39m \u001b[36mfunction\u001b[39m assertNoApplicationError(page) {\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\anh\\tests\\helpers.js",
+                            "column": 6,
+                            "line": 189
+                          },
+                          "message": "Error: Trang không hiển thị bảng, danh sách, card/kanban, biểu đồ hoặc trạng thái rỗng\n\nTrang không hiển thị bảng, danh sách, card/kanban, biểu đồ hoặc trạng thái rỗng\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate\n\n\u001b[90m   at \u001b[39manh\\tests\\helpers.js:189\n\n\u001b[0m \u001b[90m 187 |\u001b[39m     timeout\u001b[33m:\u001b[39m \u001b[35m15000\u001b[39m\u001b[33m,\u001b[39m\n \u001b[90m 188 |\u001b[39m     intervals\u001b[33m:\u001b[39m [\u001b[35m250\u001b[39m\u001b[33m,\u001b[39m \u001b[35m500\u001b[39m\u001b[33m,\u001b[39m \u001b[35m1000\u001b[39m\u001b[33m,\u001b[39m \u001b[35m1500\u001b[39m]\u001b[33m,\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 189 |\u001b[39m   })\u001b[33m.\u001b[39mtoBeTruthy()\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 190 |\u001b[39m }\n \u001b[90m 191 |\u001b[39m\n \u001b[90m 192 |\u001b[39m \u001b[36masync\u001b[39m \u001b[36mfunction\u001b[39m assertNoApplicationError(page) {\u001b[0m\n\u001b[2m    at assertListOrEmpty (D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\anh\\tests\\helpers.js:189:6)\u001b[22m\n\u001b[2m    at D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\anh\\tests\\attendance.spec.js:114:11\u001b[22m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:26:56.819Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\attendance-Attendance---ph-ab12d-trạng-thái-không-có-dữ-liệu-anh\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\attendance-Attendance---ph-ab12d-trạng-thái-không-có-dữ-liệu-anh\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\attendance-Attendance---ph-ab12d-trạng-thái-không-có-dữ-liệu-anh\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\attendance-Attendance---ph-ab12d-trạng-thái-không-có-dữ-liệu-anh\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\anh\\tests\\helpers.js",
+                        "column": 6,
+                        "line": 189
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "b59cef2c191e6be43e3f-0199194db9686523b226",
+              "file": "anh/tests/attendance.spec.js",
+              "line": 112,
+              "column": 3
+            },
+            {
+              "title": "AT17 - Attendances có thông tin nhân viên và thời gian chấm công",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17597,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:27:29.059Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\attendance-Attendance---ph-d3e41-viên-và-thời-gian-chấm-công-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b59cef2c191e6be43e3f-10d45fe5f759f0d686c9",
+              "file": "anh/tests/attendance.spec.js",
+              "line": 117,
+              "column": 3
+            },
+            {
+              "title": "AT18 - Mở Attendance Requests",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 16267,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:27:46.759Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\attendance-Attendance---ph-368a2-18---Mở-Attendance-Requests-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b59cef2c191e6be43e3f-04ebe237d7ff9de04f64",
+              "file": "anh/tests/attendance.spec.js",
+              "line": 124,
+              "column": 3
+            },
+            {
+              "title": "AT19 - Attendance Requests hiển thị danh sách hoặc trạng thái rỗng",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 19153,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:28:03.048Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\attendance-Attendance---ph-ec31a-h-sách-hoặc-trạng-thái-rỗng-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b59cef2c191e6be43e3f-ca281ac03ea58be6c6f6",
+              "file": "anh/tests/attendance.spec.js",
+              "line": 129,
+              "column": 3
+            },
+            {
+              "title": "AT20 - Attendance Requests hiển thị thông tin xử lý yêu cầu",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 16850,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:28:22.214Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\attendance-Attendance---ph-756a2-thị-thông-tin-xử-lý-yêu-cầu-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b59cef2c191e6be43e3f-bc2f56b9f3c45a034049",
+              "file": "anh/tests/attendance.spec.js",
+              "line": 134,
+              "column": 3
+            },
+            {
+              "title": "AT21 - Daily Work Status chuyển đến Monthly Summary ở chế độ Day-wise",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 16651,
+                      "error": {
+                        "message": "Error: Monthly Summary không mở ở chế độ Day-wise\n\nMonthly Summary không mở ở chế độ Day-wise\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"daily\"\u001b[39m\nReceived: \u001b[31mnull\u001b[39m\n\nCall Log:\n- Timeout 10000ms exceeded while waiting on the predicate",
+                        "stack": "Error: Monthly Summary không mở ở chế độ Day-wise\n\nMonthly Summary không mở ở chế độ Day-wise\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"daily\"\u001b[39m\nReceived: \u001b[31mnull\u001b[39m\n\nCall Log:\n- Timeout 10000ms exceeded while waiting on the predicate\n    at D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\anh\\tests\\attendance.spec.js:151:8",
+                        "location": {
+                          "file": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\anh\\tests\\attendance.spec.js",
+                          "column": 8,
+                          "line": 151
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 149 |\u001b[39m       message\u001b[33m:\u001b[39m \u001b[32m\"Monthly Summary không mở ở chế độ Day-wise\"\u001b[39m\u001b[33m,\u001b[39m\n \u001b[90m 150 |\u001b[39m       timeout\u001b[33m:\u001b[39m \u001b[35m10000\u001b[39m\u001b[33m,\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 151 |\u001b[39m     })\u001b[33m.\u001b[39mtoBe(\u001b[32m\"daily\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 152 |\u001b[39m\n \u001b[90m 153 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m\"body\"\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[35m/monthly attendance summary|attendance|day.?wise/i\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 154 |\u001b[39m     \u001b[36mawait\u001b[39m assertListOrEmpty(page)\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\anh\\tests\\attendance.spec.js",
+                            "column": 8,
+                            "line": 151
+                          },
+                          "message": "Error: Monthly Summary không mở ở chế độ Day-wise\n\nMonthly Summary không mở ở chế độ Day-wise\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"daily\"\u001b[39m\nReceived: \u001b[31mnull\u001b[39m\n\nCall Log:\n- Timeout 10000ms exceeded while waiting on the predicate\n\n\u001b[0m \u001b[90m 149 |\u001b[39m       message\u001b[33m:\u001b[39m \u001b[32m\"Monthly Summary không mở ở chế độ Day-wise\"\u001b[39m\u001b[33m,\u001b[39m\n \u001b[90m 150 |\u001b[39m       timeout\u001b[33m:\u001b[39m \u001b[35m10000\u001b[39m\u001b[33m,\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 151 |\u001b[39m     })\u001b[33m.\u001b[39mtoBe(\u001b[32m\"daily\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 152 |\u001b[39m\n \u001b[90m 153 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m\"body\"\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[35m/monthly attendance summary|attendance|day.?wise/i\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 154 |\u001b[39m     \u001b[36mawait\u001b[39m assertListOrEmpty(page)\u001b[33m;\u001b[39m\u001b[0m\n\u001b[2m    at D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\anh\\tests\\attendance.spec.js:151:8\u001b[22m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:28:39.077Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\attendance-Attendance---ph-3d5f4-y-Summary-ở-chế-độ-Day-wise-anh\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\attendance-Attendance---ph-3d5f4-y-Summary-ở-chế-độ-Day-wise-anh\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\attendance-Attendance---ph-3d5f4-y-Summary-ở-chế-độ-Day-wise-anh\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\attendance-Attendance---ph-3d5f4-y-Summary-ở-chế-độ-Day-wise-anh\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\anh\\tests\\attendance.spec.js",
+                        "column": 8,
+                        "line": 151
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "b59cef2c191e6be43e3f-b4af1c57ac34f24a73d4",
+              "file": "anh/tests/attendance.spec.js",
+              "line": 141,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "anh\\tests\\offboarding.spec.js",
+      "file": "anh/tests/offboarding.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Offboarding - phạm vi Admin trên Horilla Demo",
+          "file": "anh/tests/offboarding.spec.js",
+          "line": 14,
+          "column": 6,
+          "specs": [
+            {
+              "title": "OF01 - Mở Exit Process",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17546,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:28:56.452Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\offboarding-Offboarding----b1ce1-Demo-OF01---Mở-Exit-Process-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d35fb4153f23f246cd1-1247ff39979e39fda41c",
+              "file": "anh/tests/offboarding.spec.js",
+              "line": 15,
+              "column": 3
+            },
+            {
+              "title": "OF02 - Exit Process hiển thị danh sách hoặc trạng thái rỗng",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17633,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:29:14.091Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\offboarding-Offboarding----6b5c4-h-sách-hoặc-trạng-thái-rỗng-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d35fb4153f23f246cd1-b7dd7e7ea9c7256636ca",
+              "file": "anh/tests/offboarding.spec.js",
+              "line": 20,
+              "column": 3
+            },
+            {
+              "title": "OF03 - Exit Process có ô tìm kiếm",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 16210,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:29:31.738Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\offboarding-Offboarding----000dc--Exit-Process-có-ô-tìm-kiếm-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d35fb4153f23f246cd1-aa0ef824c29d2ec892dc",
+              "file": "anh/tests/offboarding.spec.js",
+              "line": 25,
+              "column": 3
+            },
+            {
+              "title": "OF04 - Tìm kiếm trong Exit Process không gây lỗi",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17984,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:29:47.962Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\offboarding-Offboarding----e15b5--Exit-Process-không-gây-lỗi-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d35fb4153f23f246cd1-84a664fcb22937f5cbae",
+              "file": "anh/tests/offboarding.spec.js",
+              "line": 31,
+              "column": 3
+            },
+            {
+              "title": "OF05 - Chuyển đổi chế độ List và Card nếu các nút được cung cấp",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17797,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:30:05.959Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\offboarding-Offboarding----43e5b-d-nếu-các-nút-được-cung-cấp-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d35fb4153f23f246cd1-a469df4a00e86bafe428",
+              "file": "anh/tests/offboarding.spec.js",
+              "line": 42,
+              "column": 3
+            },
+            {
+              "title": "OF06 - Mở bộ lọc Exit Process",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17778,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:30:23.771Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\offboarding-Offboarding----c782a-06---Mở-bộ-lọc-Exit-Process-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d35fb4153f23f246cd1-38ab353d3002d290e26f",
+              "file": "anh/tests/offboarding.spec.js",
+              "line": 53,
+              "column": 3
+            },
+            {
+              "title": "OF07 - Exit Process không hiển thị lỗi ứng dụng",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 16395,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:30:41.562Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\offboarding-Offboarding----06a3c-không-hiển-thị-lỗi-ứng-dụng-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d35fb4153f23f246cd1-a82c2f790437dc81e519",
+              "file": "anh/tests/offboarding.spec.js",
+              "line": 62,
+              "column": 3
+            },
+            {
+              "title": "OF08 - Tải lại Exit Process không phát sinh lỗi",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 28684,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:30:57.967Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\offboarding-Offboarding----17625-Process-không-phát-sinh-lỗi-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d35fb4153f23f246cd1-7dbc3303d7449a5fe74d",
+              "file": "anh/tests/offboarding.spec.js",
+              "line": 67,
+              "column": 3
+            },
+            {
+              "title": "OF09 - Exit Process có nội dung về nhân viên và các giai đoạn",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 16789,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:31:26.663Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\offboarding-Offboarding----dca8e--nhân-viên-và-các-giai-đoạn-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d35fb4153f23f246cd1-aee80cdc534779664ba7",
+              "file": "anh/tests/offboarding.spec.js",
+              "line": 73,
+              "column": 3
+            },
+            {
+              "title": "OF10 - Ô tìm kiếm Exit Process hiển thị và có thể nhập liệu",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 16497,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:31:43.463Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\offboarding-Offboarding----2f587-iển-thị-và-có-thể-nhập-liệu-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d35fb4153f23f246cd1-7aacfdb48d311ee3d789",
+              "file": "anh/tests/offboarding.spec.js",
+              "line": 79,
+              "column": 3
+            },
+            {
+              "title": "OF11 - Tìm kiếm từ khóa không tồn tại không làm lỗi trang",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 16926,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:31:59.970Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\offboarding-Offboarding----e3c4f-tồn-tại-không-làm-lỗi-trang-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d35fb4153f23f246cd1-672e7de66949b8a0866a",
+              "file": "anh/tests/offboarding.spec.js",
+              "line": 89,
+              "column": 3
+            },
+            {
+              "title": "OF12 - Có thể xóa từ khóa tìm kiếm Exit Process",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17616,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:32:16.905Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\offboarding-Offboarding----b8015--khóa-tìm-kiếm-Exit-Process-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d35fb4153f23f246cd1-8dbd84ada0a34fea4b15",
+              "file": "anh/tests/offboarding.spec.js",
+              "line": 99,
+              "column": 3
+            },
+            {
+              "title": "OF13 - Bộ lọc Exit Process có trường nhập liệu",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17696,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:32:34.531Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\offboarding-Offboarding----b57f7-Process-có-trường-nhập-liệu-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d35fb4153f23f246cd1-1ca9d00654e1e687593a",
+              "file": "anh/tests/offboarding.spec.js",
+              "line": 111,
+              "column": 3
+            },
+            {
+              "title": "OF14 - Đóng bảng bộ lọc Exit Process",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17219,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:32:52.239Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\offboarding-Offboarding----a8c02-ng-bảng-bộ-lọc-Exit-Process-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d35fb4153f23f246cd1-4c925b126e267efcddf0",
+              "file": "anh/tests/offboarding.spec.js",
+              "line": 121,
+              "column": 3
+            },
+            {
+              "title": "OF15 - Nút Clear all của bộ lọc có thể thao tác",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17740,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:33:09.469Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\offboarding-Offboarding----0fafd--của-bộ-lọc-có-thể-thao-tác-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d35fb4153f23f246cd1-939a5e9009314c149cf4",
+              "file": "anh/tests/offboarding.spec.js",
+              "line": 127,
+              "column": 3
+            },
+            {
+              "title": "OF16 - Chế độ List hiển thị danh sách Exit Process",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17587,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:33:27.216Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\offboarding-Offboarding----9510d--thị-danh-sách-Exit-Process-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d35fb4153f23f246cd1-36577c5cbccb40d192c4",
+              "file": "anh/tests/offboarding.spec.js",
+              "line": 139,
+              "column": 3
+            },
+            {
+              "title": "OF17 - Chế độ Card hiển thị nội dung Exit Process",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17754,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:33:44.814Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\offboarding-Offboarding----d0e56-n-thị-nội-dung-Exit-Process-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d35fb4153f23f246cd1-9d3492829a1a6998bfeb",
+              "file": "anh/tests/offboarding.spec.js",
+              "line": 147,
+              "column": 3
+            },
+            {
+              "title": "OF18 - Có thể quay lại List sau khi xem Card",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17031,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:34:02.581Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\offboarding-Offboarding----eaad7-y-lại-List-sau-khi-xem-Card-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d35fb4153f23f246cd1-c5633f173cbce2bbf671",
+              "file": "anh/tests/offboarding.spec.js",
+              "line": 156,
+              "column": 3
+            },
+            {
+              "title": "OF19 - Menu Actions có thể mở nếu giao diện cung cấp",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 16357,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:34:19.621Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\offboarding-Offboarding----cff42-ể-mở-nếu-giao-diện-cung-cấp-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d35fb4153f23f246cd1-04e176cd785f093ecead",
+              "file": "anh/tests/offboarding.spec.js",
+              "line": 166,
+              "column": 3
+            },
+            {
+              "title": "OF20 - Điều hướng trình duyệt vẫn giữ đúng trang Exit Process",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 19907,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:34:35.987Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\offboarding-Offboarding----1f585-giữ-đúng-trang-Exit-Process-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d35fb4153f23f246cd1-6eb5477151908ec02cdf",
+              "file": "anh/tests/offboarding.spec.js",
+              "line": 175,
+              "column": 3
+            },
+            {
+              "title": "OF21 - Refresh sau khi quay lại trang không làm mất giao diện",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 21799,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:34:55.905Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\offboarding-Offboarding----7df4d-ang-không-làm-mất-giao-diện-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d35fb4153f23f246cd1-bf2d40c5eeb334b98308",
+              "file": "anh/tests/offboarding.spec.js",
+              "line": 184,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "anh\\tests\\onboarding.spec.js",
+      "file": "anh/tests/onboarding.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Onboarding - phạm vi Admin trên Horilla Demo",
+          "file": "anh/tests/onboarding.spec.js",
+          "line": 17,
+          "column": 6,
+          "specs": [
+            {
+              "title": "ON01 - Mở Onboarding View",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 16741,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:35:17.732Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\onboarding-Onboarding---ph-60dd5-o-ON01---Mở-Onboarding-View-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "289937b78f21fd60af7e-c3f93b2b824cb12e2489",
+              "file": "anh/tests/onboarding.spec.js",
+              "line": 18,
+              "column": 3
+            },
+            {
+              "title": "ON02 - Onboarding View hiển thị vùng nội dung",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17065,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:35:34.487Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\onboarding-Onboarding---ph-07e30-View-hiển-thị-vùng-nội-dung-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "289937b78f21fd60af7e-44a2ce2d142d22378ee6",
+              "file": "anh/tests/onboarding.spec.js",
+              "line": 23,
+              "column": 3
+            },
+            {
+              "title": "ON03 - Onboarding View không hiển thị lỗi ứng dụng",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 15456,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:35:51.560Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\onboarding-Onboarding---ph-1dbfe-không-hiển-thị-lỗi-ứng-dụng-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "289937b78f21fd60af7e-8782f9576515e678a8db",
+              "file": "anh/tests/onboarding.spec.js",
+              "line": 28,
+              "column": 3
+            },
+            {
+              "title": "ON04 - Onboarding View hiển thị pipeline, danh sách hoặc trạng thái rỗng",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17232,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:36:07.024Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\onboarding-Onboarding---ph-cd8ae-h-sách-hoặc-trạng-thái-rỗng-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "289937b78f21fd60af7e-920e444ca2eaa181034b",
+              "file": "anh/tests/onboarding.spec.js",
+              "line": 33,
+              "column": 3
+            },
+            {
+              "title": "ON05 - Mở Candidate View",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 16167,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:36:24.264Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\onboarding-Onboarding---ph-a74e5-mo-ON05---Mở-Candidate-View-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "289937b78f21fd60af7e-12e1acc0ebfe8352586c",
+              "file": "anh/tests/onboarding.spec.js",
+              "line": 38,
+              "column": 3
+            },
+            {
+              "title": "ON06 - Candidate View hiển thị danh sách hoặc trạng thái rỗng",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17487,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:36:40.439Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\onboarding-Onboarding---ph-87422-h-sách-hoặc-trạng-thái-rỗng-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "289937b78f21fd60af7e-53ebd2a37abe63c30ed6",
+              "file": "anh/tests/onboarding.spec.js",
+              "line": 43,
+              "column": 3
+            },
+            {
+              "title": "ON07 - Candidate View có cấu trúc thông tin",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 16169,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:36:57.933Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\onboarding-Onboarding---ph-3c72a--View-có-cấu-trúc-thông-tin-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "289937b78f21fd60af7e-1105dc0512cd96229d73",
+              "file": "anh/tests/onboarding.spec.js",
+              "line": 48,
+              "column": 3
+            },
+            {
+              "title": "ON08 - Tìm kiếm Candidate nếu ô tìm kiếm được hiển thị",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17690,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:37:14.110Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\onboarding-Onboarding---ph-6969a-ếu-ô-tìm-kiếm-được-hiển-thị-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "289937b78f21fd60af7e-86f9ed85a6d77dabc76b",
+              "file": "anh/tests/onboarding.spec.js",
+              "line": 55,
+              "column": 3
+            },
+            {
+              "title": "ON09 - Candidate View mở được bộ lọc nếu có nút Filter",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17128,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:37:31.810Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\onboarding-Onboarding---ph-6291f-ợc-bộ-lọc-nếu-có-nút-Filter-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "289937b78f21fd60af7e-dd4561e6ddaa4cdef3a2",
+              "file": "anh/tests/onboarding.spec.js",
+              "line": 66,
+              "column": 3
+            },
+            {
+              "title": "ON10 - Tải lại Candidate View không phát sinh lỗi",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 28615,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:37:48.948Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\onboarding-Onboarding---ph-d8a6d-te-View-không-phát-sinh-lỗi-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "289937b78f21fd60af7e-b940f70a136879d7f30f",
+              "file": "anh/tests/onboarding.spec.js",
+              "line": 74,
+              "column": 3
+            },
+            {
+              "title": "ON11 - Tải lại Onboarding View không phát sinh lỗi",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 28572,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:38:17.573Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\onboarding-Onboarding---ph-f4a39-ng-View-không-phát-sinh-lỗi-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "289937b78f21fd60af7e-f60704d560f87a92426f",
+              "file": "anh/tests/onboarding.spec.js",
+              "line": 80,
+              "column": 3
+            },
+            {
+              "title": "ON12 - Pipeline có nội dung về stage hoặc tiến trình onboarding",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 16198,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:38:46.152Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\onboarding-Onboarding---ph-4ae90--hoặc-tiến-trình-onboarding-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "289937b78f21fd60af7e-1e77683c53f22eabc5df",
+              "file": "anh/tests/onboarding.spec.js",
+              "line": 85,
+              "column": 3
+            },
+            {
+              "title": "ON13 - Pipeline có vùng hiển thị các giai đoạn hoặc trạng thái rỗng",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 16104,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:39:02.357Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\onboarding-Onboarding---ph-5d205-i-đoạn-hoặc-trạng-thái-rỗng-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "289937b78f21fd60af7e-011f0a93f392a6137f87",
+              "file": "anh/tests/onboarding.spec.js",
+              "line": 91,
+              "column": 3
+            },
+            {
+              "title": "ON14 - Candidate View hiển thị các trường thông tin ứng viên",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 16998,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:39:18.467Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\onboarding-Onboarding---ph-833f3-c-trường-thông-tin-ứng-viên-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "289937b78f21fd60af7e-e7774d0c90374fbe2ea2",
+              "file": "anh/tests/onboarding.spec.js",
+              "line": 98,
+              "column": 3
+            },
+            {
+              "title": "ON15 - Ô tìm kiếm Candidate hiển thị và có thể nhập liệu",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 18025,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:39:35.472Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\onboarding-Onboarding---ph-e9eb4-iển-thị-và-có-thể-nhập-liệu-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "289937b78f21fd60af7e-4a87bfb467d2efa21bc9",
+              "file": "anh/tests/onboarding.spec.js",
+              "line": 105,
+              "column": 3
+            },
+            {
+              "title": "ON16 - Tìm Candidate không tồn tại không làm lỗi trang",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 18848,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:39:53.506Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\onboarding-Onboarding---ph-2e207-tồn-tại-không-làm-lỗi-trang-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "289937b78f21fd60af7e-dc2c599dc1e6a162b01e",
+              "file": "anh/tests/onboarding.spec.js",
+              "line": 115,
+              "column": 3
+            },
+            {
+              "title": "ON17 - Có thể xóa từ khóa tìm kiếm Candidate",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17691,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:40:12.365Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\onboarding-Onboarding---ph-f64fd--từ-khóa-tìm-kiếm-Candidate-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "289937b78f21fd60af7e-47a7e272a6686e001f25",
+              "file": "anh/tests/onboarding.spec.js",
+              "line": 125,
+              "column": 3
+            },
+            {
+              "title": "ON18 - Bộ lọc Candidate hiển thị các trường nhập liệu",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 18257,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:40:30.067Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\onboarding-Onboarding---ph-5a295-ển-thị-các-trường-nhập-liệu-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "289937b78f21fd60af7e-a0e06086b7e5dc3b293d",
+              "file": "anh/tests/onboarding.spec.js",
+              "line": 137,
+              "column": 3
+            },
+            {
+              "title": "ON19 - Đóng bảng bộ lọc Candidate",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 18539,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:40:48.334Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\onboarding-Onboarding---ph-039e4--Đóng-bảng-bộ-lọc-Candidate-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "289937b78f21fd60af7e-d2883cffa0dee02a5eee",
+              "file": "anh/tests/onboarding.spec.js",
+              "line": 147,
+              "column": 3
+            },
+            {
+              "title": "ON20 - Candidate View có thể chọn bản ghi nếu danh sách hỗ trợ checkbox",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17927,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:41:06.885Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\onboarding-Onboarding---ph-31217-u-danh-sách-hỗ-trợ-checkbox-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "289937b78f21fd60af7e-3b8fc05e7497811c84fc",
+              "file": "anh/tests/onboarding.spec.js",
+              "line": 153,
+              "column": 3
+            },
+            {
+              "title": "ON21 - Điều hướng qua lại giữa Onboarding View và Candidate View",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "anh",
+                  "projectName": "anh",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 20606,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-13T09:41:24.824Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\University\\Nam4\\Test\\Project\\TestingProject\\Automation Testing Project - Group 12\\test-results\\2026-11-13T09-21-54-328Z\\onboarding-Onboarding---ph-8d18f-ding-View-và-Candidate-View-anh\\test-finished-1.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "289937b78f21fd60af7e-46c6c1badd8d888793b3",
+              "file": "anh/tests/onboarding.spec.js",
+              "line": 164,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-13T09:21:54.391Z",
+    "duration": 1191398.396,
+    "expected": 61,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

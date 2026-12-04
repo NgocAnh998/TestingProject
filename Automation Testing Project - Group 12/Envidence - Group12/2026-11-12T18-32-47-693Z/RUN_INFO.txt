@@ -1,0 +1,4 @@
+Run ID: 2026-11-12T18-32-47-693Z
+Started at: 2026-11-12T18:32:47.697Z
+Base URL: https://hr.demo.horilla.com
+Evidence is copied from attachments produced by this Playwright execution.

@@ -1,0 +1,2171 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: anh\tests\attendance.spec.js >> Attendance - phạm vi Admin trên Horilla Demo >> AT21 - Mở Daily Work Status và kiểm tra dữ liệu
+- Location: anh\tests\attendance.spec.js:141:3
+
+# Error details
+
+```
+Error: Website không mở đúng trang Daily Work Status
+
+Website không mở đúng trang Daily Work Status
+
+expect(received).toBe(expected) // Object.is equality
+
+Expected: "/attendance/work-status/"
+Received: "/attendance/monthly-summary/"
+
+Call Log:
+- Timeout 15000ms exceeded while waiting on the predicate
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - button "Unlock sidebar (auto-collapses on hover-out)" [ref=e5] [cursor=pointer]
+      - generic [ref=e8]:
+        - img "مدرسة إشراقة الغد" [ref=e9]
+        - generic [ref=e10]:
+          - generic [ref=e11]: مدرسة إشراقة الغد.
+          - link "My Company" [ref=e12] [cursor=pointer]:
+            - /url: "#"
+    - navigation "Main navigation" [ref=e13]:
+      - link [ref=e14] [cursor=pointer]:
+        - /url: /dashboard/
+        - generic [aria-hidden] [ref=e15]: Dashboard
+      - button "Employee" [ref=e17] [cursor=pointer]
+      - button "Attendance" [ref=e20] [cursor=pointer]
+      - button "Leave" [ref=e23] [cursor=pointer]
+      - button "Payroll" [ref=e26] [cursor=pointer]
+      - button "Recruitment" [ref=e29] [cursor=pointer]
+      - button "Onboarding" [ref=e32] [cursor=pointer]
+      - button "Offboarding" [ref=e35] [cursor=pointer]
+      - button "Performance" [ref=e38] [cursor=pointer]
+      - button "Project" [ref=e41] [cursor=pointer]
+      - button "Assets" [ref=e44] [cursor=pointer]
+      - button "Tickets" [ref=e47] [cursor=pointer]
+      - button "Reports" [ref=e50] [cursor=pointer]
+    - generic "Horilla HR version 2.4.0" [ref=e52]: Version 2.4.0
+  - generic "Quick Actions" [ref=e54] [cursor=pointer]: arrow_forward
+  - generic [ref=e57]:
+    - generic:
+      - generic [ref=e58]:
+        - list [ref=e60]:
+          - listitem [ref=e61]:
+            - text: 
+            - link "Horilla" [ref=e62] [cursor=pointer]:
+              - /url: https://hr.demo.horilla.com/?breadcrumb_nav=true
+          - listitem [ref=e63]:
+            - text: 
+            - link "Attendance" [ref=e64] [cursor=pointer]:
+              - /url: https://hr.demo.horilla.com/attendance/
+          - listitem [ref=e65]:
+            - link "Monthly Summary" [ref=e66] [cursor=pointer]:
+              - /url: https://hr.demo.horilla.com/attendance/monthly-summary/?breadcrumb_nav=true&view=daily
+        - generic [ref=e67]:
+          - generic [ref=e68]:
+            - button " 07:02:50" [ref=e70] [cursor=pointer]:
+              - generic [ref=e71]:
+                - generic [ref=e72]: 
+                - generic [ref=e73]: 07:02:50
+            - button [ref=e74] [cursor=pointer]:
+              - link "Toggle theme" [ref=e75]:
+                - /url: "#"
+                - generic [ref=e76]: 
+            - button [ref=e77] [cursor=pointer]:
+              - link "" [ref=e78]:
+                - /url: /settings/system-preferences-view/
+            - button "" [ref=e81] [cursor=pointer]
+            - button "" [ref=e84] [cursor=pointer]
+            - button "" [ref=e87] [cursor=pointer]
+          - button "user Adam Admin Online" [ref=e90] [cursor=pointer]:
+            - generic [ref=e91]:
+              - img "user" [ref=e93]
+              - generic [ref=e96]:
+                - heading "Adam Admin" [level=5] [ref=e97]
+                - paragraph [ref=e98]: Online
+      - generic [ref=e101]:
+        - heading [level=3] [ref=e102]:
+          - button "" [ref=e103] [cursor=pointer]
+          - text: All Notifications
+        - button "Clear All" [ref=e105] [cursor=pointer]
+    - generic [ref=e108]:
+      - generic [ref=e110]:
+        - heading "Monthly Attendance Summary" [level=3] [ref=e111]
+        - generic [ref=e112]:
+          - textbox "Employee name…" [active] [ref=e119]
+          - group "View" [ref=e120]:
+            - button "List" [ref=e121] [cursor=pointer]
+            - button "Day-Wise" [ref=e129] [cursor=pointer]
+            - button "Summary" [ref=e144] [cursor=pointer]
+          - button "Filter" [ref=e151] [cursor=pointer]
+          - generic [ref=e156]:
+            - generic [ref=e157]:
+              - heading "Filter Monthly Attendance Summary" [level=3] [ref=e158]
+              - button "Close" [ref=e159] [cursor=pointer]
+            - textbox "Find a filter" [ref=e165]
+            - generic [ref=e166]:
+              - generic [ref=e167]:
+                - generic [ref=e168]: Date Range
+                - generic [ref=e169]:
+                  - textbox "From" [ref=e170]: 2026-11-01
+                  - textbox "To" [ref=e171]: 2026-11-30
+              - generic [ref=e172]:
+                - generic [ref=e173]: Name or Badge ID
+                - textbox "e.g. John, PEP01, PEP02" [ref=e174]
+              - generic [ref=e175]:
+                - generic [ref=e176] [cursor=pointer]: Work Info
+                - generic [ref=e183]:
+                  - generic [ref=e184]:
+                    - generic [ref=e185]: Employee
+                    - listbox [aria-hidden] [ref=e186]
+                    - combobox [ref=e189]:
+                      - list [ref=e190]:
+                        - listitem [ref=e191]:
+                          - searchbox "Search employee..." [ref=e192]
+                  - generic [ref=e193]:
+                    - generic [ref=e194]: Department
+                    - listbox [aria-hidden] [ref=e195]
+                    - combobox [ref=e198]:
+                      - list [ref=e199]:
+                        - listitem [ref=e200]:
+                          - searchbox "Select department..." [ref=e201]
+                  - generic [ref=e202]:
+                    - generic [ref=e203]: Job Position
+                    - listbox [aria-hidden] [ref=e204]
+                    - combobox [ref=e207]:
+                      - list [ref=e208]:
+                        - listitem [ref=e209]:
+                          - searchbox "Select job position..." [ref=e210]
+                  - generic [ref=e211]:
+                    - generic [ref=e212]: Shift
+                    - listbox [aria-hidden] [ref=e213]
+                    - combobox [ref=e216]:
+                      - list [ref=e217]:
+                        - listitem [ref=e218]:
+                          - searchbox "Select shift..." [ref=e219]
+                  - generic [ref=e220]:
+                    - generic [ref=e221]: Work Type
+                    - listbox [aria-hidden] [ref=e222]
+                    - combobox [ref=e225]:
+                      - list [ref=e226]:
+                        - listitem [ref=e227]:
+                          - searchbox "Select work type..." [ref=e228]
+                  - generic [ref=e229]:
+                    - generic [ref=e230]: Company
+                    - listbox [aria-hidden] [ref=e231]
+                    - combobox [ref=e234]:
+                      - list [ref=e235]:
+                        - listitem [ref=e236]:
+                          - searchbox "Select company..." [ref=e237]
+                  - generic [ref=e238]:
+                    - generic [ref=e239]: Reporting Manager
+                    - listbox [aria-hidden] [ref=e240]
+                    - combobox [ref=e243]:
+                      - list [ref=e244]:
+                        - listitem [ref=e245]:
+                          - searchbox "Search employee..." [ref=e246]
+                  - generic [ref=e247]:
+                    - generic [ref=e248]: Employee Tag
+                    - listbox [aria-hidden] [ref=e249]
+                    - combobox [ref=e252]:
+                      - list [ref=e253]:
+                        - listitem [ref=e254]:
+                          - searchbox "Select employee tag..." [ref=e255]
+              - generic [ref=e256]: Advanced
+              - generic [ref=e266]: Group By
+            - generic [ref=e274]:
+              - button "Clear all" [ref=e275] [cursor=pointer]
+              - button "Apply" [ref=e280] [cursor=pointer]
+          - button "Actions" [ref=e287] [cursor=pointer]
+      - generic [ref=e292]:
+        - generic [ref=e293]:
+          - generic [ref=e294]: 01 Nov 2026 – 30 Nov 2026 · 59 Employees Click A Name To Open The Calendar, Or A Day To Regularise Just That Day.
+          - generic [ref=e295]:
+            - button "" [ref=e296]
+            - generic [ref=e298]: 1 / 2
+            - button "" [ref=e299] [cursor=pointer]
+        - table [ref=e302]:
+          - rowgroup [ref=e303]:
+            - row [ref=e304]:
+              - columnheader "Employee" [ref=e305]
+              - columnheader "1 Sun" [ref=e306]:
+                - text: "1"
+                - generic [ref=e307]: Sun
+              - columnheader "2 Mon" [ref=e308]:
+                - text: "2"
+                - generic [ref=e309]: Mon
+              - columnheader "3 Tue" [ref=e310]:
+                - text: "3"
+                - generic [ref=e311]: Tue
+              - columnheader "4 Wed" [ref=e312]:
+                - text: "4"
+                - generic [ref=e313]: Wed
+              - columnheader "5 Thu" [ref=e314]:
+                - text: "5"
+                - generic [ref=e315]: Thu
+              - columnheader "6 Fri" [ref=e316]:
+                - text: "6"
+                - generic [ref=e317]: Fri
+              - columnheader "7 Sat" [ref=e318]:
+                - text: "7"
+                - generic [ref=e319]: Sat
+              - columnheader "8 Sun" [ref=e320]:
+                - text: "8"
+                - generic [ref=e321]: Sun
+              - columnheader "9 Mon" [ref=e322]:
+                - text: "9"
+                - generic [ref=e323]: Mon
+              - columnheader "10 Tue" [ref=e324]:
+                - text: "10"
+                - generic [ref=e325]: Tue
+              - columnheader "11 Wed" [ref=e326]:
+                - text: "11"
+                - generic [ref=e327]: Wed
+              - columnheader "12 Thu" [ref=e328]:
+                - text: "12"
+                - generic [ref=e329]: Thu
+              - columnheader "13 Fri" [ref=e330]:
+                - text: "13"
+                - generic [ref=e331]: Fri
+              - columnheader "14 Sat" [ref=e332]:
+                - text: "14"
+                - generic [ref=e333]: Sat
+              - columnheader "15 Sun" [ref=e334]:
+                - text: "15"
+                - generic [ref=e335]: Sun
+              - columnheader "16 Mon" [ref=e336]:
+                - text: "16"
+                - generic [ref=e337]: Mon
+              - columnheader "17 Tue" [ref=e338]:
+                - text: "17"
+                - generic [ref=e339]: Tue
+              - columnheader "18 Wed" [ref=e340]:
+                - text: "18"
+                - generic [ref=e341]: Wed
+              - columnheader "19 Thu" [ref=e342]:
+                - text: "19"
+                - generic [ref=e343]: Thu
+              - columnheader "20 Fri" [ref=e344]:
+                - text: "20"
+                - generic [ref=e345]: Fri
+              - columnheader "21 Sat" [ref=e346]:
+                - text: "21"
+                - generic [ref=e347]: Sat
+              - columnheader "22 Sun" [ref=e348]:
+                - text: "22"
+                - generic [ref=e349]: Sun
+              - columnheader "23 Mon" [ref=e350]:
+                - text: "23"
+                - generic [ref=e351]: Mon
+              - columnheader "24 Tue" [ref=e352]:
+                - text: "24"
+                - generic [ref=e353]: Tue
+              - columnheader "25 Wed" [ref=e354]:
+                - text: "25"
+                - generic [ref=e355]: Wed
+              - columnheader "26 Thu" [ref=e356]:
+                - text: "26"
+                - generic [ref=e357]: Thu
+              - columnheader "27 Fri" [ref=e358]:
+                - text: "27"
+                - generic [ref=e359]: Fri
+              - columnheader "28 Sat" [ref=e360]:
+                - text: "28"
+                - generic [ref=e361]: Sat
+              - columnheader "29 Sun" [ref=e362]:
+                - text: "29"
+                - generic [ref=e363]: Sun
+              - columnheader "30 Mon" [ref=e364]:
+                - text: "30"
+                - generic [ref=e365]: Mon
+          - rowgroup [ref=e366]:
+            - row [ref=e367]:
+              - cell "ABCD G PEP1794492315241" [ref=e368] [cursor=pointer]:
+                - generic [ref=e369]: ABCD G
+                - generic [ref=e370]: PEP1794492315241
+              - cell "WO" [ref=e371] [cursor=pointer]
+              - cell "A" [ref=e373] [cursor=pointer]
+              - cell "A" [ref=e375] [cursor=pointer]
+              - cell "A" [ref=e377] [cursor=pointer]
+              - cell "A" [ref=e379] [cursor=pointer]
+              - cell "A" [ref=e381] [cursor=pointer]
+              - cell "WO" [ref=e383] [cursor=pointer]
+              - cell "WO" [ref=e385] [cursor=pointer]
+              - cell "A" [ref=e387] [cursor=pointer]
+              - cell "A" [ref=e389] [cursor=pointer]
+              - cell "A" [ref=e391] [cursor=pointer]
+              - cell "A" [ref=e393] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e395] [cursor=pointer]
+              - cell "WO" [ref=e397] [cursor=pointer]
+              - cell "WO" [ref=e399] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e401] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e403] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e405] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e407] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e409] [cursor=pointer]
+              - cell "WO" [ref=e411] [cursor=pointer]
+              - cell "WO" [ref=e413] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e415] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e417] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e419] [cursor=pointer]
+              - cell "H" [ref=e421] [cursor=pointer]
+              - cell "H" [ref=e423] [cursor=pointer]
+              - cell "H" [ref=e425] [cursor=pointer]
+              - cell "WO" [ref=e427] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e429] [cursor=pointer]
+            - row [ref=e431]:
+              - cell "Adam Admin" [ref=e432] [cursor=pointer]
+              - cell "WO" [ref=e434] [cursor=pointer]
+              - cell "P" [ref=e436] [cursor=pointer]
+              - cell "P" [ref=e438] [cursor=pointer]
+              - cell "P" [ref=e440] [cursor=pointer]
+              - cell "P" [ref=e442] [cursor=pointer]
+              - cell "P" [ref=e444] [cursor=pointer]
+              - cell "WO" [ref=e446] [cursor=pointer]
+              - cell "WO" [ref=e448] [cursor=pointer]
+              - cell "P" [ref=e450] [cursor=pointer]
+              - cell "P" [ref=e453] [cursor=pointer]
+              - cell "P" [ref=e455] [cursor=pointer]
+              - cell "A" [ref=e457] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e459] [cursor=pointer]
+              - cell "WO" [ref=e461] [cursor=pointer]
+              - cell "WO" [ref=e463] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e465] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e467] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e469] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e471] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e473] [cursor=pointer]
+              - cell "WO" [ref=e475] [cursor=pointer]
+              - cell "UL" [ref=e477] [cursor=pointer]
+              - cell "UL" [ref=e479] [cursor=pointer]
+              - cell "PL" [ref=e481] [cursor=pointer]
+              - cell "PL" [ref=e483] [cursor=pointer]
+              - cell "H" [ref=e485] [cursor=pointer]
+              - cell "H" [ref=e487] [cursor=pointer]
+              - cell "H" [ref=e489] [cursor=pointer]
+              - cell "WO" [ref=e491] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e493] [cursor=pointer]
+            - row [ref=e495]:
+              - cell "Ahmed Hassan NTI0008" [ref=e496] [cursor=pointer]:
+                - generic [ref=e497]: Ahmed Hassan
+                - generic [ref=e498]: NTI0008
+              - cell "WO" [ref=e499] [cursor=pointer]
+              - cell "P" [ref=e501] [cursor=pointer]
+              - cell "A" [ref=e503] [cursor=pointer]
+              - cell "A" [ref=e505] [cursor=pointer]
+              - cell "P" [ref=e507] [cursor=pointer]
+              - cell "P" [ref=e509] [cursor=pointer]
+              - cell "WO" [ref=e511] [cursor=pointer]
+              - cell "WO" [ref=e513] [cursor=pointer]
+              - cell "PL" [ref=e515] [cursor=pointer]
+              - cell "P" [ref=e517] [cursor=pointer]
+              - cell "P" [ref=e519] [cursor=pointer]
+              - cell "SH" [ref=e521] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e523] [cursor=pointer]
+              - cell "WO" [ref=e525] [cursor=pointer]
+              - cell "WO" [ref=e527] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e529] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e531] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e533] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e535] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e537] [cursor=pointer]
+              - cell "WO" [ref=e539] [cursor=pointer]
+              - cell "WO" [ref=e541] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e543] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e545] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e547] [cursor=pointer]
+              - cell "H" [ref=e549] [cursor=pointer]
+              - cell "H" [ref=e551] [cursor=pointer]
+              - cell "H" [ref=e553] [cursor=pointer]
+              - cell "WO" [ref=e555] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e557] [cursor=pointer]
+            - row [ref=e559]:
+              - cell "Aisha Okafor NTI0011" [ref=e560] [cursor=pointer]:
+                - generic [ref=e561]: Aisha Okafor
+                - generic [ref=e562]: NTI0011
+              - cell "WO" [ref=e563] [cursor=pointer]
+              - cell "P" [ref=e565] [cursor=pointer]
+              - cell "A" [ref=e567] [cursor=pointer]
+              - cell "P/SH" [ref=e569] [cursor=pointer]
+              - cell "P" [ref=e571] [cursor=pointer]
+              - cell "P/SH" [ref=e573] [cursor=pointer]
+              - cell "WO" [ref=e575] [cursor=pointer]
+              - cell "WO" [ref=e577] [cursor=pointer]
+              - cell "A" [ref=e579] [cursor=pointer]
+              - cell "PL" [ref=e581] [cursor=pointer]
+              - cell "PL" [ref=e583] [cursor=pointer]
+              - cell "PL" [ref=e585] [cursor=pointer]
+              - cell "PL" [ref=e587] [cursor=pointer]
+              - cell "PL" [ref=e589] [cursor=pointer]
+              - cell "WO" [ref=e591] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e593] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e595] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e597] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e599] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e601] [cursor=pointer]
+              - cell "WO" [ref=e603] [cursor=pointer]
+              - cell "WO" [ref=e605] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e607] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e609] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e611] [cursor=pointer]
+              - cell "H" [ref=e613] [cursor=pointer]
+              - cell "H" [ref=e615] [cursor=pointer]
+              - cell "H" [ref=e617] [cursor=pointer]
+              - cell "WO" [ref=e619] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e621] [cursor=pointer]
+            - row [ref=e623]:
+              - cell "Akn K PEP15" [ref=e624] [cursor=pointer]:
+                - generic [ref=e625]: Akn K
+                - generic [ref=e626]: PEP15
+              - cell "WO" [ref=e627] [cursor=pointer]
+              - cell "A" [ref=e629] [cursor=pointer]
+              - cell "A" [ref=e631] [cursor=pointer]
+              - cell "A" [ref=e633] [cursor=pointer]
+              - cell "A" [ref=e635] [cursor=pointer]
+              - cell "A" [ref=e637] [cursor=pointer]
+              - cell "WO" [ref=e639] [cursor=pointer]
+              - cell "WO" [ref=e641] [cursor=pointer]
+              - cell "A" [ref=e643] [cursor=pointer]
+              - cell "A" [ref=e645] [cursor=pointer]
+              - cell "A" [ref=e647] [cursor=pointer]
+              - cell "A" [ref=e649] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e651] [cursor=pointer]
+              - cell "WO" [ref=e653] [cursor=pointer]
+              - cell "WO" [ref=e655] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e657] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e659] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e661] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e663] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e665] [cursor=pointer]
+              - cell "WO" [ref=e667] [cursor=pointer]
+              - cell "WO" [ref=e669] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e671] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e673] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e675] [cursor=pointer]
+              - cell "H" [ref=e677] [cursor=pointer]
+              - cell "H" [ref=e679] [cursor=pointer]
+              - cell "H" [ref=e681] [cursor=pointer]
+              - cell "WO" [ref=e683] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e685] [cursor=pointer]
+            - row [ref=e687]:
+              - cell "BRITI SCIENTIFIC PEP770" [ref=e688] [cursor=pointer]:
+                - generic [ref=e689]: BRITI SCIENTIFIC
+                - generic [ref=e690]: PEP770
+              - cell "WO" [ref=e691] [cursor=pointer]
+              - cell "A" [ref=e693] [cursor=pointer]
+              - cell "A" [ref=e695] [cursor=pointer]
+              - cell "A" [ref=e697] [cursor=pointer]
+              - cell "A" [ref=e699] [cursor=pointer]
+              - cell "A" [ref=e701] [cursor=pointer]
+              - cell "WO" [ref=e703] [cursor=pointer]
+              - cell "WO" [ref=e705] [cursor=pointer]
+              - cell "A" [ref=e707] [cursor=pointer]
+              - cell "A" [ref=e709] [cursor=pointer]
+              - cell "A" [ref=e711] [cursor=pointer]
+              - cell "A" [ref=e713] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e715] [cursor=pointer]
+              - cell "WO" [ref=e717] [cursor=pointer]
+              - cell "WO" [ref=e719] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e721] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e723] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e725] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e727] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e729] [cursor=pointer]
+              - cell "WO" [ref=e731] [cursor=pointer]
+              - cell "WO" [ref=e733] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e735] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e737] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e739] [cursor=pointer]
+              - cell "H" [ref=e741] [cursor=pointer]
+              - cell "H" [ref=e743] [cursor=pointer]
+              - cell "H" [ref=e745] [cursor=pointer]
+              - cell "WO" [ref=e747] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e749] [cursor=pointer]
+            - row [ref=e751]:
+              - cell "Brandon Foster NTI0028" [ref=e752] [cursor=pointer]:
+                - generic [ref=e753]: Brandon Foster
+                - generic [ref=e754]: NTI0028
+              - cell "WO" [ref=e755] [cursor=pointer]
+              - cell "A" [ref=e757] [cursor=pointer]
+              - cell "P" [ref=e759] [cursor=pointer]
+              - cell "P" [ref=e761] [cursor=pointer]
+              - cell "P" [ref=e763] [cursor=pointer]
+              - cell "P" [ref=e765] [cursor=pointer]
+              - cell "WO" [ref=e767] [cursor=pointer]
+              - cell "WO" [ref=e769] [cursor=pointer]
+              - cell "P" [ref=e771] [cursor=pointer]
+              - cell "P" [ref=e773] [cursor=pointer]
+              - cell "P" [ref=e775] [cursor=pointer]
+              - cell "SH" [ref=e777] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e779] [cursor=pointer]
+              - cell "WO" [ref=e781] [cursor=pointer]
+              - cell "WO" [ref=e783] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e785] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e787] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e789] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e791] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e793] [cursor=pointer]
+              - cell "WO" [ref=e795] [cursor=pointer]
+              - cell "WO" [ref=e797] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e799] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e801] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e803] [cursor=pointer]
+              - cell "UL" [ref=e805] [cursor=pointer]
+              - cell "UL" [ref=e807] [cursor=pointer]
+              - cell "H" [ref=e809] [cursor=pointer]
+              - cell "WO" [ref=e811] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e813] [cursor=pointer]
+            - row [ref=e815]:
+              - cell "Chloe Dubois NTI0015" [ref=e816] [cursor=pointer]:
+                - generic [ref=e817]: Chloe Dubois
+                - generic [ref=e818]: NTI0015
+              - cell "WO" [ref=e819] [cursor=pointer]
+              - cell "A" [ref=e821] [cursor=pointer]
+              - cell "P" [ref=e823] [cursor=pointer]
+              - cell "P" [ref=e825] [cursor=pointer]
+              - cell "P" [ref=e827] [cursor=pointer]
+              - cell "P" [ref=e829] [cursor=pointer]
+              - cell "WO" [ref=e831] [cursor=pointer]
+              - cell "WO" [ref=e833] [cursor=pointer]
+              - cell "P" [ref=e835] [cursor=pointer]
+              - cell "P" [ref=e837] [cursor=pointer]
+              - cell "P" [ref=e839] [cursor=pointer]
+              - cell "SH" [ref=e841] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e843] [cursor=pointer]
+              - cell "WO" [ref=e845] [cursor=pointer]
+              - cell "WO" [ref=e847] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e849] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e851] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e853] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e855] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e857] [cursor=pointer]
+              - cell "WO" [ref=e859] [cursor=pointer]
+              - cell "WO" [ref=e861] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e863] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e865] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e867] [cursor=pointer]
+              - cell "H" [ref=e869] [cursor=pointer]
+              - cell "H" [ref=e871] [cursor=pointer]
+              - cell "H" [ref=e873] [cursor=pointer]
+              - cell "WO" [ref=e875] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e877] [cursor=pointer]
+            - row [ref=e879]:
+              - cell "Daniel Nguyen NTI0002" [ref=e880] [cursor=pointer]:
+                - generic [ref=e881]: Daniel Nguyen
+                - generic [ref=e882]: NTI0002
+              - cell "WO" [ref=e883] [cursor=pointer]
+              - cell "PL" [ref=e885] [cursor=pointer]
+              - cell "P" [ref=e887] [cursor=pointer]
+              - cell "P" [ref=e889] [cursor=pointer]
+              - cell "P" [ref=e891] [cursor=pointer]
+              - cell "P" [ref=e893] [cursor=pointer]
+              - cell "WO" [ref=e895] [cursor=pointer]
+              - cell "WO" [ref=e897] [cursor=pointer]
+              - cell "P" [ref=e899] [cursor=pointer]
+              - cell "P" [ref=e901] [cursor=pointer]
+              - cell "P" [ref=e903] [cursor=pointer]
+              - cell "SH" [ref=e905] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e907] [cursor=pointer]
+              - cell "WO" [ref=e909] [cursor=pointer]
+              - cell "WO" [ref=e911] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e913] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e915] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e917] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e919] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e921] [cursor=pointer]
+              - cell "WO" [ref=e923] [cursor=pointer]
+              - cell "WO" [ref=e925] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e927] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e929] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e931] [cursor=pointer]
+              - cell "H" [ref=e933] [cursor=pointer]
+              - cell "H" [ref=e935] [cursor=pointer]
+              - cell "H" [ref=e937] [cursor=pointer]
+              - cell "WO" [ref=e939] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e941] [cursor=pointer]
+            - row [ref=e943]:
+              - cell "Emily Carter NTI0001" [ref=e944] [cursor=pointer]:
+                - generic [ref=e945]: Emily Carter
+                - generic [ref=e946]: NTI0001
+              - cell "WO" [ref=e947] [cursor=pointer]
+              - cell "PL" [ref=e949] [cursor=pointer]
+              - cell "P" [ref=e951] [cursor=pointer]
+              - cell "A" [ref=e953] [cursor=pointer]
+              - cell "A" [ref=e955] [cursor=pointer]
+              - cell "P" [ref=e957] [cursor=pointer]
+              - cell "WO" [ref=e959] [cursor=pointer]
+              - cell "WO" [ref=e961] [cursor=pointer]
+              - cell "P" [ref=e963] [cursor=pointer]
+              - cell "P" [ref=e965] [cursor=pointer]
+              - cell "A" [ref=e967] [cursor=pointer]
+              - cell "P" [ref=e969] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e972] [cursor=pointer]
+              - cell "WO" [ref=e974] [cursor=pointer]
+              - cell "WO" [ref=e976] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e978] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e980] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e982] [cursor=pointer]
+              - cell "PL" [ref=e984] [cursor=pointer]
+              - cell "PL" [ref=e986] [cursor=pointer]
+              - cell "WO" [ref=e988] [cursor=pointer]
+              - cell "WO" [ref=e990] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e992] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e994] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e996] [cursor=pointer]
+              - cell "H" [ref=e998] [cursor=pointer]
+              - cell "H" [ref=e1000] [cursor=pointer]
+              - cell "H" [ref=e1002] [cursor=pointer]
+              - cell "WO" [ref=e1004] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e1006] [cursor=pointer]
+            - row [ref=e1008]:
+              - cell "Ethan Park NTI0024" [ref=e1009] [cursor=pointer]:
+                - generic [ref=e1010]: Ethan Park
+                - generic [ref=e1011]: NTI0024
+              - cell "WO" [ref=e1012] [cursor=pointer]
+              - cell "P" [ref=e1014] [cursor=pointer]
+              - cell "A" [ref=e1016] [cursor=pointer]
+              - cell "A" [ref=e1018] [cursor=pointer]
+              - cell "A" [ref=e1020] [cursor=pointer]
+              - cell "P" [ref=e1022] [cursor=pointer]
+              - cell "WO" [ref=e1024] [cursor=pointer]
+              - cell "WO" [ref=e1026] [cursor=pointer]
+              - cell "A" [ref=e1028] [cursor=pointer]
+              - cell "A" [ref=e1030] [cursor=pointer]
+              - cell "A" [ref=e1032] [cursor=pointer]
+              - cell "SH" [ref=e1034] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e1036] [cursor=pointer]
+              - cell "WO" [ref=e1038] [cursor=pointer]
+              - cell "WO" [ref=e1040] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e1042] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e1044] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e1046] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e1048] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e1050] [cursor=pointer]
+              - cell "WO" [ref=e1052] [cursor=pointer]
+              - cell "WO" [ref=e1054] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e1056] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e1058] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e1060] [cursor=pointer]
+              - cell "H" [ref=e1062] [cursor=pointer]
+              - cell "H" [ref=e1064] [cursor=pointer]
+              - cell "H" [ref=e1066] [cursor=pointer]
+              - cell "WO" [ref=e1068] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e1070] [cursor=pointer]
+            - row [ref=e1072]:
+              - cell "Fatima Khan NTI0029" [ref=e1073] [cursor=pointer]:
+                - generic [ref=e1074]: Fatima Khan
+                - generic [ref=e1075]: NTI0029
+              - cell "WO" [ref=e1076] [cursor=pointer]
+              - cell "P" [ref=e1078] [cursor=pointer]
+              - cell "P" [ref=e1080] [cursor=pointer]
+              - cell "P" [ref=e1082] [cursor=pointer]
+              - cell "P" [ref=e1084] [cursor=pointer]
+              - cell "A" [ref=e1086] [cursor=pointer]
+              - cell "WO" [ref=e1088] [cursor=pointer]
+              - cell "WO" [ref=e1090] [cursor=pointer]
+              - cell "P" [ref=e1092] [cursor=pointer]
+              - cell "P" [ref=e1094] [cursor=pointer]
+              - cell "P" [ref=e1096] [cursor=pointer]
+              - cell "SH" [ref=e1098] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e1100] [cursor=pointer]
+              - cell "WO" [ref=e1102] [cursor=pointer]
+              - cell "WO" [ref=e1104] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e1106] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e1108] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e1110] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e1112] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e1114] [cursor=pointer]
+              - cell "WO" [ref=e1116] [cursor=pointer]
+              - cell "WO" [ref=e1118] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e1120] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e1122] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e1124] [cursor=pointer]
+              - cell "H" [ref=e1126] [cursor=pointer]
+              - cell "H" [ref=e1128] [cursor=pointer]
+              - cell "H" [ref=e1130] [cursor=pointer]
+              - cell "WO" [ref=e1132] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e1134] [cursor=pointer]
+            - row [ref=e1136]:
+              - cell "Fdrzuyy O PEP395" [ref=e1137] [cursor=pointer]:
+                - generic [ref=e1138]: Fdrzuyy O
+                - generic [ref=e1139]: PEP395
+              - cell "WO" [ref=e1140] [cursor=pointer]
+              - cell "A" [ref=e1142] [cursor=pointer]
+              - cell "A" [ref=e1144] [cursor=pointer]
+              - cell "A" [ref=e1146] [cursor=pointer]
+              - cell "A" [ref=e1148] [cursor=pointer]
+              - cell "A" [ref=e1150] [cursor=pointer]
+              - cell "WO" [ref=e1152] [cursor=pointer]
+              - cell "WO" [ref=e1154] [cursor=pointer]
+              - cell "A" [ref=e1156] [cursor=pointer]
+              - cell "A" [ref=e1158] [cursor=pointer]
+              - cell "A" [ref=e1160] [cursor=pointer]
+              - cell "A" [ref=e1162] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e1164] [cursor=pointer]
+              - cell "WO" [ref=e1166] [cursor=pointer]
+              - cell "WO" [ref=e1168] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e1170] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e1172] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e1174] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e1176] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e1178] [cursor=pointer]
+              - cell "WO" [ref=e1180] [cursor=pointer]
+              - cell "WO" [ref=e1182] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e1184] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e1186] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e1188] [cursor=pointer]
+              - cell "H" [ref=e1190] [cursor=pointer]
+              - cell "H" [ref=e1192] [cursor=pointer]
+              - cell "H" [ref=e1194] [cursor=pointer]
+              - cell "WO" [ref=e1196] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e1198] [cursor=pointer]
+            - row [ref=e1200]:
+              - cell "Fpcpxpd P PEP847" [ref=e1201] [cursor=pointer]:
+                - generic [ref=e1202]: Fpcpxpd P
+                - generic [ref=e1203]: PEP847
+              - cell "WO" [ref=e1204] [cursor=pointer]
+              - cell "A" [ref=e1206] [cursor=pointer]
+              - cell "A" [ref=e1208] [cursor=pointer]
+              - cell "A" [ref=e1210] [cursor=pointer]
+              - cell "A" [ref=e1212] [cursor=pointer]
+              - cell "A" [ref=e1214] [cursor=pointer]
+              - cell "WO" [ref=e1216] [cursor=pointer]
+              - cell "WO" [ref=e1218] [cursor=pointer]
+              - cell "A" [ref=e1220] [cursor=pointer]
+              - cell "A" [ref=e1222] [cursor=pointer]
+              - cell "A" [ref=e1224] [cursor=pointer]
+              - cell "A" [ref=e1226] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e1228] [cursor=pointer]
+              - cell "WO" [ref=e1230] [cursor=pointer]
+              - cell "WO" [ref=e1232] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e1234] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e1236] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e1238] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e1240] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e1242] [cursor=pointer]
+              - cell "WO" [ref=e1244] [cursor=pointer]
+              - cell "WO" [ref=e1246] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e1248] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e1250] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e1252] [cursor=pointer]
+              - cell "H" [ref=e1254] [cursor=pointer]
+              - cell "H" [ref=e1256] [cursor=pointer]
+              - cell "H" [ref=e1258] [cursor=pointer]
+              - cell "WO" [ref=e1260] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e1262] [cursor=pointer]
+            - row [ref=e1264]:
+              - cell "Gavin Garcia PEP769" [ref=e1265] [cursor=pointer]:
+                - generic [ref=e1266]: Gavin Garcia
+                - generic [ref=e1267]: PEP769
+              - cell "WO" [ref=e1268] [cursor=pointer]
+              - cell "A" [ref=e1270] [cursor=pointer]
+              - cell "A" [ref=e1272] [cursor=pointer]
+              - cell "A" [ref=e1274] [cursor=pointer]
+              - cell "A" [ref=e1276] [cursor=pointer]
+              - cell "A" [ref=e1278] [cursor=pointer]
+              - cell "WO" [ref=e1280] [cursor=pointer]
+              - cell "WO" [ref=e1282] [cursor=pointer]
+              - cell "A" [ref=e1284] [cursor=pointer]
+              - cell "A" [ref=e1286] [cursor=pointer]
+              - cell "A" [ref=e1288] [cursor=pointer]
+              - cell "A" [ref=e1290] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e1292] [cursor=pointer]
+              - cell "WO" [ref=e1294] [cursor=pointer]
+              - cell "WO" [ref=e1296] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e1298] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e1300] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e1302] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e1304] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e1306] [cursor=pointer]
+              - cell "WO" [ref=e1308] [cursor=pointer]
+              - cell "WO" [ref=e1310] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e1312] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e1314] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e1316] [cursor=pointer]
+              - cell "H" [ref=e1318] [cursor=pointer]
+              - cell "H" [ref=e1320] [cursor=pointer]
+              - cell "H" [ref=e1322] [cursor=pointer]
+              - cell "WO" [ref=e1324] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e1326] [cursor=pointer]
+            - row [ref=e1328]:
+              - cell "Grace Sullivan NTI0019" [ref=e1329] [cursor=pointer]:
+                - generic [ref=e1330]: Grace Sullivan
+                - generic [ref=e1331]: NTI0019
+              - cell "WO" [ref=e1332] [cursor=pointer]
+              - cell "A" [ref=e1334] [cursor=pointer]
+              - cell "P" [ref=e1336] [cursor=pointer]
+              - cell "P" [ref=e1338] [cursor=pointer]
+              - cell "P" [ref=e1340] [cursor=pointer]
+              - cell "A" [ref=e1342] [cursor=pointer]
+              - cell "WO" [ref=e1344] [cursor=pointer]
+              - cell "WO" [ref=e1346] [cursor=pointer]
+              - cell "P" [ref=e1348] [cursor=pointer]
+              - cell "P" [ref=e1350] [cursor=pointer]
+              - cell "P" [ref=e1352] [cursor=pointer]
+              - cell "SH" [ref=e1354] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e1356] [cursor=pointer]
+              - cell "WO" [ref=e1358] [cursor=pointer]
+              - cell "WO" [ref=e1360] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e1362] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e1364] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e1366] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e1368] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e1370] [cursor=pointer]
+              - cell "WO" [ref=e1372] [cursor=pointer]
+              - cell "WO" [ref=e1374] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e1376] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e1378] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e1380] [cursor=pointer]
+              - cell "H" [ref=e1382] [cursor=pointer]
+              - cell "PL" [ref=e1384] [cursor=pointer]
+              - cell "PL" [ref=e1386] [cursor=pointer]
+              - cell "WO" [ref=e1388] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e1390] [cursor=pointer]
+            - row [ref=e1392]:
+              - cell "Hannah Kim NTI0009" [ref=e1393] [cursor=pointer]:
+                - generic [ref=e1394]: Hannah Kim
+                - generic [ref=e1395]: NTI0009
+              - cell "WO" [ref=e1396] [cursor=pointer]
+              - cell "A" [ref=e1398] [cursor=pointer]
+              - cell "P" [ref=e1400] [cursor=pointer]
+              - cell "P" [ref=e1402] [cursor=pointer]
+              - cell "P" [ref=e1404] [cursor=pointer]
+              - cell "P" [ref=e1406] [cursor=pointer]
+              - cell "WO" [ref=e1408] [cursor=pointer]
+              - cell "WO" [ref=e1410] [cursor=pointer]
+              - cell "P" [ref=e1412] [cursor=pointer]
+              - cell "P/SH" [ref=e1415] [cursor=pointer]
+              - cell "P" [ref=e1417] [cursor=pointer]
+              - cell "SH" [ref=e1419] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e1421] [cursor=pointer]
+              - cell "WO" [ref=e1423] [cursor=pointer]
+              - cell "WO" [ref=e1425] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e1427] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e1429] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e1431] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e1433] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e1435] [cursor=pointer]
+              - cell "WO" [ref=e1437] [cursor=pointer]
+              - cell "WO" [ref=e1439] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e1441] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e1443] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e1445] [cursor=pointer]
+              - cell "H" [ref=e1447] [cursor=pointer]
+              - cell "H" [ref=e1449] [cursor=pointer]
+              - cell "H" [ref=e1451] [cursor=pointer]
+              - cell "WO" [ref=e1453] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e1455] [cursor=pointer]
+            - row [ref=e1457]:
+              - cell "Hoa Lai PEP1794477177494" [ref=e1458] [cursor=pointer]:
+                - generic [ref=e1459]: Hoa Lai
+                - generic [ref=e1460]: PEP1794477177494
+              - cell "WO" [ref=e1461] [cursor=pointer]
+              - cell "A" [ref=e1463] [cursor=pointer]
+              - cell "A" [ref=e1465] [cursor=pointer]
+              - cell "A" [ref=e1467] [cursor=pointer]
+              - cell "A" [ref=e1469] [cursor=pointer]
+              - cell "A" [ref=e1471] [cursor=pointer]
+              - cell "WO" [ref=e1473] [cursor=pointer]
+              - cell "WO" [ref=e1475] [cursor=pointer]
+              - cell "A" [ref=e1477] [cursor=pointer]
+              - cell "A" [ref=e1479] [cursor=pointer]
+              - cell "A" [ref=e1481] [cursor=pointer]
+              - cell "A" [ref=e1483] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e1485] [cursor=pointer]
+              - cell "WO" [ref=e1487] [cursor=pointer]
+              - cell "WO" [ref=e1489] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e1491] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e1493] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e1495] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e1497] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e1499] [cursor=pointer]
+              - cell "WO" [ref=e1501] [cursor=pointer]
+              - cell "WO" [ref=e1503] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e1505] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e1507] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e1509] [cursor=pointer]
+              - cell "H" [ref=e1511] [cursor=pointer]
+              - cell "H" [ref=e1513] [cursor=pointer]
+              - cell "H" [ref=e1515] [cursor=pointer]
+              - cell "WO" [ref=e1517] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e1519] [cursor=pointer]
+            - row [ref=e1521]:
+              - cell "Hoa Lai PEP1794483227512" [ref=e1522] [cursor=pointer]:
+                - generic [ref=e1523]: Hoa Lai
+                - generic [ref=e1524]: PEP1794483227512
+              - cell "WO" [ref=e1525] [cursor=pointer]
+              - cell "A" [ref=e1527] [cursor=pointer]
+              - cell "A" [ref=e1529] [cursor=pointer]
+              - cell "A" [ref=e1531] [cursor=pointer]
+              - cell "A" [ref=e1533] [cursor=pointer]
+              - cell "A" [ref=e1535] [cursor=pointer]
+              - cell "WO" [ref=e1537] [cursor=pointer]
+              - cell "WO" [ref=e1539] [cursor=pointer]
+              - cell "A" [ref=e1541] [cursor=pointer]
+              - cell "A" [ref=e1543] [cursor=pointer]
+              - cell "A" [ref=e1545] [cursor=pointer]
+              - cell "A" [ref=e1547] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e1549] [cursor=pointer]
+              - cell "WO" [ref=e1551] [cursor=pointer]
+              - cell "WO" [ref=e1553] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e1555] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e1557] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e1559] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e1561] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e1563] [cursor=pointer]
+              - cell "WO" [ref=e1565] [cursor=pointer]
+              - cell "WO" [ref=e1567] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e1569] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e1571] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e1573] [cursor=pointer]
+              - cell "H" [ref=e1575] [cursor=pointer]
+              - cell "H" [ref=e1577] [cursor=pointer]
+              - cell "H" [ref=e1579] [cursor=pointer]
+              - cell "WO" [ref=e1581] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e1583] [cursor=pointer]
+            - row [ref=e1585]:
+              - cell "Hoa Lai PEP1794490698862" [ref=e1586] [cursor=pointer]:
+                - generic [ref=e1587]: Hoa Lai
+                - generic [ref=e1588]: PEP1794490698862
+              - cell "WO" [ref=e1589] [cursor=pointer]
+              - cell "A" [ref=e1591] [cursor=pointer]
+              - cell "A" [ref=e1593] [cursor=pointer]
+              - cell "A" [ref=e1595] [cursor=pointer]
+              - cell "A" [ref=e1597] [cursor=pointer]
+              - cell "A" [ref=e1599] [cursor=pointer]
+              - cell "WO" [ref=e1601] [cursor=pointer]
+              - cell "WO" [ref=e1603] [cursor=pointer]
+              - cell "A" [ref=e1605] [cursor=pointer]
+              - cell "A" [ref=e1607] [cursor=pointer]
+              - cell "A" [ref=e1609] [cursor=pointer]
+              - cell "A" [ref=e1611] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e1613] [cursor=pointer]
+              - cell "WO" [ref=e1615] [cursor=pointer]
+              - cell "WO" [ref=e1617] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e1619] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e1621] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e1623] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e1625] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e1627] [cursor=pointer]
+              - cell "WO" [ref=e1629] [cursor=pointer]
+              - cell "WO" [ref=e1631] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e1633] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e1635] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e1637] [cursor=pointer]
+              - cell "H" [ref=e1639] [cursor=pointer]
+              - cell "H" [ref=e1641] [cursor=pointer]
+              - cell "H" [ref=e1643] [cursor=pointer]
+              - cell "WO" [ref=e1645] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e1647] [cursor=pointer]
+            - row [ref=e1649]:
+              - cell "Hoa Lai PEP1794492315239" [ref=e1650] [cursor=pointer]:
+                - generic [ref=e1651]: Hoa Lai
+                - generic [ref=e1652]: PEP1794492315239
+              - cell "WO" [ref=e1653] [cursor=pointer]
+              - cell "A" [ref=e1655] [cursor=pointer]
+              - cell "A" [ref=e1657] [cursor=pointer]
+              - cell "A" [ref=e1659] [cursor=pointer]
+              - cell "A" [ref=e1661] [cursor=pointer]
+              - cell "A" [ref=e1663] [cursor=pointer]
+              - cell "WO" [ref=e1665] [cursor=pointer]
+              - cell "WO" [ref=e1667] [cursor=pointer]
+              - cell "A" [ref=e1669] [cursor=pointer]
+              - cell "A" [ref=e1671] [cursor=pointer]
+              - cell "A" [ref=e1673] [cursor=pointer]
+              - cell "A" [ref=e1675] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e1677] [cursor=pointer]
+              - cell "WO" [ref=e1679] [cursor=pointer]
+              - cell "WO" [ref=e1681] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e1683] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e1685] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e1687] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e1689] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e1691] [cursor=pointer]
+              - cell "WO" [ref=e1693] [cursor=pointer]
+              - cell "WO" [ref=e1695] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e1697] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e1699] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e1701] [cursor=pointer]
+              - cell "H" [ref=e1703] [cursor=pointer]
+              - cell "H" [ref=e1705] [cursor=pointer]
+              - cell "H" [ref=e1707] [cursor=pointer]
+              - cell "WO" [ref=e1709] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e1711] [cursor=pointer]
+            - row [ref=e1713]:
+              - cell "Hoa Lai PEP1794477177495" [ref=e1714] [cursor=pointer]:
+                - generic [ref=e1715]: Hoa Lai
+                - generic [ref=e1716]: PEP1794477177495
+              - cell "WO" [ref=e1717] [cursor=pointer]
+              - cell "A" [ref=e1719] [cursor=pointer]
+              - cell "A" [ref=e1721] [cursor=pointer]
+              - cell "A" [ref=e1723] [cursor=pointer]
+              - cell "A" [ref=e1725] [cursor=pointer]
+              - cell "A" [ref=e1727] [cursor=pointer]
+              - cell "WO" [ref=e1729] [cursor=pointer]
+              - cell "WO" [ref=e1731] [cursor=pointer]
+              - cell "A" [ref=e1733] [cursor=pointer]
+              - cell "A" [ref=e1735] [cursor=pointer]
+              - cell "A" [ref=e1737] [cursor=pointer]
+              - cell "A" [ref=e1739] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e1741] [cursor=pointer]
+              - cell "WO" [ref=e1743] [cursor=pointer]
+              - cell "WO" [ref=e1745] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e1747] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e1749] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e1751] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e1753] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e1755] [cursor=pointer]
+              - cell "WO" [ref=e1757] [cursor=pointer]
+              - cell "WO" [ref=e1759] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e1761] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e1763] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e1765] [cursor=pointer]
+              - cell "H" [ref=e1767] [cursor=pointer]
+              - cell "H" [ref=e1769] [cursor=pointer]
+              - cell "H" [ref=e1771] [cursor=pointer]
+              - cell "WO" [ref=e1773] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e1775] [cursor=pointer]
+            - row [ref=e1777]:
+              - cell "Hoa Lai PEP1794483227513" [ref=e1778] [cursor=pointer]:
+                - generic [ref=e1779]: Hoa Lai
+                - generic [ref=e1780]: PEP1794483227513
+              - cell "WO" [ref=e1781] [cursor=pointer]
+              - cell "A" [ref=e1783] [cursor=pointer]
+              - cell "A" [ref=e1785] [cursor=pointer]
+              - cell "A" [ref=e1787] [cursor=pointer]
+              - cell "A" [ref=e1789] [cursor=pointer]
+              - cell "A" [ref=e1791] [cursor=pointer]
+              - cell "WO" [ref=e1793] [cursor=pointer]
+              - cell "WO" [ref=e1795] [cursor=pointer]
+              - cell "A" [ref=e1797] [cursor=pointer]
+              - cell "A" [ref=e1799] [cursor=pointer]
+              - cell "A" [ref=e1801] [cursor=pointer]
+              - cell "A" [ref=e1803] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e1805] [cursor=pointer]
+              - cell "WO" [ref=e1807] [cursor=pointer]
+              - cell "WO" [ref=e1809] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e1811] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e1813] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e1815] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e1817] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e1819] [cursor=pointer]
+              - cell "WO" [ref=e1821] [cursor=pointer]
+              - cell "WO" [ref=e1823] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e1825] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e1827] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e1829] [cursor=pointer]
+              - cell "H" [ref=e1831] [cursor=pointer]
+              - cell "H" [ref=e1833] [cursor=pointer]
+              - cell "H" [ref=e1835] [cursor=pointer]
+              - cell "WO" [ref=e1837] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e1839] [cursor=pointer]
+            - row [ref=e1841]:
+              - cell "Hoa Lai PEP1794492315240" [ref=e1842] [cursor=pointer]:
+                - generic [ref=e1843]: Hoa Lai
+                - generic [ref=e1844]: PEP1794492315240
+              - cell "WO" [ref=e1845] [cursor=pointer]
+              - cell "A" [ref=e1847] [cursor=pointer]
+              - cell "A" [ref=e1849] [cursor=pointer]
+              - cell "A" [ref=e1851] [cursor=pointer]
+              - cell "A" [ref=e1853] [cursor=pointer]
+              - cell "A" [ref=e1855] [cursor=pointer]
+              - cell "WO" [ref=e1857] [cursor=pointer]
+              - cell "WO" [ref=e1859] [cursor=pointer]
+              - cell "A" [ref=e1861] [cursor=pointer]
+              - cell "A" [ref=e1863] [cursor=pointer]
+              - cell "A" [ref=e1865] [cursor=pointer]
+              - cell "A" [ref=e1867] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e1869] [cursor=pointer]
+              - cell "WO" [ref=e1871] [cursor=pointer]
+              - cell "WO" [ref=e1873] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e1875] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e1877] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e1879] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e1881] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e1883] [cursor=pointer]
+              - cell "WO" [ref=e1885] [cursor=pointer]
+              - cell "WO" [ref=e1887] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e1889] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e1891] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e1893] [cursor=pointer]
+              - cell "H" [ref=e1895] [cursor=pointer]
+              - cell "H" [ref=e1897] [cursor=pointer]
+              - cell "H" [ref=e1899] [cursor=pointer]
+              - cell "WO" [ref=e1901] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e1903] [cursor=pointer]
+            - row [ref=e1905]:
+              - cell "Hoa Lai PEP1794490698863" [ref=e1906] [cursor=pointer]:
+                - generic [ref=e1907]: Hoa Lai
+                - generic [ref=e1908]: PEP1794490698863
+              - cell "WO" [ref=e1909] [cursor=pointer]
+              - cell "A" [ref=e1911] [cursor=pointer]
+              - cell "A" [ref=e1913] [cursor=pointer]
+              - cell "A" [ref=e1915] [cursor=pointer]
+              - cell "A" [ref=e1917] [cursor=pointer]
+              - cell "A" [ref=e1919] [cursor=pointer]
+              - cell "WO" [ref=e1921] [cursor=pointer]
+              - cell "WO" [ref=e1923] [cursor=pointer]
+              - cell "A" [ref=e1925] [cursor=pointer]
+              - cell "A" [ref=e1927] [cursor=pointer]
+              - cell "A" [ref=e1929] [cursor=pointer]
+              - cell "A" [ref=e1931] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e1933] [cursor=pointer]
+              - cell "WO" [ref=e1935] [cursor=pointer]
+              - cell "WO" [ref=e1937] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e1939] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e1941] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e1943] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e1945] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e1947] [cursor=pointer]
+              - cell "WO" [ref=e1949] [cursor=pointer]
+              - cell "WO" [ref=e1951] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e1953] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e1955] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e1957] [cursor=pointer]
+              - cell "H" [ref=e1959] [cursor=pointer]
+              - cell "H" [ref=e1961] [cursor=pointer]
+              - cell "H" [ref=e1963] [cursor=pointer]
+              - cell "WO" [ref=e1965] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e1967] [cursor=pointer]
+            - row [ref=e1969]:
+              - cell "Hoa Lai PEP1794477177493" [ref=e1970] [cursor=pointer]:
+                - generic [ref=e1971]: Hoa Lai
+                - generic [ref=e1972]: PEP1794477177493
+              - cell "WO" [ref=e1973] [cursor=pointer]
+              - cell "A" [ref=e1975] [cursor=pointer]
+              - cell "A" [ref=e1977] [cursor=pointer]
+              - cell "A" [ref=e1979] [cursor=pointer]
+              - cell "A" [ref=e1981] [cursor=pointer]
+              - cell "A" [ref=e1983] [cursor=pointer]
+              - cell "WO" [ref=e1985] [cursor=pointer]
+              - cell "WO" [ref=e1987] [cursor=pointer]
+              - cell "A" [ref=e1989] [cursor=pointer]
+              - cell "A" [ref=e1991] [cursor=pointer]
+              - cell "A" [ref=e1993] [cursor=pointer]
+              - cell "A" [ref=e1995] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e1997] [cursor=pointer]
+              - cell "WO" [ref=e1999] [cursor=pointer]
+              - cell "WO" [ref=e2001] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e2003] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e2005] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e2007] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e2009] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e2011] [cursor=pointer]
+              - cell "WO" [ref=e2013] [cursor=pointer]
+              - cell "WO" [ref=e2015] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e2017] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e2019] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e2021] [cursor=pointer]
+              - cell "H" [ref=e2023] [cursor=pointer]
+              - cell "H" [ref=e2025] [cursor=pointer]
+              - cell "H" [ref=e2027] [cursor=pointer]
+              - cell "WO" [ref=e2029] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e2031] [cursor=pointer]
+            - row [ref=e2033]:
+              - cell "Hoa Lai PEP1794483227511" [ref=e2034] [cursor=pointer]:
+                - generic [ref=e2035]: Hoa Lai
+                - generic [ref=e2036]: PEP1794483227511
+              - cell "WO" [ref=e2037] [cursor=pointer]
+              - cell "A" [ref=e2039] [cursor=pointer]
+              - cell "A" [ref=e2041] [cursor=pointer]
+              - cell "A" [ref=e2043] [cursor=pointer]
+              - cell "A" [ref=e2045] [cursor=pointer]
+              - cell "A" [ref=e2047] [cursor=pointer]
+              - cell "WO" [ref=e2049] [cursor=pointer]
+              - cell "WO" [ref=e2051] [cursor=pointer]
+              - cell "A" [ref=e2053] [cursor=pointer]
+              - cell "A" [ref=e2055] [cursor=pointer]
+              - cell "A" [ref=e2057] [cursor=pointer]
+              - cell "A" [ref=e2059] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e2061] [cursor=pointer]
+              - cell "WO" [ref=e2063] [cursor=pointer]
+              - cell "WO" [ref=e2065] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e2067] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e2069] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e2071] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e2073] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e2075] [cursor=pointer]
+              - cell "WO" [ref=e2077] [cursor=pointer]
+              - cell "WO" [ref=e2079] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e2081] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e2083] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e2085] [cursor=pointer]
+              - cell "H" [ref=e2087] [cursor=pointer]
+              - cell "H" [ref=e2089] [cursor=pointer]
+              - cell "H" [ref=e2091] [cursor=pointer]
+              - cell "WO" [ref=e2093] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e2095] [cursor=pointer]
+            - row [ref=e2097]:
+              - cell "Hoa Lai PEP1794490698861" [ref=e2098] [cursor=pointer]:
+                - generic [ref=e2099]: Hoa Lai
+                - generic [ref=e2100]: PEP1794490698861
+              - cell "WO" [ref=e2101] [cursor=pointer]
+              - cell "A" [ref=e2103] [cursor=pointer]
+              - cell "A" [ref=e2105] [cursor=pointer]
+              - cell "A" [ref=e2107] [cursor=pointer]
+              - cell "A" [ref=e2109] [cursor=pointer]
+              - cell "A" [ref=e2111] [cursor=pointer]
+              - cell "WO" [ref=e2113] [cursor=pointer]
+              - cell "WO" [ref=e2115] [cursor=pointer]
+              - cell "A" [ref=e2117] [cursor=pointer]
+              - cell "A" [ref=e2119] [cursor=pointer]
+              - cell "A" [ref=e2121] [cursor=pointer]
+              - cell "A" [ref=e2123] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e2125] [cursor=pointer]
+              - cell "WO" [ref=e2127] [cursor=pointer]
+              - cell "WO" [ref=e2129] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e2131] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e2133] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e2135] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e2137] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e2139] [cursor=pointer]
+              - cell "WO" [ref=e2141] [cursor=pointer]
+              - cell "WO" [ref=e2143] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e2145] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e2147] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e2149] [cursor=pointer]
+              - cell "H" [ref=e2151] [cursor=pointer]
+              - cell "H" [ref=e2153] [cursor=pointer]
+              - cell "H" [ref=e2155] [cursor=pointer]
+              - cell "WO" [ref=e2157] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e2159] [cursor=pointer]
+            - row [ref=e2161]:
+              - cell "Hoa Lai PEP1794492315238" [ref=e2162] [cursor=pointer]:
+                - generic [ref=e2163]: Hoa Lai
+                - generic [ref=e2164]: PEP1794492315238
+              - cell "WO" [ref=e2165] [cursor=pointer]
+              - cell "A" [ref=e2167] [cursor=pointer]
+              - cell "A" [ref=e2169] [cursor=pointer]
+              - cell "A" [ref=e2171] [cursor=pointer]
+              - cell "A" [ref=e2173] [cursor=pointer]
+              - cell "A" [ref=e2175] [cursor=pointer]
+              - cell "WO" [ref=e2177] [cursor=pointer]
+              - cell "WO" [ref=e2179] [cursor=pointer]
+              - cell "A" [ref=e2181] [cursor=pointer]
+              - cell "A" [ref=e2183] [cursor=pointer]
+              - cell "A" [ref=e2185] [cursor=pointer]
+              - cell "A" [ref=e2187] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e2189] [cursor=pointer]
+              - cell "WO" [ref=e2191] [cursor=pointer]
+              - cell "WO" [ref=e2193] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e2195] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e2197] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e2199] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e2201] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e2203] [cursor=pointer]
+              - cell "WO" [ref=e2205] [cursor=pointer]
+              - cell "WO" [ref=e2207] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e2209] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e2211] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e2213] [cursor=pointer]
+              - cell "H" [ref=e2215] [cursor=pointer]
+              - cell "H" [ref=e2217] [cursor=pointer]
+              - cell "H" [ref=e2219] [cursor=pointer]
+              - cell "WO" [ref=e2221] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e2223] [cursor=pointer]
+            - row [ref=e2225]:
+              - cell "Isabella Rossi NTI0013" [ref=e2226] [cursor=pointer]:
+                - generic [ref=e2227]: Isabella Rossi
+                - generic [ref=e2228]: NTI0013
+              - cell "WO" [ref=e2229] [cursor=pointer]
+              - cell "P" [ref=e2231] [cursor=pointer]
+              - cell "P/SH" [ref=e2233] [cursor=pointer]
+              - cell "P/SH" [ref=e2235] [cursor=pointer]
+              - cell "P" [ref=e2237] [cursor=pointer]
+              - cell "A" [ref=e2239] [cursor=pointer]
+              - cell "WO" [ref=e2241] [cursor=pointer]
+              - cell "WO" [ref=e2243] [cursor=pointer]
+              - cell "P/SH" [ref=e2245] [cursor=pointer]
+              - cell "P" [ref=e2247] [cursor=pointer]
+              - cell "P" [ref=e2249] [cursor=pointer]
+              - cell "SH" [ref=e2251] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e2253] [cursor=pointer]
+              - cell "WO" [ref=e2255] [cursor=pointer]
+              - cell "WO" [ref=e2257] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e2259] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e2261] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e2263] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e2265] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e2267] [cursor=pointer]
+              - cell "PL" [ref=e2269] [cursor=pointer]
+              - cell "PL" [ref=e2271] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e2273] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e2275] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e2277] [cursor=pointer]
+              - cell "H" [ref=e2279] [cursor=pointer]
+              - cell "H" [ref=e2281] [cursor=pointer]
+              - cell "H" [ref=e2283] [cursor=pointer]
+              - cell "WO" [ref=e2285] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e2287] [cursor=pointer]
+            - row [ref=e2289]:
+              - cell "Ixyuyfd P PEP789" [ref=e2290] [cursor=pointer]:
+                - generic [ref=e2291]: Ixyuyfd P
+                - generic [ref=e2292]: PEP789
+              - cell "WO" [ref=e2293] [cursor=pointer]
+              - cell "A" [ref=e2295] [cursor=pointer]
+              - cell "A" [ref=e2297] [cursor=pointer]
+              - cell "A" [ref=e2299] [cursor=pointer]
+              - cell "A" [ref=e2301] [cursor=pointer]
+              - cell "A" [ref=e2303] [cursor=pointer]
+              - cell "WO" [ref=e2305] [cursor=pointer]
+              - cell "WO" [ref=e2307] [cursor=pointer]
+              - cell "A" [ref=e2309] [cursor=pointer]
+              - cell "A" [ref=e2311] [cursor=pointer]
+              - cell "A" [ref=e2313] [cursor=pointer]
+              - cell "A" [ref=e2315] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e2317] [cursor=pointer]
+              - cell "WO" [ref=e2319] [cursor=pointer]
+              - cell "WO" [ref=e2321] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e2323] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e2325] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e2327] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e2329] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e2331] [cursor=pointer]
+              - cell "WO" [ref=e2333] [cursor=pointer]
+              - cell "WO" [ref=e2335] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e2337] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e2339] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e2341] [cursor=pointer]
+              - cell "H" [ref=e2343] [cursor=pointer]
+              - cell "H" [ref=e2345] [cursor=pointer]
+              - cell "H" [ref=e2347] [cursor=pointer]
+              - cell "WO" [ref=e2349] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e2351] [cursor=pointer]
+            - row [ref=e2353]:
+              - cell "Jacob Rosenberg NTI0010" [ref=e2354] [cursor=pointer]:
+                - generic [ref=e2355]: Jacob Rosenberg
+                - generic [ref=e2356]: NTI0010
+              - cell "WO" [ref=e2357] [cursor=pointer]
+              - cell "P" [ref=e2359] [cursor=pointer]
+              - cell "P" [ref=e2361] [cursor=pointer]
+              - cell "P/SH" [ref=e2363] [cursor=pointer]
+              - cell "A" [ref=e2365] [cursor=pointer]
+              - cell "P" [ref=e2367] [cursor=pointer]
+              - cell "WO" [ref=e2369] [cursor=pointer]
+              - cell "WO" [ref=e2371] [cursor=pointer]
+              - cell "P/SH" [ref=e2373] [cursor=pointer]
+              - cell "P" [ref=e2375] [cursor=pointer]
+              - cell "A" [ref=e2378] [cursor=pointer]
+              - cell "SH" [ref=e2380] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e2382] [cursor=pointer]
+              - cell "WO" [ref=e2384] [cursor=pointer]
+              - cell "WO" [ref=e2386] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e2388] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e2390] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e2392] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e2394] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e2396] [cursor=pointer]
+              - cell "WO" [ref=e2398] [cursor=pointer]
+              - cell "WO" [ref=e2400] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e2402] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e2404] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e2406] [cursor=pointer]
+              - cell "H" [ref=e2408] [cursor=pointer]
+              - cell "H" [ref=e2410] [cursor=pointer]
+              - cell "UL" [ref=e2412] [cursor=pointer]
+              - cell "UL" [ref=e2414] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e2416] [cursor=pointer]
+            - row [ref=e2418]:
+              - cell "Jscqbev V PEP768" [ref=e2419] [cursor=pointer]:
+                - generic [ref=e2420]: Jscqbev V
+                - generic [ref=e2421]: PEP768
+              - cell "WO" [ref=e2422] [cursor=pointer]
+              - cell "A" [ref=e2424] [cursor=pointer]
+              - cell "A" [ref=e2426] [cursor=pointer]
+              - cell "A" [ref=e2428] [cursor=pointer]
+              - cell "A" [ref=e2430] [cursor=pointer]
+              - cell "A" [ref=e2432] [cursor=pointer]
+              - cell "WO" [ref=e2434] [cursor=pointer]
+              - cell "WO" [ref=e2436] [cursor=pointer]
+              - cell "A" [ref=e2438] [cursor=pointer]
+              - cell "A" [ref=e2440] [cursor=pointer]
+              - cell "A" [ref=e2442] [cursor=pointer]
+              - cell "A" [ref=e2444] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e2446] [cursor=pointer]
+              - cell "WO" [ref=e2448] [cursor=pointer]
+              - cell "WO" [ref=e2450] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e2452] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e2454] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e2456] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e2458] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e2460] [cursor=pointer]
+              - cell "WO" [ref=e2462] [cursor=pointer]
+              - cell "WO" [ref=e2464] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e2466] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e2468] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e2470] [cursor=pointer]
+              - cell "H" [ref=e2472] [cursor=pointer]
+              - cell "H" [ref=e2474] [cursor=pointer]
+              - cell "H" [ref=e2476] [cursor=pointer]
+              - cell "WO" [ref=e2478] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e2480] [cursor=pointer]
+            - row [ref=e2482]:
+              - cell "Liam O'Connor NTI0012" [ref=e2483] [cursor=pointer]:
+                - generic [ref=e2484]: Liam O'Connor
+                - generic [ref=e2485]: NTI0012
+              - cell "WO" [ref=e2486] [cursor=pointer]
+              - cell "P" [ref=e2488] [cursor=pointer]
+              - cell "P/SH" [ref=e2491] [cursor=pointer]
+              - cell "P" [ref=e2493] [cursor=pointer]
+              - cell "P" [ref=e2495] [cursor=pointer]
+              - cell "P" [ref=e2497] [cursor=pointer]
+              - cell "WO" [ref=e2499] [cursor=pointer]
+              - cell "WO" [ref=e2501] [cursor=pointer]
+              - cell "P" [ref=e2503] [cursor=pointer]
+              - cell "UL" [ref=e2505] [cursor=pointer]
+              - cell "UL" [ref=e2507] [cursor=pointer]
+              - cell "UL" [ref=e2509] [cursor=pointer]
+              - cell "UL" [ref=e2511] [cursor=pointer]
+              - cell "UL" [ref=e2513] [cursor=pointer]
+              - cell "WO" [ref=e2515] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e2517] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e2519] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e2521] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e2523] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e2525] [cursor=pointer]
+              - cell "WO" [ref=e2527] [cursor=pointer]
+              - cell "WO" [ref=e2529] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e2531] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e2533] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e2535] [cursor=pointer]
+              - cell "H" [ref=e2537] [cursor=pointer]
+              - cell "H" [ref=e2539] [cursor=pointer]
+              - cell "H" [ref=e2541] [cursor=pointer]
+              - cell "WO" [ref=e2543] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e2545] [cursor=pointer]
+            - row [ref=e2547]:
+              - cell "Lucia Fernandez NTI0023" [ref=e2548] [cursor=pointer]:
+                - generic [ref=e2549]: Lucia Fernandez
+                - generic [ref=e2550]: NTI0023
+              - cell "WO" [ref=e2551] [cursor=pointer]
+              - cell "P" [ref=e2553] [cursor=pointer]
+              - cell "P" [ref=e2555] [cursor=pointer]
+              - cell "P" [ref=e2557] [cursor=pointer]
+              - cell "A" [ref=e2559] [cursor=pointer]
+              - cell "P" [ref=e2561] [cursor=pointer]
+              - cell "WO" [ref=e2563] [cursor=pointer]
+              - cell "WO" [ref=e2565] [cursor=pointer]
+              - cell "P" [ref=e2567] [cursor=pointer]
+              - cell "P" [ref=e2569] [cursor=pointer]
+              - cell "A" [ref=e2571] [cursor=pointer]
+              - cell "SH" [ref=e2573] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e2575] [cursor=pointer]
+              - cell "WO" [ref=e2577] [cursor=pointer]
+              - cell "WO" [ref=e2579] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e2581] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e2583] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e2585] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e2587] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e2589] [cursor=pointer]
+              - cell "WO" [ref=e2591] [cursor=pointer]
+              - cell "WO" [ref=e2593] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e2595] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e2597] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e2599] [cursor=pointer]
+              - cell "H" [ref=e2601] [cursor=pointer]
+              - cell "H" [ref=e2603] [cursor=pointer]
+              - cell "H" [ref=e2605] [cursor=pointer]
+              - cell "WO" [ref=e2607] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e2609] [cursor=pointer]
+            - row [ref=e2611]:
+              - cell "Marcus Johnson NTI0004" [ref=e2612] [cursor=pointer]:
+                - generic [ref=e2613]: Marcus Johnson
+                - generic [ref=e2614]: NTI0004
+              - cell "WO" [ref=e2615] [cursor=pointer]
+              - cell "P" [ref=e2617] [cursor=pointer]
+              - cell "P" [ref=e2619] [cursor=pointer]
+              - cell "PL" [ref=e2621] [cursor=pointer]
+              - cell "A" [ref=e2623] [cursor=pointer]
+              - cell "A" [ref=e2625] [cursor=pointer]
+              - cell "WO" [ref=e2627] [cursor=pointer]
+              - cell "WO" [ref=e2629] [cursor=pointer]
+              - cell "P" [ref=e2631] [cursor=pointer]
+              - cell "A" [ref=e2633] [cursor=pointer]
+              - cell "A" [ref=e2635] [cursor=pointer]
+              - cell "SH" [ref=e2637] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e2639] [cursor=pointer]
+              - cell "WO" [ref=e2641] [cursor=pointer]
+              - cell "WO" [ref=e2643] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e2645] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e2647] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e2649] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e2651] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e2653] [cursor=pointer]
+              - cell "WO" [ref=e2655] [cursor=pointer]
+              - cell "UL" [ref=e2657] [cursor=pointer]
+              - cell "UL" [ref=e2659] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e2661] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e2663] [cursor=pointer]
+              - cell "H" [ref=e2665] [cursor=pointer]
+              - cell "H" [ref=e2667] [cursor=pointer]
+              - cell "H" [ref=e2669] [cursor=pointer]
+              - cell "WO" [ref=e2671] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e2673] [cursor=pointer]
+            - row [ref=e2675]:
+              - cell "Maria Gonzalez NTI0017" [ref=e2676] [cursor=pointer]:
+                - generic [ref=e2677]: Maria Gonzalez
+                - generic [ref=e2678]: NTI0017
+              - cell "WO" [ref=e2679] [cursor=pointer]
+              - cell "P" [ref=e2681] [cursor=pointer]
+              - cell "P" [ref=e2683] [cursor=pointer]
+              - cell "A" [ref=e2685] [cursor=pointer]
+              - cell "P" [ref=e2687] [cursor=pointer]
+              - cell "P" [ref=e2689] [cursor=pointer]
+              - cell "WO" [ref=e2691] [cursor=pointer]
+              - cell "WO" [ref=e2693] [cursor=pointer]
+              - cell "P" [ref=e2695] [cursor=pointer]
+              - cell "P" [ref=e2697] [cursor=pointer]
+              - cell "P" [ref=e2699] [cursor=pointer]
+              - cell "SH" [ref=e2701] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e2703] [cursor=pointer]
+              - cell "WO" [ref=e2705] [cursor=pointer]
+              - cell "WO" [ref=e2707] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e2709] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e2711] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e2713] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e2715] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e2717] [cursor=pointer]
+              - cell "WO" [ref=e2719] [cursor=pointer]
+              - cell "WO" [ref=e2721] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e2723] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e2725] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e2727] [cursor=pointer]
+              - cell "H" [ref=e2729] [cursor=pointer]
+              - cell "H" [ref=e2731] [cursor=pointer]
+              - cell "H" [ref=e2733] [cursor=pointer]
+              - cell "WO" [ref=e2735] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e2737] [cursor=pointer]
+            - row [ref=e2739]:
+              - cell "Mei Lin Chen NTI0027" [ref=e2740] [cursor=pointer]:
+                - generic [ref=e2741]: Mei Lin Chen
+                - generic [ref=e2742]: NTI0027
+              - cell "WO" [ref=e2743] [cursor=pointer]
+              - cell "P" [ref=e2745] [cursor=pointer]
+              - cell "P" [ref=e2747] [cursor=pointer]
+              - cell "P" [ref=e2749] [cursor=pointer]
+              - cell "P" [ref=e2751] [cursor=pointer]
+              - cell "P" [ref=e2753] [cursor=pointer]
+              - cell "WO" [ref=e2755] [cursor=pointer]
+              - cell "WO" [ref=e2757] [cursor=pointer]
+              - cell "P" [ref=e2759] [cursor=pointer]
+              - cell "P" [ref=e2761] [cursor=pointer]
+              - cell "P" [ref=e2763] [cursor=pointer]
+              - cell "SH" [ref=e2765] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e2767] [cursor=pointer]
+              - cell "WO" [ref=e2769] [cursor=pointer]
+              - cell "WO" [ref=e2771] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e2773] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e2775] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e2777] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e2779] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e2781] [cursor=pointer]
+              - cell "WO" [ref=e2783] [cursor=pointer]
+              - cell "WO" [ref=e2785] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e2787] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e2789] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e2791] [cursor=pointer]
+              - cell "H" [ref=e2793] [cursor=pointer]
+              - cell "H" [ref=e2795] [cursor=pointer]
+              - cell "H" [ref=e2797] [cursor=pointer]
+              - cell "WO" [ref=e2799] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e2801] [cursor=pointer]
+            - row [ref=e2803]:
+              - cell "Natalie Cohen NTI0021" [ref=e2804] [cursor=pointer]:
+                - generic [ref=e2805]: Natalie Cohen
+                - generic [ref=e2806]: NTI0021
+              - cell "WO" [ref=e2807] [cursor=pointer]
+              - cell "P" [ref=e2809] [cursor=pointer]
+              - cell "P/SH" [ref=e2811] [cursor=pointer]
+              - cell "P" [ref=e2813] [cursor=pointer]
+              - cell "P" [ref=e2815] [cursor=pointer]
+              - cell "P" [ref=e2817] [cursor=pointer]
+              - cell "WO" [ref=e2819] [cursor=pointer]
+              - cell "WO" [ref=e2821] [cursor=pointer]
+              - cell "P/SH" [ref=e2823] [cursor=pointer]
+              - cell "P" [ref=e2825] [cursor=pointer]
+              - cell "P" [ref=e2827] [cursor=pointer]
+              - cell "UL" [ref=e2829] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e2831] [cursor=pointer]
+              - cell "WO" [ref=e2833] [cursor=pointer]
+              - cell "WO" [ref=e2835] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e2837] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e2839] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e2841] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e2843] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e2845] [cursor=pointer]
+              - cell "WO" [ref=e2847] [cursor=pointer]
+              - cell "WO" [ref=e2849] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e2851] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e2853] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e2855] [cursor=pointer]
+              - cell "H" [ref=e2857] [cursor=pointer]
+              - cell "H" [ref=e2859] [cursor=pointer]
+              - cell "H" [ref=e2861] [cursor=pointer]
+              - cell "WO" [ref=e2863] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e2865] [cursor=pointer]
+            - row [ref=e2867]:
+              - cell "Noah Mitchell NTI0030" [ref=e2868] [cursor=pointer]:
+                - generic [ref=e2869]: Noah Mitchell
+                - generic [ref=e2870]: NTI0030
+              - cell "WO" [ref=e2871] [cursor=pointer]
+              - cell "P" [ref=e2873] [cursor=pointer]
+              - cell "P" [ref=e2875] [cursor=pointer]
+              - cell "A" [ref=e2877] [cursor=pointer]
+              - cell "P" [ref=e2879] [cursor=pointer]
+              - cell "P" [ref=e2881] [cursor=pointer]
+              - cell "WO" [ref=e2883] [cursor=pointer]
+              - cell "WO" [ref=e2885] [cursor=pointer]
+              - cell "P" [ref=e2887] [cursor=pointer]
+              - cell "A" [ref=e2889] [cursor=pointer]
+              - cell "P" [ref=e2891] [cursor=pointer]
+              - cell "SH" [ref=e2893] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e2895] [cursor=pointer]
+              - cell "WO" [ref=e2897] [cursor=pointer]
+              - cell "WO" [ref=e2899] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e2901] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e2903] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e2905] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e2907] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e2909] [cursor=pointer]
+              - cell "WO" [ref=e2911] [cursor=pointer]
+              - cell "WO" [ref=e2913] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e2915] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e2917] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e2919] [cursor=pointer]
+              - cell "H" [ref=e2921] [cursor=pointer]
+              - cell "H" [ref=e2923] [cursor=pointer]
+              - cell "H" [ref=e2925] [cursor=pointer]
+              - cell "WO" [ref=e2927] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e2929] [cursor=pointer]
+            - row [ref=e2931]:
+              - cell "Olivia Bennett NTI0007" [ref=e2932] [cursor=pointer]:
+                - generic [ref=e2933]: Olivia Bennett
+                - generic [ref=e2934]: NTI0007
+              - cell "WO" [ref=e2935] [cursor=pointer]
+              - cell "P" [ref=e2937] [cursor=pointer]
+              - cell "P" [ref=e2939] [cursor=pointer]
+              - cell "P" [ref=e2941] [cursor=pointer]
+              - cell "P" [ref=e2943] [cursor=pointer]
+              - cell "P" [ref=e2945] [cursor=pointer]
+              - cell "WO" [ref=e2947] [cursor=pointer]
+              - cell "WO" [ref=e2949] [cursor=pointer]
+              - cell "P" [ref=e2951] [cursor=pointer]
+              - cell "P" [ref=e2954] [cursor=pointer]
+              - cell "P" [ref=e2956] [cursor=pointer]
+              - cell "SH" [ref=e2958] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e2960] [cursor=pointer]
+              - cell "WO" [ref=e2962] [cursor=pointer]
+              - cell "WO" [ref=e2964] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e2966] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e2968] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e2970] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e2972] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e2974] [cursor=pointer]
+              - cell "WO" [ref=e2976] [cursor=pointer]
+              - cell "WO" [ref=e2978] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e2980] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e2982] [cursor=pointer]
+              - cell "PL" [ref=e2984] [cursor=pointer]
+              - cell "PL" [ref=e2986] [cursor=pointer]
+              - cell "H" [ref=e2988] [cursor=pointer]
+              - cell "H" [ref=e2990] [cursor=pointer]
+              - cell "WO" [ref=e2992] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e2994] [cursor=pointer]
+            - row [ref=e2996]:
+              - cell "Priya Raman NTI0003" [ref=e2997] [cursor=pointer]:
+                - generic [ref=e2998]: Priya Raman
+                - generic [ref=e2999]: NTI0003
+              - cell "WO" [ref=e3000] [cursor=pointer]
+              - cell "P" [ref=e3002] [cursor=pointer]
+              - cell "P" [ref=e3004] [cursor=pointer]
+              - cell "P" [ref=e3007] [cursor=pointer]
+              - cell "P" [ref=e3009] [cursor=pointer]
+              - cell "A" [ref=e3011] [cursor=pointer]
+              - cell "WO" [ref=e3013] [cursor=pointer]
+              - cell "WO" [ref=e3015] [cursor=pointer]
+              - cell "P" [ref=e3017] [cursor=pointer]
+              - cell "P" [ref=e3019] [cursor=pointer]
+              - cell "P" [ref=e3021] [cursor=pointer]
+              - cell "SH" [ref=e3023] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e3025] [cursor=pointer]
+              - cell "WO" [ref=e3027] [cursor=pointer]
+              - cell "WO" [ref=e3029] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e3031] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e3033] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e3035] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e3037] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e3039] [cursor=pointer]
+              - cell "WO" [ref=e3041] [cursor=pointer]
+              - cell "WO" [ref=e3043] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e3045] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e3047] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e3049] [cursor=pointer]
+              - cell "H" [ref=e3051] [cursor=pointer]
+              - cell "H" [ref=e3053] [cursor=pointer]
+              - cell "H" [ref=e3055] [cursor=pointer]
+              - cell "WO" [ref=e3057] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e3059] [cursor=pointer]
+            - row [ref=e3061]:
+              - cell "QA Employee08d4c467a242 PEP08d4c467a242" [ref=e3062] [cursor=pointer]:
+                - generic [ref=e3063]: QA Employee08d4c467a242
+                - generic [ref=e3064]: PEP08d4c467a242
+              - cell "WO" [ref=e3065] [cursor=pointer]
+              - cell "A" [ref=e3067] [cursor=pointer]
+              - cell "A" [ref=e3069] [cursor=pointer]
+              - cell "A" [ref=e3071] [cursor=pointer]
+              - cell "A" [ref=e3073] [cursor=pointer]
+              - cell "A" [ref=e3075] [cursor=pointer]
+              - cell "WO" [ref=e3077] [cursor=pointer]
+              - cell "WO" [ref=e3079] [cursor=pointer]
+              - cell "A" [ref=e3081] [cursor=pointer]
+              - cell "A" [ref=e3083] [cursor=pointer]
+              - cell "A" [ref=e3085] [cursor=pointer]
+              - cell "A" [ref=e3087] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e3089] [cursor=pointer]
+              - cell "WO" [ref=e3091] [cursor=pointer]
+              - cell "WO" [ref=e3093] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e3095] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e3097] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e3099] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e3101] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e3103] [cursor=pointer]
+              - cell "WO" [ref=e3105] [cursor=pointer]
+              - cell "WO" [ref=e3107] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e3109] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e3111] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e3113] [cursor=pointer]
+              - cell "H" [ref=e3115] [cursor=pointer]
+              - cell "H" [ref=e3117] [cursor=pointer]
+              - cell "H" [ref=e3119] [cursor=pointer]
+              - cell "WO" [ref=e3121] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e3123] [cursor=pointer]
+            - row [ref=e3125]:
+              - cell "QA Employee139839b26238 PEP139839b26238" [ref=e3126] [cursor=pointer]:
+                - generic [ref=e3127]: QA Employee139839b26238
+                - generic [ref=e3128]: PEP139839b26238
+              - cell "WO" [ref=e3129] [cursor=pointer]
+              - cell "A" [ref=e3131] [cursor=pointer]
+              - cell "A" [ref=e3133] [cursor=pointer]
+              - cell "A" [ref=e3135] [cursor=pointer]
+              - cell "A" [ref=e3137] [cursor=pointer]
+              - cell "A" [ref=e3139] [cursor=pointer]
+              - cell "WO" [ref=e3141] [cursor=pointer]
+              - cell "WO" [ref=e3143] [cursor=pointer]
+              - cell "A" [ref=e3145] [cursor=pointer]
+              - cell "A" [ref=e3147] [cursor=pointer]
+              - cell "A" [ref=e3149] [cursor=pointer]
+              - cell "A" [ref=e3151] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e3153] [cursor=pointer]
+              - cell "WO" [ref=e3155] [cursor=pointer]
+              - cell "WO" [ref=e3157] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e3159] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e3161] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e3163] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e3165] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e3167] [cursor=pointer]
+              - cell "WO" [ref=e3169] [cursor=pointer]
+              - cell "WO" [ref=e3171] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e3173] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e3175] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e3177] [cursor=pointer]
+              - cell "H" [ref=e3179] [cursor=pointer]
+              - cell "H" [ref=e3181] [cursor=pointer]
+              - cell "H" [ref=e3183] [cursor=pointer]
+              - cell "WO" [ref=e3185] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e3187] [cursor=pointer]
+            - row [ref=e3189]:
+              - cell "QA Employee47a9123ce868 PEP47a9123ce868" [ref=e3190] [cursor=pointer]:
+                - generic [ref=e3191]: QA Employee47a9123ce868
+                - generic [ref=e3192]: PEP47a9123ce868
+              - cell "WO" [ref=e3193] [cursor=pointer]
+              - cell "A" [ref=e3195] [cursor=pointer]
+              - cell "A" [ref=e3197] [cursor=pointer]
+              - cell "A" [ref=e3199] [cursor=pointer]
+              - cell "A" [ref=e3201] [cursor=pointer]
+              - cell "A" [ref=e3203] [cursor=pointer]
+              - cell "WO" [ref=e3205] [cursor=pointer]
+              - cell "WO" [ref=e3207] [cursor=pointer]
+              - cell "A" [ref=e3209] [cursor=pointer]
+              - cell "A" [ref=e3211] [cursor=pointer]
+              - cell "A" [ref=e3213] [cursor=pointer]
+              - cell "A" [ref=e3215] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e3217] [cursor=pointer]
+              - cell "WO" [ref=e3219] [cursor=pointer]
+              - cell "WO" [ref=e3221] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e3223] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e3225] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e3227] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e3229] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e3231] [cursor=pointer]
+              - cell "WO" [ref=e3233] [cursor=pointer]
+              - cell "WO" [ref=e3235] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e3237] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e3239] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e3241] [cursor=pointer]
+              - cell "H" [ref=e3243] [cursor=pointer]
+              - cell "H" [ref=e3245] [cursor=pointer]
+              - cell "H" [ref=e3247] [cursor=pointer]
+              - cell "WO" [ref=e3249] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e3251] [cursor=pointer]
+            - row [ref=e3253]:
+              - cell "QA Employee597ec0508797 PEP597ec0508797" [ref=e3254] [cursor=pointer]:
+                - generic [ref=e3255]: QA Employee597ec0508797
+                - generic [ref=e3256]: PEP597ec0508797
+              - cell "WO" [ref=e3257] [cursor=pointer]
+              - cell "A" [ref=e3259] [cursor=pointer]
+              - cell "A" [ref=e3261] [cursor=pointer]
+              - cell "A" [ref=e3263] [cursor=pointer]
+              - cell "A" [ref=e3265] [cursor=pointer]
+              - cell "A" [ref=e3267] [cursor=pointer]
+              - cell "WO" [ref=e3269] [cursor=pointer]
+              - cell "WO" [ref=e3271] [cursor=pointer]
+              - cell "A" [ref=e3273] [cursor=pointer]
+              - cell "A" [ref=e3275] [cursor=pointer]
+              - cell "A" [ref=e3277] [cursor=pointer]
+              - cell "A" [ref=e3279] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e3281] [cursor=pointer]
+              - cell "WO" [ref=e3283] [cursor=pointer]
+              - cell "WO" [ref=e3285] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e3287] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e3289] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e3291] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e3293] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e3295] [cursor=pointer]
+              - cell "WO" [ref=e3297] [cursor=pointer]
+              - cell "WO" [ref=e3299] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e3301] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e3303] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e3305] [cursor=pointer]
+              - cell "H" [ref=e3307] [cursor=pointer]
+              - cell "H" [ref=e3309] [cursor=pointer]
+              - cell "H" [ref=e3311] [cursor=pointer]
+              - cell "WO" [ref=e3313] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e3315] [cursor=pointer]
+            - row [ref=e3317]:
+              - cell "QA Employee6232fa967843 PEP6232fa967843" [ref=e3318] [cursor=pointer]:
+                - generic [ref=e3319]: QA Employee6232fa967843
+                - generic [ref=e3320]: PEP6232fa967843
+              - cell "WO" [ref=e3321] [cursor=pointer]
+              - cell "A" [ref=e3323] [cursor=pointer]
+              - cell "A" [ref=e3325] [cursor=pointer]
+              - cell "A" [ref=e3327] [cursor=pointer]
+              - cell "A" [ref=e3329] [cursor=pointer]
+              - cell "A" [ref=e3331] [cursor=pointer]
+              - cell "WO" [ref=e3333] [cursor=pointer]
+              - cell "WO" [ref=e3335] [cursor=pointer]
+              - cell "A" [ref=e3337] [cursor=pointer]
+              - cell "A" [ref=e3339] [cursor=pointer]
+              - cell "A" [ref=e3341] [cursor=pointer]
+              - cell "A" [ref=e3343] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e3345] [cursor=pointer]
+              - cell "WO" [ref=e3347] [cursor=pointer]
+              - cell "WO" [ref=e3349] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e3351] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e3353] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e3355] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e3357] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e3359] [cursor=pointer]
+              - cell "WO" [ref=e3361] [cursor=pointer]
+              - cell "WO" [ref=e3363] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e3365] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e3367] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e3369] [cursor=pointer]
+              - cell "H" [ref=e3371] [cursor=pointer]
+              - cell "H" [ref=e3373] [cursor=pointer]
+              - cell "H" [ref=e3375] [cursor=pointer]
+              - cell "WO" [ref=e3377] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e3379] [cursor=pointer]
+            - row [ref=e3381]:
+              - cell "QA Employeea7c196223a73 PEPa7c196223a73" [ref=e3382] [cursor=pointer]:
+                - generic [ref=e3383]: QA Employeea7c196223a73
+                - generic [ref=e3384]: PEPa7c196223a73
+              - cell "WO" [ref=e3385] [cursor=pointer]
+              - cell "A" [ref=e3387] [cursor=pointer]
+              - cell "A" [ref=e3389] [cursor=pointer]
+              - cell "A" [ref=e3391] [cursor=pointer]
+              - cell "A" [ref=e3393] [cursor=pointer]
+              - cell "A" [ref=e3395] [cursor=pointer]
+              - cell "WO" [ref=e3397] [cursor=pointer]
+              - cell "WO" [ref=e3399] [cursor=pointer]
+              - cell "A" [ref=e3401] [cursor=pointer]
+              - cell "A" [ref=e3403] [cursor=pointer]
+              - cell "A" [ref=e3405] [cursor=pointer]
+              - cell "A" [ref=e3407] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e3409] [cursor=pointer]
+              - cell "WO" [ref=e3411] [cursor=pointer]
+              - cell "WO" [ref=e3413] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e3415] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e3417] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e3419] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e3421] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e3423] [cursor=pointer]
+              - cell "WO" [ref=e3425] [cursor=pointer]
+              - cell "WO" [ref=e3427] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e3429] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e3431] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e3433] [cursor=pointer]
+              - cell "H" [ref=e3435] [cursor=pointer]
+              - cell "H" [ref=e3437] [cursor=pointer]
+              - cell "H" [ref=e3439] [cursor=pointer]
+              - cell "WO" [ref=e3441] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e3443] [cursor=pointer]
+            - row [ref=e3445]:
+              - cell "QA Employeecd109c0baf9f PEPcd109c0baf9f" [ref=e3446] [cursor=pointer]:
+                - generic [ref=e3447]: QA Employeecd109c0baf9f
+                - generic [ref=e3448]: PEPcd109c0baf9f
+              - cell "WO" [ref=e3449] [cursor=pointer]
+              - cell "A" [ref=e3451] [cursor=pointer]
+              - cell "A" [ref=e3453] [cursor=pointer]
+              - cell "A" [ref=e3455] [cursor=pointer]
+              - cell "A" [ref=e3457] [cursor=pointer]
+              - cell "A" [ref=e3459] [cursor=pointer]
+              - cell "WO" [ref=e3461] [cursor=pointer]
+              - cell "WO" [ref=e3463] [cursor=pointer]
+              - cell "A" [ref=e3465] [cursor=pointer]
+              - cell "A" [ref=e3467] [cursor=pointer]
+              - cell "A" [ref=e3469] [cursor=pointer]
+              - cell "A" [ref=e3471] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e3473] [cursor=pointer]
+              - cell "WO" [ref=e3475] [cursor=pointer]
+              - cell "WO" [ref=e3477] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e3479] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e3481] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e3483] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e3485] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e3487] [cursor=pointer]
+              - cell "WO" [ref=e3489] [cursor=pointer]
+              - cell "WO" [ref=e3491] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e3493] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e3495] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e3497] [cursor=pointer]
+              - cell "H" [ref=e3499] [cursor=pointer]
+              - cell "H" [ref=e3501] [cursor=pointer]
+              - cell "H" [ref=e3503] [cursor=pointer]
+              - cell "WO" [ref=e3505] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e3507] [cursor=pointer]
+            - row [ref=e3509]:
+              - cell "QA Employeee0c6941f4936 PEPe0c6941f4936" [ref=e3510] [cursor=pointer]:
+                - generic [ref=e3511]: QA Employeee0c6941f4936
+                - generic [ref=e3512]: PEPe0c6941f4936
+              - cell "WO" [ref=e3513] [cursor=pointer]
+              - cell "A" [ref=e3515] [cursor=pointer]
+              - cell "A" [ref=e3517] [cursor=pointer]
+              - cell "A" [ref=e3519] [cursor=pointer]
+              - cell "A" [ref=e3521] [cursor=pointer]
+              - cell "A" [ref=e3523] [cursor=pointer]
+              - cell "WO" [ref=e3525] [cursor=pointer]
+              - cell "WO" [ref=e3527] [cursor=pointer]
+              - cell "A" [ref=e3529] [cursor=pointer]
+              - cell "A" [ref=e3531] [cursor=pointer]
+              - cell "A" [ref=e3533] [cursor=pointer]
+              - cell "A" [ref=e3535] [cursor=pointer]
+              - cell "13 Nov 2026 — Upcoming" [ref=e3537] [cursor=pointer]
+              - cell "WO" [ref=e3539] [cursor=pointer]
+              - cell "WO" [ref=e3541] [cursor=pointer]
+              - cell "16 Nov 2026 — Upcoming" [ref=e3543] [cursor=pointer]
+              - cell "17 Nov 2026 — Upcoming" [ref=e3545] [cursor=pointer]
+              - cell "18 Nov 2026 — Upcoming" [ref=e3547] [cursor=pointer]
+              - cell "19 Nov 2026 — Upcoming" [ref=e3549] [cursor=pointer]
+              - cell "20 Nov 2026 — Upcoming" [ref=e3551] [cursor=pointer]
+              - cell "WO" [ref=e3553] [cursor=pointer]
+              - cell "WO" [ref=e3555] [cursor=pointer]
+              - cell "23 Nov 2026 — Upcoming" [ref=e3557] [cursor=pointer]
+              - cell "24 Nov 2026 — Upcoming" [ref=e3559] [cursor=pointer]
+              - cell "25 Nov 2026 — Upcoming" [ref=e3561] [cursor=pointer]
+              - cell "H" [ref=e3563] [cursor=pointer]
+              - cell "H" [ref=e3565] [cursor=pointer]
+              - cell "H" [ref=e3567] [cursor=pointer]
+              - cell "WO" [ref=e3569] [cursor=pointer]
+              - cell "30 Nov 2026 — Upcoming" [ref=e3571] [cursor=pointer]
+        - generic [ref=e3573]:
+          - generic [ref=e3574]: Present (P)
+          - generic [ref=e3576]: Split Day
+          - generic [ref=e3578]: Absent / Short Hours (A / SH)
+          - generic [ref=e3580]: Paid Leave (PL)
+          - generic [ref=e3582]: Unpaid Leave (UL)
+          - generic [ref=e3584]: Week Off (WO)
+          - generic [ref=e3586]: Holiday (H)
+          - generic [ref=e3588]: Upcoming
+          - generic [ref=e3590]: Conflict
+  - log [ref=e3592]
+```
+
+# Test source
+
+```ts
+  1   | const { expect } = require("@playwright/test");
+  2   | 
+  3   | const APP_ERROR = /500 server error|traceback|application error|internal server error|server error/i;
+  4   | 
+  5   | function escapeRegExp(value) {
+  6   |   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  7   | }
+  8   | 
+  9   | async function firstVisible(locator) {
+  10  |   const count = await locator.count().catch(() => 0);
+  11  |   for (let i = 0; i < count; i += 1) {
+  12  |     const item = locator.nth(i);
+  13  |     if (await item.isVisible().catch(() => false)) return item;
+  14  |   }
+  15  |   return null;
+  16  | }
+  17  | 
+  18  | async function closeBlockingNotification(page) {
+  19  |   // Horilla mở All Notifications như một drawer; nút mũi tên nằm ngay trong heading.
+  20  |   // Không tìm nút Close toàn trang vì có thể chọn nhầm nút của drawer khác.
+  21  |   const heading = await firstVisible(page.getByRole("heading", { name: /all notifications/i }));
+  22  |   if (!heading) return;
+  23  | 
+  24  |   const clearAll = await firstVisible(page.getByRole("button", { name: /^clear all$/i }));
+  25  |   if (!clearAll) return; // Drawer đã thu gọn.
+  26  | 
+  27  |   const toggle = await firstVisible(heading.getByRole("button"));
+  28  |   if (toggle) {
+  29  |     await toggle.click({ timeout: 5000 }).catch(() => {});
+  30  |     await expect(clearAll).toBeHidden({ timeout: 5000 }).catch(() => {});
+  31  |   }
+  32  | }
+  33  | 
+  34  | async function waitForPageContent(page, moduleName, pageName) {
+  35  |   // Chờ nội dung ứng dụng được render, không chỉ chờ DOM/body xuất hiện.
+  36  |   const modulePattern = moduleName === "Attendance"
+  37  |     ? /attendance|monthly summary|check.?in|check.?out/i
+  38  |     : moduleName === "Onboarding"
+  39  |       ? /onboarding|candidate|applicant|stage/i
+  40  |       : /offboarding|exit process|resignation|employee/i;
+  41  | 
+  42  |   await expect.poll(async () => {
+  43  |     const text = (await page.locator("body").innerText().catch(() => "")).replace(/\s+/g, " ").trim();
+  44  |     return text.length > 20 && modulePattern.test(text);
+  45  |   }, {
+  46  |     message: `Nội dung ${pageName || moduleName} chưa được render đầy đủ`,
+  47  |     timeout: 20000,
+  48  |     intervals: [250, 500, 1000, 1500],
+  49  |   }).toBeTruthy();
+  50  | 
+  51  |   await closeBlockingNotification(page);
+  52  |   await expect(page.locator("body")).toBeVisible({ timeout: 10000 });
+  53  | }
+  54  | 
+  55  | async function openPage(page, route, moduleName, pageName) {
+  56  |   const target = route.startsWith("http") ? route : route.startsWith("/") ? route : `/${route}`;
+  57  |   await page.goto(target, { waitUntil: "domcontentloaded", timeout: 45000 });
+  58  |   await expect(page.locator("body")).toBeVisible({ timeout: 15000 });
+  59  | 
+  60  |   const expected = new URL(target, process.env.BASE_URL || process.env.HORILLA_BASE_URL || "https://hr.demo.horilla.com");
+  61  |   await expect.poll(() => new URL(page.url()).pathname, {
+  62  |     message: `Website không mở đúng trang ${pageName || moduleName}`,
+  63  |     timeout: 15000,
+> 64  |   }).toBe(expected.pathname);
+      |      ^ Error: Website không mở đúng trang Daily Work Status
+  65  | 
+  66  |   await waitForPageContent(page, moduleName, pageName);
+  67  |   await assertNoApplicationError(page);
+  68  | }
+  69  | 
+  70  | async function findAction(page, pattern, scope = page) {
+  71  |   const regex = pattern instanceof RegExp ? pattern : new RegExp(pattern, "i");
+  72  |   const loose = new RegExp(regex.source.replace(/^\^/, "").replace(/\$/, ""), regex.flags.replace("g", ""));
+  73  |   return await firstVisible(scope.getByRole("button", { name: loose }))
+  74  |     || await firstVisible(scope.getByRole("link", { name: loose }))
+  75  |     // Một số nút Horilla có text ngắn nhưng accessible name bị ghép thêm alt của icon.
+  76  |     || await firstVisible(scope.locator("button, [role=button], a").filter({ hasText: loose }))
+  77  |     || await firstVisible(scope.getByRole("listitem", { name: loose }));
+  78  | }
+  79  | 
+  80  | async function findSearch(page) {
+  81  |   return await firstVisible(page.getByRole("searchbox"))
+  82  |     || await firstVisible(page.getByRole("textbox", { name: /search/i }))
+  83  |     || await firstVisible(page.locator('input[placeholder*="search" i], input[aria-label*="search" i], input[name*="search" i]'));
+  84  | }
+  85  | 
+  86  | async function findFilterPanel(page) {
+  87  |   const heading = await firstVisible(page.getByRole("heading", { name: /^filter\b/i }));
+  88  |   const text = await firstVisible(page.getByText(/^filter\b/i));
+  89  |   const anchor = heading || text;
+  90  |   if (!anchor) return null;
+  91  | 
+  92  |   // Nút Close của Horilla thường đặt icon/alt bên trong button, không có text node
+  93  |   // "Close". Tìm container theo heading và các control của form thay vì text nút.
+  94  |   const panel = anchor.locator("xpath=ancestor::div[.//input or .//select or .//textarea][1]");
+  95  |   return await firstVisible(panel) || anchor;
+  96  | }
+  97  | 
+  98  | async function openFilterPanel(page) {
+  99  |   let panel = await findFilterPanel(page);
+  100 |   if (panel && await panel.isVisible().catch(() => false)) return panel;
+  101 | 
+  102 |   const button = await findAction(page, /^filter$/i);
+  103 |   expect(button, "Trang không có nút Filter khả dụng").not.toBeNull();
+  104 |   await button.click();
+  105 |   await expect.poll(async () => {
+  106 |     const candidate = await findFilterPanel(page);
+  107 |     return Boolean(candidate && await candidate.isVisible().catch(() => false));
+  108 |   }, { message: "Nhấn Filter nhưng bảng bộ lọc không xuất hiện", timeout: 10000 }).toBeTruthy();
+  109 |   panel = await findFilterPanel(page);
+  110 |   expect(panel).not.toBeNull();
+  111 |   return panel;
+  112 | }
+  113 | 
+  114 | async function hasVisibleLocator(locator) {
+  115 |   const count = await locator.count().catch(() => 0);
+  116 |   for (let i = 0; i < count; i += 1) {
+  117 |     if (await locator.nth(i).isVisible().catch(() => false)) return true;
+  118 |   }
+  119 |   return false;
+  120 | }
+  121 | 
+  122 | async function assertListOrEmpty(page) {
+  123 |   // Một số trang Horilla nạp bảng bằng AJAX sau khi DOM đã sẵn sàng.
+  124 |   // Chờ cấu trúc danh sách hoặc trạng thái rỗng thay vì kiểm tra ngay lập tức.
+  125 |   const structured = page.locator([
+  126 |     "table:visible",
+  127 |     "[role=table]:visible",
+  128 |     "[role=grid]:visible",
+  129 |     "[role=row]:visible",
+  130 |     ".oh-sticky-table:visible",
+  131 |     ".oh-sticky-table__tr:visible",
+  132 |     "[class*=oh-table]:visible",
+  133 |     "[class*=table-responsive]:visible",
+  134 |     "[class*=kanban]:visible",
+  135 |     "[class*=pipeline]:visible",
+  136 |     "[class*=list-view]:visible",
+  137 |     "[class*=oh-card]:visible",
+  138 |     "[class*=card-container]:visible",
+  139 |     "[class*=attendance-list]:visible",
+  140 |     ".list-group:visible",
+  141 |     ".pagination:visible",
+  142 |     ".apexcharts-canvas:visible",
+  143 |     "canvas:visible",
+  144 |   ].join(", "));
+  145 |   const emptyPattern = /no data|no records|no results|no .* (found|available)|empty|không có dữ liệu|không tìm thấy|chưa có/i;
+  146 | 
+  147 |   await expect.poll(async () => {
+  148 |     const body = (await page.locator("body").innerText().catch(() => "")).replace(/\s+/g, " ");
+  149 |     return (await hasVisibleLocator(structured)) || emptyPattern.test(body);
+  150 |   }, {
+  151 |     message: "Trang không hiển thị bảng, danh sách, card/kanban, biểu đồ hoặc trạng thái rỗng",
+  152 |     timeout: 15000,
+  153 |     intervals: [250, 500, 1000, 1500],
+  154 |   }).toBeTruthy();
+  155 | }
+  156 | 
+  157 | async function closeFilterPanel(page, panel) {
+  158 |   // Nút đóng filter drawer của Horilla đôi khi nằm ngoài viewport dù drawer đang mở.
+  159 |   // Dùng selector đặc trưng và force click để không bị lỗi do vị trí cuộn.
+  160 |   const close = await firstVisible(page.locator(".oh-filter-panel__close"))
+  161 |     || await findAction(page, /^close$/i, panel || page);
+  162 | 
+  163 |   expect(close, "Không tìm thấy nút đóng bảng bộ lọc").not.toBeNull();
+  164 |   // Gọi click trực tiếp trên DOM vì locator.click không thể cuộn nút vào viewport ở một số layout.
+```
