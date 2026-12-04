@@ -1,6 +1,6 @@
-const { test, expect } = require("./fixture");
-const { moLocUI, dongLocUI } = require("./helpers-ui");
-const { moTrang, dongDuLieu, cotTheoTen, bangCoCot, kiemTraNgayISO, canDuLieu, kiemTraTieuDe, kiemTraDanhSach, taiLaiTrang, moBoLoc, dongBoLoc } = require("./helpers");
+const { test, expect } = require("../Support/fixture");
+const { moLocUI, dongLocUI } = require("../Support/helpers-ui");
+const { moTrang, dongDuLieu, cotTheoTen, bangCoCot, kiemTraNgayISO, canDuLieu, kiemTraTieuDe, kiemTraDanhSach, taiLaiTrang, moBoLoc, dongBoLoc } = require("../Support/helpers");
 
 async function docCotLichSu(page, tenCot) {
   await moTrang(page, "/attendance/view-my-attendance/");
@@ -113,7 +113,7 @@ test("UI-AT-06 Monthly Summary hiển thị và tải lại được", async ({ 
 
 
 // 9 ca bổ sung từ Excel 60TC (Admin, chỉ đọc dữ liệu).
-const bs = require("./helpers-bo-sung");
+const bs = require("../Support/helpers-bo-sung");
 const cotNgayAT = /^date$|^attendance date$/i;
 const cotNhanVienAT = /^employee( name)?$/i;
 

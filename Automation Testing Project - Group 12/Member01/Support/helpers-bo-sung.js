@@ -134,7 +134,10 @@ async function chonLoc(page, field, nhan) {
     const combo = wrapper.getByRole("combobox").first();
     if (await combo.isVisible()) await combo.click();
     else await wrapper.click();
-    const search = page.locator(".select2-container--open .select2-search__field:visible, .select2-search__field:visible").last();
+    // Select2 nhiều lựa chọn có ô tìm kiếm riêng trong từng trường lọc.
+    const search = (await field.getAttribute("multiple")) !== null
+      ? wrapper.locator(".select2-search__field")
+      : page.locator(".select2-container--open .select2-search__field:visible").last();
     if (await search.isVisible()) await search.fill(nhan);
     const opt = page.getByRole("option", { name: nhan, exact: true }).or(page.locator(".select2-results__option").filter({ hasText: new RegExp("^" + nhan.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g, "\\$&") + "$", "i") })).first();
     await expect(opt, "lựa chọn " + nhan).toBeVisible();
@@ -173,6 +176,15 @@ async function doiDanhSach(page, cot) {
 
 const selectorTab = '.oh-tabs__tab[data-target^="#pipelinePane"], .oh-tabs__tab[data-target^="#tab_"], .oh-tabs__tab[data-target^="#Offboarding"]';
 const selectorStage = '.oh-tabs__movable, [id^="onboarding_stage"], .oh-accordion-meta__item, .oh-kanban__section, .oh-kanban__column, .kanban-title, [data-stage-id]';
+
+// Horilla lưu kiểu hiển thị của admin. Tham số view=list trên URL chưa đủ.
+async function moDanhSachPipeline(page, route) {
+  await page.goto(route);
+  const list = page.locator('#ohMainContent li[data-type="list"]');
+  await expect(list).toBeVisible();
+  await capNhat(page, () => list.click());
+  await expect(page.locator("#ohMainContent .oh-tabs__movable-header:visible, #ohMainContent .oh-accordion-meta__header:visible").first()).toBeVisible();
+}
 
 async function docTab(page) {
   const tabs = page.locator("#ohMainContent").locator(selectorTab);
@@ -244,6 +256,7 @@ async function moChiTiet(page, dong, selector) {
 
 async function moForm(page, scope, selector, tenTruong) {
   let nut = null;
+  await expect(scope.locator(selector).first(), "Chờ trang tải nút mở form").toBeAttached();
   const matches = await scope.locator(selector).all();
   for (const item of matches) {
     if (await item.isVisible()) {
@@ -372,4 +385,4 @@ async function tabDau(page, prefix) {
   return { ten: ds[0].ten, content: await moTab(page, ds[0]) };
 }
 
-module.exports = { moLoc, doiDanhSach, docTab, moTab, moStage, moTatCaStage, selectorStage, can, hienThi, canNut, chuanHoa, tenKhop, docBang, giaTriBang, capNhat, oTimKiem, tim, thongBaoRong, moAccordion, truongLoc, apDungLoc, chonLoc, boLoc, huyLoc, moChiTiet, moForm, dongForm, tenRong, ngayISO, tabTheoTen, tabDau };
+module.exports = { moDanhSachPipeline, moLoc, doiDanhSach, docTab, moTab, moStage, moTatCaStage, selectorStage, can, hienThi, canNut, chuanHoa, tenKhop, docBang, giaTriBang, capNhat, oTimKiem, tim, thongBaoRong, moAccordion, truongLoc, apDungLoc, chonLoc, boLoc, huyLoc, moChiTiet, moForm, dongForm, tenRong, ngayISO, tabTheoTen, tabDau };
