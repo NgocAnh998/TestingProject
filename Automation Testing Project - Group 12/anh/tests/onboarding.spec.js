@@ -94,7 +94,7 @@ const cotDotON = /^recruitment$/i;
 
 async function moUngVienON(page) {
   await moTrang(page, duongDanOnboarding.ungVien);
-  await kiemTraDanhSach(page);
+  await bs.doiDanhSach(page, cotTenON);
   return bs.oTimKiem(page);
 }
 
@@ -166,7 +166,9 @@ test("ON-08 Hủy điều kiện lọc", async ({ page }) => {
 
 test("ON-09 Lọc theo đợt tuyển dụng", async ({ page }) => {
   await moUngVienON(page);
-  const { a } = await haiDotON(page);
+  const ds = await bs.giaTriBang(page, [cotTenON, cotDotON]);
+  const a = ds.find(d => d.every(Boolean));
+  bs.can(a, "ứng viên có thông tin Recruitment");
   const loc = await locDotON(page, a[1]);
   await bs.apDungLoc(page, loc.panel);
   await kiemTraDotON(page, a[1]);
@@ -191,23 +193,13 @@ test("ON-10 Kết hợp lọc và tìm", async ({ page }) => {
 
 test("ON-11 Bỏ lọc sau kết quả rỗng", async ({ page }) => {
   const { a, o } = await locVaTimON(page);
-  const panel = await moBoLoc(page);
-  await bs.moAccordion(panel, /candidate filter/i);
-  const field = await bs.truongLoc(panel, 'select[name="recruitment_id"]', "Recruitment");
-  if (await field.isVisible()) {
-    const multiple = await field.evaluate(el => el.multiple);
-    if (multiple) await field.selectOption([]);
-    else {
-      const rong = await field.locator('option[value=""]').count();
-      bs.can(rong > 0, "tùy chọn bỏ lọc Recruitment");
-      await field.selectOption("");
-    }
-  } else {
-    const wrapper = field.locator("xpath=following-sibling::span[contains(@class,'select2')]");
-    const x = await bs.canNut(wrapper.locator(".select2-selection__clear, .select2-selection__choice__remove"), "control xóa lựa chọn Recruitment");
-    await x.click();
-  }
-  await bs.apDungLoc(page, panel);
+  const panel = await bs.moLoc(page);
+  // Clear all là thao tác thật của drawer; sau đó nhập lại tên A.
+  const clear = panel.getByRole("button", { name: /^Clear all$/i });
+  await expect(clear).toBeVisible();
+  await bs.capNhat(page, () => clear.click());
+  const apply = panel.getByRole("button", { name: /^Apply( Filters?)?$/i });
+  if (await apply.isVisible() && await apply.evaluate(e => { const r=e.getBoundingClientRect(); return r.x < innerWidth && r.right > 0; })) await bs.apDungLoc(page, panel);
   await bs.tim(page, o, a[0]);
   await kiemTraTenON(page, a[0], a[0]);
 });
@@ -219,55 +211,81 @@ test("ON-13 Đối chiếu ứng viên với pipeline", async ({ page }) => {
   bs.can(a, "Candidate View có tên, Recruitment và Stage để đối chiếu độc lập");
   await moTrang(page, duongDanOnboarding.quyTrinh);
   const dot = await bs.tabTheoTen(page, "#tab_", a[1]);
-  const stage = dot.locator('[id^="onboarding_stage"]').filter({ has: page.getByText(a[2], { exact: true }) });
+  const stage = dot.locator(bs.selectorStage).filter({ has: page.locator(".oh-tabs__movable-title, .oh-accordion-meta__title").filter({ hasText: a[2] }) });
   await expect(stage).toHaveCount(1);
   await moStageON(stage);
   await expect(stage.getByText(a[0], { exact: true }).first()).toBeVisible();
 });
 
 async function cacStageON(page) {
-  await moTrang(page, duongDanOnboarding.quyTrinh);
-  const dot = await bs.tabDau(page, "#tab_");
+  await page.goto(duongDanOnboarding.quyTrinh + "?view=list");
+  await expect.poll(() => new URL(page.url()).pathname).toBe(duongDanOnboarding.quyTrinh);
   const ds = [];
-  for (const stage of await dot.content.locator('[id^="onboarding_stage"]').all()) {
-    const dem = stage.locator(".stage_count");
-    if (await dem.count() !== 1) continue;
-    const n = Number((await dem.innerText()).trim());
-    if (Number.isInteger(n) && n >= 0) ds.push({ stage, dem, n, dot });
+  // Quét mọi đợt tuyển dụng thay vì chỉ lấy tab đầu tiên.
+  for (const info of await bs.docTab(page)) {
+    const content = await bs.moTab(page, info);
+    const dot = { ten: info.ten, content };
+    const stages = content.locator(bs.selectorStage);
+    for (const stage of await stages.all()) {
+      const dem = stage.locator(".stage-count-badge, .stage_count").first();
+      if (!(await dem.count())) continue;
+      const n = Number((await dem.innerText()).trim());
+      if (Number.isInteger(n) && n >= 0) ds.push({ stage, dem, n, dot, info });
+    }
   }
   return ds;
 }
 
 async function moStageON(stage) {
-  const body = stage.locator(".oh-accordion-meta__body");
-  if (!(await body.isVisible())) await stage.locator(".oh-accordion-meta__header").click();
-  return body;
+  return bs.moStage(stage);
 }
 
 test("ON-15 Số lượng ứng viên trong stage", async ({ page }) => {
   const ds = await cacStageON(page);
   const mau = ds.find(s => s.n > 0);
   bs.can(mau, "stage có bộ đếm và ứng viên");
-  await moStageON(mau.stage);
-  // Không so một trang với tổng toàn stage khi có phân trang.
-  const phanTrang = await mau.stage.locator(".oh-pagination__page").allTextContents();
-  bs.can(!phanTrang.some(s => /of\s+(?:[2-9]|\d{2,})/i.test(s)), "stage có nhiều trang, cần đối chiếu đầy đủ");
-  await expect(mau.stage.locator(".candidate-container .oh-profile__name")).toHaveCount(mau.n);
+  await bs.moTab(page, mau.info);
+  const body = await moStageON(mau.stage);
+  const rows = body.locator("tbody tr[data-instance-id], .candidate-container .oh-sticky-table__tr");
+  await expect(rows.first()).toBeVisible();
+  // Đếm bản ghi thật; nếu nhiều trang, dùng Next của chính bảng stage.
+  const ids = new Set();
+  let tong = 0;
+  for (let i = 0; i < 100; i++) {
+    const batch = await rows.all();
+    let moi = 0;
+    for (const row of batch) {
+      const id = (await row.getAttribute("data-instance-id")) || (await row.innerText()).trim();
+      if (!ids.has(id)) { ids.add(id); moi++; }
+    }
+    expect(moi, "Trang kế tiếp phải có bản ghi mới").toBeGreaterThan(0);
+    tong += moi;
+    if (tong >= mau.n) break;
+    const next = body.getByRole("button", { name: /^(next|next page)$/i }).or(body.getByRole("link", { name: /^(next|next page)$/i })).first();
+    if (!(await next.isVisible()) || !(await next.isEnabled())) break;
+    const cu = await rows.first().innerText();
+    await bs.capNhat(page, () => next.click());
+    await expect(rows.first()).not.toHaveText(cu);
+  }
+  expect(tong).toBe(mau.n);
 });
 
 test("ON-16 Stage chưa có ứng viên", async ({ page }) => {
   const ds = await cacStageON(page);
-  const co = ds.find(s => s.n > 0), rong = ds.find(s => s.n === 0);
+  const co = ds.find(s => s.n > 0 && ds.some(r => r.n === 0 && r.info.target === s.info.target));
+  const rong = co && ds.find(r => r.n === 0 && r.info.target === co.info.target);
   bs.can(co && rong, "stage có dữ liệu và stage rỗng trong cùng đợt");
-  await moStageON(co.stage);
-  await expect(co.stage.locator(".candidate-container .oh-profile__name").first()).toBeVisible();
-  await moStageON(rong.stage);
+  await bs.moTab(page, co.info);
+  const b1 = await moStageON(co.stage);
+  await expect(b1.locator("tbody tr[data-instance-id], .candidate-container .oh-sticky-table__tr").first()).toBeVisible();
+  const b2 = await moStageON(rong.stage);
   await expect(rong.dem).toHaveText("0");
-  await expect(rong.stage.locator(".candidate-container .oh-profile__name")).toHaveCount(0);
+  await expect(b2.locator("tbody tr[data-instance-id], .candidate-container .oh-sticky-table__tr")).toHaveCount(0);
 });
 
 async function formStageON(page) {
-  await moTrang(page, duongDanOnboarding.quyTrinh);
+  await page.goto(duongDanOnboarding.quyTrinh + "?view=list");
+  await expect.poll(() => new URL(page.url()).pathname).toBe(duongDanOnboarding.quyTrinh);
   const dot = await bs.tabDau(page, "#tab_");
   const form = await bs.moForm(page, dot.content, '[hx-get*="stage-creation"], [hx-get*="stage-form"]', 'input[name="stage_title"]');
   return { ...form, dot };
@@ -276,12 +294,13 @@ async function formStageON(page) {
 async function formTaskON(page) {
   const ds = await cacStageON(page);
   for (const s of ds) {
+    await bs.moTab(page, s.info);
     await moStageON(s.stage);
     const nut = await bs.hienThi(s.stage.locator('[hx-get*="task-creation"], [hx-get*="task-form"]'));
     if (!nut) continue;
-    const id = await s.stage.getAttribute("id");
+     const stageName = await s.stage.locator(".oh-tabs__movable-title, .oh-accordion-meta__title").first().evaluate(el => Array.from(el.childNodes).filter(n => n.nodeType===3).map(n=>n.textContent).join(" ").trim());
     const form = await bs.moForm(page, s.stage, '[hx-get*="task-creation"], [hx-get*="task-form"]', 'input[name="task_title"]');
-    return { ...form, dot: s.dot, id };
+    return { ...form, dot: s.dot, stageName };
   }
   bs.can(false, "form tạo Task trong stage");
 }
@@ -313,8 +332,8 @@ test("ON-29 Hủy nhiệm vụ mới", async ({ page }) => {
   await bs.dongForm(form.modal);
   await taiLaiTrang(page, duongDanOnboarding.quyTrinh);
   const dot = await bs.tabTheoTen(page, "#tab_", form.dot.ten);
-  const stage = dot.locator('[id="' + form.id + '"]');
-  await expect(stage).toHaveCount(1);
+  const stage = dot.locator(bs.selectorStage).filter({ has: page.locator(".oh-tabs__movable-title, .oh-accordion-meta__title").filter({ hasText: form.stageName }) }).first();
+  await expect(stage).toBeVisible();
   await moStageON(stage);
   await expect(stage.getByText(ten, { exact: true })).toHaveCount(0);
 });

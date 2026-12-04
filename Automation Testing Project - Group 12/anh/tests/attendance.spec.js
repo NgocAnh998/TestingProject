@@ -117,7 +117,7 @@ const cotNhanVienAT = /^employee( name)?$/i;
 
 async function moLichSuAT(page) {
   await moTrang(page, duongDanChamCong.caNhan);
-  await kiemTraDanhSach(page);
+  await bs.doiDanhSach(page, cotNgayAT);
 }
 
 test("AT-04 Đối chiếu giờ vào trong chi tiết", async ({ page }) => {
@@ -126,7 +126,7 @@ test("AT-04 Đối chiếu giờ vào trong chi tiết", async ({ page }) => {
   const mau = ds.find(d => d.giaTri.every(v => v && !["-", "None", "—"].includes(v)));
   bs.can(mau, "dòng có nhân viên, ngày và giờ vào");
   const [ten, ngay, gio] = mau.giaTri;
-  const modal = await bs.moChiTiet(page, mau.dong, '[hx-get*="user-request-one-view"], [title="View Details"], [aria-label="View Details"]');
+  const modal = await bs.moChiTiet(page, mau.dong, '[hx-get*="my-attendance-detail"], [hx-get*="user-request-one-view"], [title="View Details"], [aria-label="View Details"]');
   await expect(modal.getByText(ten, { exact: true }).first()).toBeVisible();
   await expect(modal.getByText(ngay, { exact: true }).first()).toBeVisible();
   await expect(modal.getByText(gio, { exact: true }).first()).toBeVisible();
@@ -138,7 +138,13 @@ test("AT-06 Lọc đúng ca làm", async ({ page }) => {
   const ds = await bs.giaTriBang(page, cot);
   const ca = [...new Set(ds.map(d => d[0]).filter(Boolean))];
   bs.can(ca.length >= 2, "hai ca làm khác nhau trong lịch sử");
-  const loc = await bs.boLoc(page, 'select[name="shift_id"], select[name="employee_id__employee_work_info__shift_id"]', /work info|attendance/i, ca[0]);
+  const panel = await bs.moLoc(page);
+  // My Attendances 2.0 không có Shift trong bộ lọc chuẩn. Chỉ kiểm thử
+  // nếu phiên bản đang chạy thật sự cung cấp trường này.
+  const field = panel.locator('select[name="shift_id"], select[name="employee_id__employee_work_info__shift_id"]');
+  bs.can(await field.count() === 1, "My Attendances không cung cấp bộ lọc Shift");
+  await bs.chonLoc(page, field, ca[0]);
+  const loc = { panel };
   await bs.apDungLoc(page, loc.panel);
   await expect.poll(async () => (await bs.giaTriBang(page, cot)).map(d => d[0]).every(v => bs.chuanHoa(v) === bs.chuanHoa(ca[0]))).toBe(true);
   const sau = await bs.giaTriBang(page, cot);
@@ -151,7 +157,7 @@ async function ngayLichSu(page) {
 }
 
 async function locKhoangNgay(page, tu, den) {
-  const panel = await moBoLoc(page);
+  const panel = await bs.moLoc(page);
   await bs.moAccordion(panel, /^advanced$/i);
   const from = await bs.truongLoc(panel, 'input[name="attendance_date__gte"], input[name="attendance_date_from"]', "Attendance From");
   const to = await bs.truongLoc(panel, 'input[name="attendance_date__lte"], input[name="attendance_date_to"]', "Attendance Till");
@@ -194,15 +200,14 @@ test("AT-09 Loại ngày ngoài khoảng", async ({ page }) => {
 
 test("AT-10 Khoảng ngày đảo ngược", async ({ page }) => {
   await moLichSuAT(page);
-  const ds = [...new Set((await ngayLichSu(page)).filter(v => /^\d{4}-\d{2}-\d{2}$/.test(v)))].sort();
-  bs.can(ds.length > 1, "hai ngày khác nhau");
-  const loc = await locKhoangNgay(page, ds.at(-1), ds[0]);
+  // Khoảng đảo không cần dữ liệu đối chứng ở cả hai ngày.
+  const loc = await locKhoangNgay(page, "2026-11-02", "2026-11-01");
   const invalid = await loc.from.evaluate(e => !e.checkValidity()) || await loc.to.evaluate(e => !e.checkValidity());
   if (invalid) {
     expect(invalid).toBe(true);
     return;
   }
-  const nut = await bs.canNut(loc.panel.locator("#filterSubmit, .filterButton, button[type=submit]").or(loc.panel.getByRole("button", { name: /^(filter|apply)$/i })), "nút Apply");
+  const nut = await bs.canNut(loc.panel.getByRole("button", { name: /^Apply( Filters?)?$/i }), "nút Apply");
   if (!(await nut.isEnabled())) {
     await expect(nut).toBeDisabled();
     return;
@@ -225,7 +230,7 @@ async function kiemTraThangAT(page, thang, soNgay) {
     await expect(input).toHaveValue(thang);
   } else {
     // Horilla v2 dùng Date Range trong Filter thay vì input month.
-    const panel = await moBoLoc(page);
+    const panel = await bs.moLoc(page);
     const tu = await bs.truongLoc(panel, '#ms-from-date, input[name="from_date"]', "From Date");
     const den = await bs.truongLoc(panel, '#ms-to-date, input[name="to_date"]', "To Date");
     await expect(tu).toBeEditable();
@@ -264,6 +269,7 @@ test("AT-17 Ngày cuối tháng thường", async ({ page }) => {
 test("AT-22 Tìm người đang có trong bảng", async ({ page }) => {
   await moTrang(page, duongDanChamCong.tongHop);
   const cot = [cotNhanVienAT];
+  await bs.doiDanhSach(page, cotNhanVienAT);
   const ds = await bs.giaTriBang(page, cot);
   const ten = ds.find(d => d[0])?.[0];
   bs.can(ten, "tên nhân viên đối chứng");

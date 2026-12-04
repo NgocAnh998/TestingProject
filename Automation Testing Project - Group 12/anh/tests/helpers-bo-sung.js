@@ -1,5 +1,6 @@
 const { test, expect } = require("@playwright/test");
-const { moBoLoc, dongBoLoc, kiemTraKhongLoi } = require("./helpers");
+const { kiemTraKhongLoi } = require("./helpers");
+const { moLocUI, dongLocUI } = require("./helpers-ui");
 
 // Không bỏ qua assertion. Chỉ skip khi thiếu dữ liệu hoặc chức năng tiên quyết.
 function can(dieuKien, lyDo) {
@@ -14,8 +15,8 @@ async function hienThi(locator) {
 }
 
 async function canNut(locator, lyDo) {
-  const nut = await hienThi(locator);
-  can(nut !== null, lyDo);
+  const nut = locator.first();
+  await expect(nut, lyDo).toBeVisible();
   return nut;
 }
 
@@ -34,7 +35,8 @@ async function docBang(scope, cacCot, tatCaBang = false) {
   for (const b of await bang.all()) {
     let tieuDe = b.getByRole("columnheader");
     if (!(await tieuDe.count())) tieuDe = b.locator(".oh-sticky-table__thead .oh-sticky-table__th");
-    const ds = await tieuDe.allTextContents();
+    // innerText loại bỏ menu sắp xếp/cột ẩn nằm trong header.
+    const ds = await tieuDe.allInnerTexts();
     const viTri = cacCot.map(c => ds.findIndex(t => c.test(t.trim())));
     if (viTri.some(i => i < 0)) continue;
     let dong = b.getByRole("row").filter({ has: b.page().getByRole("cell") });
@@ -54,7 +56,7 @@ async function docBang(scope, cacCot, tatCaBang = false) {
       }
       ketQua.push({ dong: d, giaTri });
     }
-    if (!tatCaBang) return ketQua;
+    if (!tatCaBang && ketQua.length) return ketQua;
     tong.push(...ketQua);
   }
   return tong;
@@ -80,7 +82,10 @@ async function capNhat(page, thaoTac) {
 }
 
 async function oTimKiem(page) {
-  return canNut(page.locator('input[placeholder*="search" i]:visible, input[name="search"]:visible, input[type="search"]:visible'), "ô tìm kiếm");
+  const main = page.locator("#ohMainContent");
+  const o = main.locator('input[aria-label="Search Input"]:visible, input[name="search"]:visible, input[placeholder="Search"]:visible').first();
+  await expect(o, "ô tìm kiếm chính").toBeEditable();
+  return o;
 }
 
 async function tim(page, o, tuKhoa) {
@@ -91,7 +96,7 @@ async function tim(page, o, tuKhoa) {
 }
 
 async function thongBaoRong(scope) {
-  await expect(scope.getByText(/no (?:matching |onboarding )?(?:search result|candidate|record|data|result|employee)s?(?: found| available)?[.!]?$/i).first()).toBeVisible();
+  await expect(scope.getByText(/^(?:no (?:matching |onboarding |filtered )?(?:search result|candidate|record|data|result|employee)s?(?: found| available)?(?: at the moment)?[.!]?|no records available at the moment)$/i).first()).toBeVisible();
 }
 
 async function moAccordion(panel, ten) {
@@ -105,36 +110,39 @@ async function moAccordion(panel, ten) {
 
 async function truongLoc(panel, selector, ten) {
   const field = panel.locator(selector);
-  can(await field.count() === 1, "trường lọc " + ten);
+  await expect(field, "trường lọc " + ten).toHaveCount(1);
   return field;
 }
 
 async function apDungLoc(page, panel) {
-  const nut = await canNut(panel.locator("#ms-apply-filter, #filterSubmit, .filterButton, button[type=submit]").or(panel.getByRole("button", { name: /^(filter|apply|apply filters?)$/i })), "nút áp dụng bộ lọc");
+  const nut = await canNut(panel.getByRole("button", { name: /^(apply|apply filters?)$/i }), "nút áp dụng bộ lọc");
   await capNhat(page, () => nut.click());
 }
 
 async function chonLoc(page, field, nhan) {
-  const ds = await field.locator("option").all();
-  let giaTri = null;
-  for (const opt of ds) {
-    if (chuanHoa(await opt.innerText()) === chuanHoa(nhan)) giaTri = await opt.getAttribute("value");
-  }
-  can(giaTri !== null && giaTri !== "", "tùy chọn lọc " + nhan);
-  // Horilla dùng Select2 cho một số bộ lọc. Chỉ thao tác trên select có UI tương ứng.
-  if (await field.isVisible()) await field.selectOption(giaTri);
-  else {
-    const wrapper = await canNut(field.locator("xpath=following-sibling::span[contains(@class,'select2')]"), "Select2 của " + nhan);
+  // Select2 AJAX không có sẵn toàn bộ option trong DOM.
+  if (await field.isVisible()) {
+    await field.selectOption({ label: nhan });
+  } else {
+    const wrapper = field.locator("xpath=following-sibling::span[contains(@class,'select2')]").first();
+    await expect(wrapper).toBeVisible();
     await wrapper.click();
-    const opt = await canNut(page.getByRole("option", { name: nhan, exact: true }).or(page.locator(".select2-results__option").filter({ hasText: nhan })), "tùy chọn Select2 " + nhan);
+    const search = page.locator(".select2-container--open .select2-search__field:visible, .select2-search__field:visible").last();
+    if (await search.isVisible()) await search.fill(nhan);
+    const opt = page.getByRole("option", { name: nhan, exact: true }).or(page.locator(".select2-results__option").filter({ hasText: new RegExp("^" + nhan.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g, "\\$&") + "$", "i") })).first();
+    await expect(opt, "lựa chọn " + nhan).toBeVisible();
     await opt.click();
   }
   const daChon = await field.locator("option:checked").allTextContents();
   expect(daChon.map(chuanHoa)).toContain(chuanHoa(nhan));
 }
 
+async function moLoc(page) {
+  return (await moLocUI(page)).panel;
+}
+
 async function boLoc(page, selector, accordion, nhan) {
-  const panel = await moBoLoc(page);
+  const panel = await moLoc(page);
   await moAccordion(panel, accordion);
   const field = await truongLoc(panel, selector, nhan);
   await chonLoc(page, field, nhan);
@@ -142,7 +150,55 @@ async function boLoc(page, selector, accordion, nhan) {
 }
 
 async function huyLoc(page, panel) {
-  await dongBoLoc(page, panel);
+  await dongLocUI(page, { panel, tieuDe: panel.getByRole("heading", { name: /^Filter\b/i }).first() });
+}
+
+// Đợi danh sách được tải bằng HTMX; không skip chỉ vì DOM chưa render.
+async function doiDanhSach(page, cot) {
+  const main = page.locator("#ohMainContent");
+  const header = main.getByRole("columnheader", { name: cot });
+  const rong = main.getByText(/^no (?:filtered |matching )?(?:records?|search results?|candidates?|data)(?: found| available)?(?: at the moment)?[.!]?$/i);
+  await expect.poll(async () => (await hienThi(header)) !== null || (await hienThi(rong)) !== null, { message: "Chờ bảng hoặc thông báo rỗng" }).toBe(true);
+}
+
+const selectorTab = '.oh-tabs__tab[data-target^="#pipelinePane"], .oh-tabs__tab[data-target^="#tab_"], .oh-tabs__tab[data-target^="#Offboarding"]';
+const selectorStage = '.oh-tabs__movable, [id^="onboarding_stage"], .oh-accordion-meta__item';
+
+async function docTab(page) {
+  const tabs = page.locator("#ohMainContent").locator(selectorTab);
+  await expect.poll(async () => (await hienThi(tabs)) !== null || (await hienThi(page.locator("#ohMainContent").getByText(/^No records available at the moment$/i))) !== null).toBe(true);
+  const ds = [];
+  for (const tab of await tabs.all()) {
+    if (!(await tab.isVisible())) continue;
+    const ten = await tab.evaluate(el => Array.from(el.childNodes).filter(n => n.nodeType === 3).map(n => n.textContent).join(" ").trim());
+    const target = await tab.getAttribute("data-target");
+    if (ten && target) ds.push({ ten, target, tab });
+  }
+  return ds;
+}
+
+async function moTab(page, info) {
+  await info.tab.click();
+  const content = page.locator(info.target);
+  await expect(content).toBeVisible();
+  await expect.poll(async () => (await hienThi(content.locator(selectorStage))) !== null || (await hienThi(content.getByText(/^no (?:records?|data)(?: found| available)?(?: at the moment)?[.!]?$/i))) !== null).toBe(true);
+  return content;
+}
+
+async function moStage(stage) {
+  const body = stage.locator(".oh-tabs__movable-body, .oh-accordion-meta__body").first();
+  if (!(await body.isVisible())) await stage.locator(".oh-tabs__movable-header, .oh-accordion-meta__header").first().click();
+  await expect(body).toBeVisible();
+  await expect.poll(async () => (await hienThi(body.locator("table, [role=table], [data-total-count], .oh-sticky-table"))) !== null || (await hienThi(body.getByText(/^no (?:filtered )?(?:records?|data|candidates?|employees?)(?: found| available)?(?: at the moment)?[.!]?$/i))) !== null).toBe(true);
+  return body;
+}
+
+async function moTatCaStage(content) {
+  for (const stage of await content.locator(selectorStage).all()) {
+    if (!(await stage.isVisible())) continue;
+    const body = stage.locator(".oh-tabs__movable-body, .oh-accordion-meta__body");
+    if (await body.count()) await moStage(stage);
+  }
 }
 
 // Chỉ sử dụng các nút đọc dữ liệu / mở form; tuyệt đối không lưu, xóa,
@@ -151,16 +207,24 @@ async function moChiTiet(page, dong, selector) {
   const nut = await hienThi(dong.locator(selector));
   const trenDong = await dong.evaluate((el, sel) => el.matches(sel), selector);
   can(nut || trenDong, "control xem chi tiết đúng dòng");
-  const ten = trenDong ? await hienThi(dong.locator(".oh-profile__name")) : null;
-  can(nut || ten, "control chi tiết hoặc tên nhân viên trong dòng");
-  await (nut || ten).click();
-  const modal = page.locator('[role=dialog]:visible, .oh-modal--show:visible, .oh-modal.show:visible, .oh-modal[aria-hidden=false]:visible').last();
+  // Dòng CBV có hx-get chi tiết; bấm ô dữ liệu, tránh checkbox và nút sửa/xóa.
+  const cell = dong.getByRole("cell").filter({ hasNot: dong.page().getByRole("checkbox") }).first();
+  await (nut || cell).click();
+  const modal = page.locator('#genericModal:visible, .oh-modal--show:visible, [role=dialog][aria-hidden=false]:visible').last();
   await expect(modal).toBeVisible();
+  await expect(modal.locator("#detailViewContainer").or(modal.getByText(/^Details$/i)).first()).toBeVisible();
   return modal;
 }
 
 async function moForm(page, scope, selector, tenTruong) {
-  const nut = await canNut(scope.locator(selector), "nút mở form " + tenTruong);
+  let nut = await hienThi(scope.locator(selector));
+  if (!nut) {
+    // Stage Create/Task Create có thể nằm trong menu Actions của tab/stage.
+    const action = await hienThi(scope.getByRole("button", { name: /^Actions$/i }).or(scope.locator("details.ohActGroup > summary")));
+    if (action) await action.click();
+    nut = scope.locator(selector).first();
+  }
+  await expect(nut, "nút tạo mới " + tenTruong).toBeVisible();
   await nut.click();
   const modal = page.locator('[role=dialog]:visible, .oh-modal--show:visible, .oh-modal.show:visible, .oh-modal[aria-hidden=false]:visible').last();
   await expect(modal).toBeVisible();
@@ -204,10 +268,11 @@ async function dienTruongBatBuocKhac(form) {
 async function tenRong(form) {
   // checkValidity() là kiểm tra HTML5, không gửi POST. Nếu form chỉ validate
   // phía server thì không thể xác minh an toàn trên demo chung.
-  await dienTruongBatBuocKhac(form);
+  // Kiểm tra riêng constraint của tên; không cần thay đổi các trường khác
+  // nếu trình duyệt đã đánh dấu valueMissing. Không gửi request lưu.
   await form.field.fill("");
   const required = await form.field.evaluate(el => el.required && el.willValidate);
-  can(required, "form không có validation HTML5 cho trường tên; không thử POST");
+  can(required, "form chỉ có validation server hoặc thiếu required; không gửi POST trên demo dùng chung");
   const ketQua = await form.field.evaluate(el => ({
     hopLe: el.checkValidity(),
     thieu: el.validity.valueMissing,
@@ -231,25 +296,15 @@ function ngayISO(giaTri) {
 }
 
 async function tabTheoTen(page, prefix, ten) {
-  const tabs = page.locator('.oh-tabs__tab[data-target^="' + prefix + '"]:visible');
-  for (const tab of await tabs.all()) {
-    // Text đầu tiên là tên đợt/quy trình; badge và nút action là phần con.
-    const nhan = await tab.evaluate(el => Array.from(el.childNodes).filter(n => n.nodeType === 3).map(n => n.textContent).join(" ").trim());
-    if (chuanHoa(nhan) !== chuanHoa(ten)) continue;
-    const target = await tab.getAttribute("data-target");
-    await tab.click();
-    const content = page.locator(target);
-    await expect(content).toBeVisible();
-    return content;
-  }
-  can(false, "tab " + ten);
+  const info = (await docTab(page)).find(t => chuanHoa(t.ten) === chuanHoa(ten));
+  expect(info, "tab " + ten).toBeTruthy();
+  return moTab(page, info);
 }
 
 async function tabDau(page, prefix) {
-  const tab = await canNut(page.locator('.oh-tabs__tab[data-target^="' + prefix + '"]:visible'), "tab quy trình");
-  const ten = await tab.evaluate(el => Array.from(el.childNodes).filter(n => n.nodeType === 3).map(n => n.textContent).join(" ").trim());
-  can(ten.length > 0, "tên quy trình");
-  return { ten, content: await tabTheoTen(page, prefix, ten) };
+  const ds = await docTab(page);
+  can(ds.length > 0, "không có quy trình/đợt tuyển dụng");
+  return { ten: ds[0].ten, content: await moTab(page, ds[0]) };
 }
 
-module.exports = { can, hienThi, canNut, chuanHoa, tenKhop, docBang, giaTriBang, capNhat, oTimKiem, tim, thongBaoRong, moAccordion, truongLoc, apDungLoc, chonLoc, boLoc, huyLoc, moChiTiet, moForm, dongForm, tenRong, ngayISO, tabTheoTen, tabDau };
+module.exports = { moLoc, doiDanhSach, docTab, moTab, moStage, moTatCaStage, selectorStage, can, hienThi, canNut, chuanHoa, tenKhop, docBang, giaTriBang, capNhat, oTimKiem, tim, thongBaoRong, moAccordion, truongLoc, apDungLoc, chonLoc, boLoc, huyLoc, moChiTiet, moForm, dongForm, tenRong, ngayISO, tabTheoTen, tabDau };
