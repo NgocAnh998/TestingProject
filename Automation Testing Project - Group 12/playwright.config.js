@@ -68,6 +68,7 @@ module.exports = defineConfig({
       name: 'anh',
       testDir: './Member01',
       testMatch: /.*\.spec\.js/,
+      use: { video: 'on' },
     },
   ],
 });
