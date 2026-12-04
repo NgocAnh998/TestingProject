@@ -125,12 +125,15 @@ async function apDungLoc(page, panel) {
 
 async function chonLoc(page, field, nhan) {
   // Select2 AJAX không có sẵn toàn bộ option trong DOM.
-  if (await field.isVisible()) {
+  const select2 = await field.evaluate(el => el.classList.contains("select2-hidden-accessible"));
+  if (!select2 && await field.isVisible()) {
     await field.selectOption({ label: nhan });
   } else {
     const wrapper = field.locator("xpath=following-sibling::span[contains(@class,'select2')]").first();
     await expect(wrapper).toBeVisible();
-    await wrapper.click();
+    const combo = wrapper.getByRole("combobox").first();
+    if (await combo.isVisible()) await combo.click();
+    else await wrapper.click();
     const search = page.locator(".select2-container--open .select2-search__field:visible, .select2-search__field:visible").last();
     if (await search.isVisible()) await search.fill(nhan);
     const opt = page.getByRole("option", { name: nhan, exact: true }).or(page.locator(".select2-results__option").filter({ hasText: new RegExp("^" + nhan.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g, "\\$&") + "$", "i") })).first();

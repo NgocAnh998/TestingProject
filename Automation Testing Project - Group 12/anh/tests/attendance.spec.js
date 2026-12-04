@@ -148,7 +148,7 @@ function ngayAT(v) {
 
 test("AT-04 Đối chiếu giờ vào trong chi tiết", async ({ page }) => {
   const bang = await moLichSuAT(page);
-  const ds = await docDongAT(bang, [/employee/i, /^(?:\s*[\uE000-\uF8FF]\s*)*date\s*$/i, /check.in/i]);
+  const ds = await docDongAT(bang, [/employee/i, /date/i, /check.in/i]);
   const mau = ds.find(d => d.giaTri.every(v => v && !["-", "None", "—"].includes(v)));
   bs.can(mau, "không có dòng đã check-in");
   const [ten, ngay, gio] = mau.giaTri;
