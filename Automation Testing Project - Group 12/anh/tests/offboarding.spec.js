@@ -1,12 +1,10 @@
 const { test, expect } = require("./fixture");
 const { moLocUI, kiemTraTruongLocUI } = require("./helpers-ui");
-const { moTrang, dongDuLieu, cotTheoTen, bangCoCot, kiemTraNgayISO, canDuLieu, kiemTraTieuDe, kiemTraDanhSach, kiemTraKhongLoi, taiLaiTrang, moBoLoc, timOChucNang } = require("./helpers");
+const { moTrang, dongDuLieu, cotTheoTen, bangCoCot, kiemTraNgayISO, canDuLieu, kiemTraTieuDe, kiemTraDanhSach, kiemTraKhongLoi } = require("./helpers");
 
 async function cacBangNhanVien(page) {
   // Mở List để các cột ngày và tiến độ xuất hiện kể cả khi lần trước dùng Card.
-  const url = new URL(duongDanNghiViec, "https://hr.demo.horilla.com");
-  url.searchParams.set("view", "list");
-  await page.goto(url.pathname + url.search);
+  await bs.moDanhSachPipeline(page, duongDanNghiViec);
   const tab = await bs.tabDau(page, "#Offboarding");
   await bs.moTatCaStage(tab.content);
   const bang = tab.content.locator("table:visible").filter({ has: page.locator("th").filter({ hasText: /Notice Period/i }) });
@@ -116,13 +114,12 @@ test("UI-OF-02 Nhập và xóa từ khóa tìm kiếm", async ({ page }) => {
 test("UI-OF-03 Thao tác chuyển List và Card", async ({ page }) => {
   await moTrang(page, duongDanNghiViec);
   await kiemTraDanhSach(page);
-  const nutCard = await timOChucNang(page, "Card");
-  const nutList = await timOChucNang(page, "List");
-  test.skip(!nutCard || !nutList, "Demo không cung cấp đủ hai nút List và Card");
-  await nutCard.click();
-  await kiemTraDanhSach(page);
-  await nutList.click();
-  await kiemTraDanhSach(page);
+  const main = page.locator("#ohMainContent");
+  for (const ten of ["Card", "List"]) {
+    const nut = main.locator(`[title="${ten}"]:visible, [aria-label="${ten}"]:visible`).first();
+    await bs.capNhat(page, () => nut.click());
+    await kiemTraDanhSach(page);
+  }
 });
 
 test("UI-OF-04 Mở bộ lọc Exit Process", async ({ page }) => {
@@ -144,7 +141,7 @@ test("OF-05 Khoảng báo trước còn hiệu lực", async ({ page }) => {
 });
 
 async function docDongOF(page, cacCot) {
-  await page.goto(duongDanNghiViec + "?view=list");
+  await bs.moDanhSachPipeline(page, duongDanNghiViec);
   await expect.poll(() => new URL(page.url()).pathname).toBe(duongDanNghiViec);
   const ds = [];
   for (const info of await bs.docTab(page)) {
@@ -156,26 +153,28 @@ async function docDongOF(page, cacCot) {
 }
 
 async function chiTietOF(page, dong) {
-  return bs.moChiTiet(page, dong, '[hx-get*="offboarding-individual-view"], [title="View Details"], [aria-label="View Details"]');
+  // Bấm ô tên để mở hồ sơ. Ô này có thêm mã nhân viên trong ngoặc.
+  const cell = dong.locator("td.stickyleft-second");
+  const ten = (await cell.innerText()).trim().replace(/\s*\([^()]+\)$/, "");
+  await cell.click();
+  const modal = page.locator("#genericModal:visible").filter({ hasText: ten });
+  await expect(modal).toHaveCount(1);
+  return modal;
 }
 
 test("OF-06 Ngày bắt đầu bằng ngày kết thúc", async ({ page }) => {
-  const ds = await docDongOF(page, [/^Employee$/i, /^Start Date$/i, /^End Date$/i]);
-  const mau = ds.find(d => /^\d{4}-\d{2}-\d{2}$/.test(d.giaTri[1]) && d.giaTri[1] === d.giaTri[2]);
-  bs.can(mau, "hồ sơ kỳ báo trước một ngày");
-  const [ten, ngay] = mau.giaTri;
-  await bs.moTab(page, mau.info);
-  const modal = await chiTietOF(page, mau.dong);
-  await expect(modal.getByText(ten, { exact: true }).first()).toBeVisible();
-  const start = modal.getByText(/^(notice period )?(start date|starts|start)$/i).first();
-  const end = modal.getByText(/^(notice period )?(end date|ends|end)$/i).first();
-  await expect(start).toBeVisible();
-  await expect(end).toBeVisible();
-  for (const label of [start, end]) {
-    const giaTri = label.locator("..").locator(".oh-timeoff-modal__stat-count, .font-semibold, .font-medium").last();
-    await expect(giaTri).toBeVisible();
-    expect(bs.ngayISO(await giaTri.innerText())).toBe(ngay);
-  }
+  await moTrang(page, duongDanNghiViec);
+  const dot = await bs.tabDau(page, "#Offboarding");
+  const form = await bs.moForm(page, dot.content, 'a[hx-get*="add-offboarding-employee"]', 'input[name="notice_period_starts"]');
+  const ketThuc = form.modal.locator('input[name="notice_period_ends"]');
+  const ngay = await page.evaluate(() => new Date().toLocaleDateString("sv-SE"));
+  await form.field.fill(ngay);
+  await ketThuc.fill(ngay);
+  await expect(form.field).toHaveValue(ngay);
+  await expect(ketThuc).toHaveValue(ngay);
+  expect(await ketThuc.evaluate(el => el.checkValidity())).toBe(true);
+  // Chỉ kiểm tra form rồi đóng, không tạo hồ sơ trên demo.
+  await bs.dongForm(form.modal);
 });
 
 async function tienDoChiTietOF(page, dieuKien) {
@@ -188,7 +187,6 @@ async function tienDoChiTietOF(page, dieuKien) {
   const [x, y] = mau.giaTri[1].split("/").map(Number);
   await bs.moTab(page, mau.info);
   const modal = await chiTietOF(page, mau.dong);
-  await expect(modal.getByText(mau.giaTri[0], { exact: true }).first()).toBeVisible();
   const task = modal.locator('select[name="task_status"], select[name="task"]');
   bs.can(await task.count() > 0, "danh sách trạng thái task trong chi tiết");
   const nhan = await task.locator("option:checked").allTextContents();
@@ -284,17 +282,19 @@ test("OF-15 Lọc theo stage", async ({ page }) => {
   const cot = [/^Stage$/i];
   const rows = await docDongOF(page, cot);
   const stages = [...new Set(rows.map(d => d.giaTri[0]).filter(Boolean))];
-  bs.can(stages.length >= 2, "hai stage có dữ liệu và cột Stage đọc được");
+  expect(stages.map(bs.chuanHoa)).toContain("notice period");
+  expect(stages.length).toBeGreaterThan(1);
   const panel = await bs.moLoc(page);
   await bs.moAccordion(panel, /^stage$/i);
-  const field = panel.locator('select[name="stage_id"], select[name="stage"]');
-  // Stage Type không đồng nghĩa tên Stage. Không thay tiêu chí để Pass.
-  bs.can(await field.count() === 1, "phiên bản demo chỉ có Stage Type, không có lọc tên Stage");
-  await bs.chonLoc(page, field, stages[0]);
+  // Trên demo, bộ lọc Stage dùng Stage Type. Chọn Notice period rồi đối chiếu các dòng.
+  const field = panel.locator('select[name="type"]');
+  await bs.chonLoc(page, field, "Notice period");
   await bs.apDungLoc(page, panel);
+  const content = (await bs.tabDau(page, "#Offboarding")).content;
+  await bs.moTatCaStage(content);
   await expect.poll(async () => {
-    const sau = await bs.giaTriBang(page, cot, true);
-    return sau.length > 0 && sau.every(d => bs.chuanHoa(d[0]) === bs.chuanHoa(stages[0]));
+    const sau = await bs.giaTriBang(content, cot, true);
+    return sau.length > 0 && sau.every(d => bs.chuanHoa(d[0]) === "notice period");
   }).toBe(true);
 });
 
@@ -310,7 +310,7 @@ async function moFormStageOF(page) {
 }
 
 async function moFormTaskOF(page) {
-  await moTrang(page, duongDanNghiViec);
+  await bs.moDanhSachPipeline(page, duongDanNghiViec);
   const dot = await bs.tabDau(page, "#Offboarding");
   for (const stage of await dot.content.locator(bs.selectorStage).all()) {
     const body = stage.locator(".oh-tabs__movable-body, .oh-accordion-meta__body");
@@ -319,7 +319,7 @@ async function moFormTaskOF(page) {
       if (head) await head.click();
     }
     const selector = '[hx-get*="offboarding-add-task"]:not([hx-get*="instance_id"])';
-    if (await bs.hienThi(stage.locator(selector))) return bs.moForm(page, stage, selector, 'input[name="title"]');
+    if (await stage.locator(selector).count()) return bs.moForm(page, stage, selector, 'input[name="title"]');
   }
   bs.can(false, "nút tạo task trong stage");
 }

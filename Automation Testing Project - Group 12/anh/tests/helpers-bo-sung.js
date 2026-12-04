@@ -174,6 +174,15 @@ async function doiDanhSach(page, cot) {
 const selectorTab = '.oh-tabs__tab[data-target^="#pipelinePane"], .oh-tabs__tab[data-target^="#tab_"], .oh-tabs__tab[data-target^="#Offboarding"]';
 const selectorStage = '.oh-tabs__movable, [id^="onboarding_stage"], .oh-accordion-meta__item, .oh-kanban__section, .oh-kanban__column, .kanban-title, [data-stage-id]';
 
+// Horilla lưu kiểu hiển thị của admin. Tham số view=list trên URL chưa đủ.
+async function moDanhSachPipeline(page, route) {
+  await page.goto(route);
+  const list = page.locator('#ohMainContent li[data-type="list"]');
+  await expect(list).toBeVisible();
+  await capNhat(page, () => list.click());
+  await expect(page.locator("#ohMainContent .oh-tabs__movable-header:visible, #ohMainContent .oh-accordion-meta__header:visible").first()).toBeVisible();
+}
+
 async function docTab(page) {
   const tabs = page.locator("#ohMainContent").locator(selectorTab);
   await expect.poll(async () => (await hienThi(tabs)) !== null || (await hienThi(page.locator("#ohMainContent").getByText(/^No records available at the moment$/i))) !== null).toBe(true);
@@ -244,6 +253,7 @@ async function moChiTiet(page, dong, selector) {
 
 async function moForm(page, scope, selector, tenTruong) {
   let nut = null;
+  await expect(scope.locator(selector).first(), "Chờ trang tải nút mở form").toBeAttached();
   const matches = await scope.locator(selector).all();
   for (const item of matches) {
     if (await item.isVisible()) {
@@ -372,4 +382,4 @@ async function tabDau(page, prefix) {
   return { ten: ds[0].ten, content: await moTab(page, ds[0]) };
 }
 
-module.exports = { moLoc, doiDanhSach, docTab, moTab, moStage, moTatCaStage, selectorStage, can, hienThi, canNut, chuanHoa, tenKhop, docBang, giaTriBang, capNhat, oTimKiem, tim, thongBaoRong, moAccordion, truongLoc, apDungLoc, chonLoc, boLoc, huyLoc, moChiTiet, moForm, dongForm, tenRong, ngayISO, tabTheoTen, tabDau };
+module.exports = { moDanhSachPipeline, moLoc, doiDanhSach, docTab, moTab, moStage, moTatCaStage, selectorStage, can, hienThi, canNut, chuanHoa, tenKhop, docBang, giaTriBang, capNhat, oTimKiem, tim, thongBaoRong, moAccordion, truongLoc, apDungLoc, chonLoc, boLoc, huyLoc, moChiTiet, moForm, dongForm, tenRong, ngayISO, tabTheoTen, tabDau };

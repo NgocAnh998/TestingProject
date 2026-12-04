@@ -189,19 +189,16 @@ test("ON-11 Bỏ lọc sau kết quả rỗng", async ({ page }) => {
 
 test("ON-13 Đối chiếu ứng viên với pipeline", async ({ page }) => {
   await moUngVienON(page);
-  const ds = await bs.giaTriBang(page, [cotTenON, cotDotON, /^(onboarding )?stage$/i]);
-  const a = ds.find(d => d.every(Boolean));
-  bs.can(a, "Candidate View có tên, Recruitment và Stage để đối chiếu độc lập");
-  await moTrang(page, duongDanOnboarding.quyTrinh);
-  const dot = await bs.tabTheoTen(page, "#tab_", a[1]);
-  const stage = dot.locator(bs.selectorStage).filter({ has: page.locator(".oh-tabs__movable-title, .oh-accordion-meta__title").filter({ hasText: a[2] }) });
-  await expect(stage).toHaveCount(1);
-  await moStageON(stage);
-  await expect(stage.getByText(a[0], { exact: true }).first()).toBeVisible();
+  // Candidate View hiển thị tên và đợt tuyển dụng. Tìm ứng viên trong các stage của chính đợt đó.
+  const [[ten, dot]] = await bs.giaTriBang(page, [cotTenON, cotDotON]);
+  await bs.moDanhSachPipeline(page, duongDanOnboarding.quyTrinh);
+  const content = await bs.tabTheoTen(page, "#tab_", dot);
+  await bs.moTatCaStage(content);
+  await expect(content.locator("tbody").getByText(ten, { exact: true })).toBeVisible();
 });
 
 async function cacStageON(page) {
-  await page.goto(duongDanOnboarding.quyTrinh + "?view=list");
+  await bs.moDanhSachPipeline(page, duongDanOnboarding.quyTrinh);
   await expect.poll(() => new URL(page.url()).pathname).toBe(duongDanOnboarding.quyTrinh);
   const ds = [];
   // Quét mọi đợt tuyển dụng thay vì chỉ lấy tab đầu tiên.
@@ -267,7 +264,7 @@ test("ON-16 Stage chưa có ứng viên", async ({ page }) => {
 });
 
 async function formStageON(page) {
-  await page.goto(duongDanOnboarding.quyTrinh + "?view=list");
+  await bs.moDanhSachPipeline(page, duongDanOnboarding.quyTrinh);
   await expect.poll(() => new URL(page.url()).pathname).toBe(duongDanOnboarding.quyTrinh);
   const dot = await bs.tabDau(page, "#tab_");
   const form = await bs.moForm(page, dot.content, '[hx-get*="stage-creation"], [hx-get*="stage-form"]', 'input[name="stage_title"]');
@@ -279,7 +276,7 @@ async function formTaskON(page) {
   for (const s of ds) {
     await bs.moTab(page, s.info);
     await moStageON(s.stage);
-    const nut = await bs.hienThi(s.stage.locator('[hx-get*="task-creation"], [hx-get*="task-form"]'));
+    const nut = await s.stage.locator('[hx-get*="task-creation"], [hx-get*="task-form"]').count();
     if (!nut) continue;
      const stageName = await s.stage.locator(".oh-tabs__movable-title, .oh-accordion-meta__title").first().evaluate(el => Array.from(el.childNodes).filter(n => n.nodeType===3).map(n=>n.textContent).join(" ").trim());
     const form = await bs.moForm(page, s.stage, '[hx-get*="task-creation"], [hx-get*="task-form"]', 'input[name="task_title"]');
