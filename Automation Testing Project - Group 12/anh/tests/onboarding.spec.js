@@ -218,7 +218,8 @@ test("ON-13 Đối chiếu ứng viên với pipeline", async ({ page }) => {
 });
 
 async function cacStageON(page) {
-  await moTrang(page, duongDanOnboarding.quyTrinh + "?view=list");
+  await page.goto(duongDanOnboarding.quyTrinh + "?view=list");
+  await expect.poll(() => new URL(page.url()).pathname).toBe(duongDanOnboarding.quyTrinh);
   const ds = [];
   // Quét mọi đợt tuyển dụng thay vì chỉ lấy tab đầu tiên.
   for (const info of await bs.docTab(page)) {
@@ -283,7 +284,8 @@ test("ON-16 Stage chưa có ứng viên", async ({ page }) => {
 });
 
 async function formStageON(page) {
-  await moTrang(page, duongDanOnboarding.quyTrinh + "?view=list");
+  await page.goto(duongDanOnboarding.quyTrinh + "?view=list");
+  await expect.poll(() => new URL(page.url()).pathname).toBe(duongDanOnboarding.quyTrinh);
   const dot = await bs.tabDau(page, "#tab_");
   const form = await bs.moForm(page, dot.content, '[hx-get*="stage-creation"], [hx-get*="stage-form"]', 'input[name="stage_title"]');
   return { ...form, dot };
@@ -296,10 +298,9 @@ async function formTaskON(page) {
     await moStageON(s.stage);
     const nut = await bs.hienThi(s.stage.locator('[hx-get*="task-creation"], [hx-get*="task-form"]'));
     if (!nut) continue;
-    const stageIndex = await s.stage.evaluate(el => Array.from(el.parentElement.parentElement.querySelectorAll(".oh-tabs__movable, [id^=onboarding_stage]")).indexOf(el));
-    const stageName = await s.stage.locator(".oh-tabs__movable-title, .oh-accordion-meta__title").first().evaluate(el => Array.from(el.childNodes).filter(n => n.nodeType===3).map(n=>n.textContent).join(" ").trim());
+     const stageName = await s.stage.locator(".oh-tabs__movable-title, .oh-accordion-meta__title").first().evaluate(el => Array.from(el.childNodes).filter(n => n.nodeType===3).map(n=>n.textContent).join(" ").trim());
     const form = await bs.moForm(page, s.stage, '[hx-get*="task-creation"], [hx-get*="task-form"]', 'input[name="task_title"]');
-    return { ...form, dot: s.dot, stageName, stageIndex };
+    return { ...form, dot: s.dot, stageName };
   }
   bs.can(false, "form tạo Task trong stage");
 }

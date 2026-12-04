@@ -136,7 +136,8 @@ test("OF-05 Khoảng báo trước còn hiệu lực", async ({ page }) => {
 });
 
 async function docDongOF(page, cacCot) {
-  await moTrang(page, duongDanNghiViec + "?view=list");
+  await page.goto(duongDanNghiViec + "?view=list");
+  await expect.poll(() => new URL(page.url()).pathname).toBe(duongDanNghiViec);
   const ds = [];
   for (const info of await bs.docTab(page)) {
     const content = await bs.moTab(page, info);

@@ -158,7 +158,7 @@ async function doiDanhSach(page, cot) {
   const main = page.locator("#ohMainContent");
   const header = main.getByRole("columnheader", { name: cot });
   const rong = main.getByText(/^no (?:filtered |matching )?(?:records?|search results?|candidates?|data)(?: found| available)?(?: at the moment)?[.!]?$/i);
-  await expect(header.first().or(rong.first()).first()).toBeVisible();
+  await expect.poll(async () => (await hienThi(header)) !== null || (await hienThi(rong)) !== null, { message: "Chờ bảng hoặc thông báo rỗng" }).toBe(true);
 }
 
 const selectorTab = '.oh-tabs__tab[data-target^="#pipelinePane"], .oh-tabs__tab[data-target^="#tab_"], .oh-tabs__tab[data-target^="#Offboarding"]';
@@ -166,7 +166,7 @@ const selectorStage = '.oh-tabs__movable, [id^="onboarding_stage"], .oh-accordio
 
 async function docTab(page) {
   const tabs = page.locator("#ohMainContent").locator(selectorTab);
-  await expect(tabs.first().or(page.locator("#ohMainContent").getByText(/^No records available at the moment$/i).first()).first()).toBeVisible();
+  await expect.poll(async () => (await hienThi(tabs)) !== null || (await hienThi(page.locator("#ohMainContent").getByText(/^No records available at the moment$/i))) !== null).toBe(true);
   const ds = [];
   for (const tab of await tabs.all()) {
     if (!(await tab.isVisible())) continue;
@@ -181,7 +181,7 @@ async function moTab(page, info) {
   await info.tab.click();
   const content = page.locator(info.target);
   await expect(content).toBeVisible();
-  await expect(content.locator(selectorStage).first().or(content.getByText(/^no (?:records?|data)(?: found| available)?(?: at the moment)?[.!]?$/i).first()).first()).toBeVisible();
+  await expect.poll(async () => (await hienThi(content.locator(selectorStage))) !== null || (await hienThi(content.getByText(/^no (?:records?|data)(?: found| available)?(?: at the moment)?[.!]?$/i))) !== null).toBe(true);
   return content;
 }
 
@@ -189,7 +189,7 @@ async function moStage(stage) {
   const body = stage.locator(".oh-tabs__movable-body, .oh-accordion-meta__body").first();
   if (!(await body.isVisible())) await stage.locator(".oh-tabs__movable-header, .oh-accordion-meta__header").first().click();
   await expect(body).toBeVisible();
-  await expect(body.locator("table, [role=table], [data-total-count], .oh-sticky-table").first().or(body.getByText(/^no (?:filtered )?(?:records?|data|candidates?|employees?)(?: found| available)?(?: at the moment)?[.!]?$/i).first()).first()).toBeVisible();
+  await expect.poll(async () => (await hienThi(body.locator("table, [role=table], [data-total-count], .oh-sticky-table"))) !== null || (await hienThi(body.getByText(/^no (?:filtered )?(?:records?|data|candidates?|employees?)(?: found| available)?(?: at the moment)?[.!]?$/i))) !== null).toBe(true);
   return body;
 }
 
