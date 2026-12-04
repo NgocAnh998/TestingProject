@@ -129,25 +129,19 @@ const bs = require("./helpers-bo-sung");
 
 test("OF-05 Khoảng báo trước còn hiệu lực", async ({ page }) => {
   const homNay = await page.evaluate(() => new Date().toLocaleDateString("sv-SE"));
-  const ds = await docCacCapGiaTri(page, /^End Date$/i, /^Notice Period$/i);
-  const conHan = ds.filter(([d]) => /^\d{4}-\d{2}-\d{2}$/.test(d) && d > homNay);
-  canDuLieu(conHan.length, "hồ sơ có ngày kết thúc tương lai");
-  for (const [, trangThai] of conHan) expect(trangThai).not.toMatch(/notice period ended/i);
+  const ds = await docDongOF(page, [/^End Date$/i, /^Notice Period$/i]);
+  const conHan = ds.filter(d => bs.ngayISO(d.giaTri[0]) && bs.ngayISO(d.giaTri[0]) > homNay);
+  canDuLieu(conHan.length, "hồ sơ có ngày kết thúc tương lai trong mọi quy trình");
+  for (const d of conHan) expect(d.giaTri[1]).not.toMatch(/notice period ended/i);
 });
 
 async function docDongOF(page, cacCot) {
+  await moTrang(page, duongDanNghiViec + "?view=list");
   const ds = [];
-  for (const bang of await cacBangNhanVien(page)) {
-    if (!(await bang.isVisible())) continue;
-    const viTri = [];
-    for (const c of cacCot) viTri.push(await cotTheoTen(bang, c));
-    for (const dong of await dongDuLieu(bang).all()) {
-      const o = dong.getByRole("cell");
-      if (await o.count() <= Math.max(...viTri)) continue;
-      const giaTri = [];
-      for (const i of viTri) giaTri.push((await o.nth(i).innerText()).trim());
-      ds.push({ dong, giaTri });
-    }
+  for (const info of await bs.docTab(page)) {
+    const content = await bs.moTab(page, info);
+    await bs.moTatCaStage(content);
+    for (const d of await bs.docBang(content, cacCot, true)) ds.push({ ...d, info });
   }
   return ds;
 }
@@ -161,6 +155,7 @@ test("OF-06 Ngày bắt đầu bằng ngày kết thúc", async ({ page }) => {
   const mau = ds.find(d => /^\d{4}-\d{2}-\d{2}$/.test(d.giaTri[1]) && d.giaTri[1] === d.giaTri[2]);
   bs.can(mau, "hồ sơ kỳ báo trước một ngày");
   const [ten, ngay] = mau.giaTri;
+  await bs.moTab(page, mau.info);
   const modal = await chiTietOF(page, mau.dong);
   await expect(modal.getByText(ten, { exact: true }).first()).toBeVisible();
   const start = modal.getByText(/^(notice period )?(start date|starts|start)$/i).first();
@@ -168,7 +163,7 @@ test("OF-06 Ngày bắt đầu bằng ngày kết thúc", async ({ page }) => {
   await expect(start).toBeVisible();
   await expect(end).toBeVisible();
   for (const label of [start, end]) {
-    const giaTri = label.locator("..").locator(".oh-timeoff-modal__stat-count");
+    const giaTri = label.locator("..").locator(".oh-timeoff-modal__stat-count, .font-semibold, .font-medium").last();
     await expect(giaTri).toBeVisible();
     expect(bs.ngayISO(await giaTri.innerText())).toBe(ngay);
   }
@@ -182,6 +177,7 @@ async function tienDoChiTietOF(page, dieuKien) {
   });
   bs.can(mau, "hồ sơ có mức tiến độ yêu cầu");
   const [x, y] = mau.giaTri[1].split("/").map(Number);
+  await bs.moTab(page, mau.info);
   const modal = await chiTietOF(page, mau.dong);
   await expect(modal.getByText(mau.giaTri[0], { exact: true }).first()).toBeVisible();
   const task = modal.locator('select[name="task_status"], select[name="task"]');
@@ -203,9 +199,10 @@ test("OF-09 Task hoàn tất một phần", async ({ page }) => {
 });
 
 async function tenQuyTrinhOF(page) {
-  const tabs = page.locator('.oh-tabs__tab[data-target^="#Offboarding"]:visible');
+  const tabs = page.locator("#ohMainContent").locator('.oh-tabs__tab[data-target^="#pipelinePane"], .oh-tabs__tab[data-target^="#Offboarding"]');
   const ds = [];
   for (const t of await tabs.all()) {
+    if (!(await t.isVisible())) continue;
     const ten = await t.evaluate(el => Array.from(el.childNodes).filter(n => n.nodeType === 3).map(n => n.textContent).join(" ").trim());
     if (ten) ds.push(ten);
   }
@@ -214,32 +211,35 @@ async function tenQuyTrinhOF(page) {
 
 async function moQuyTrinhOF(page) {
   await moTrang(page, duongDanNghiViec);
-  await kiemTraDanhSach(page);
-  const ds = await tenQuyTrinhOF(page);
+  const ds = await bs.docTab(page);
   bs.can(ds.length > 0, "quy trình có tên phân biệt");
-  return ds[0];
+  return ds[0].ten;
 }
 
 test("OF-11 Hiển thị qua List và Card", async ({ page }) => {
   const a = await moQuyTrinhOF(page);
-  const list = await timOChucNang(page, "List"), card = await timOChucNang(page, "Card");
-  bs.can(list && card, "hai chế độ List/Card");
-  await list.click();
-  await card.click();
-  // Kiểm tra dấu hiệu mode thực sự hoạt động, không chỉ thấy nút Card.
-  const vungCard = page.locator('[data-view="card"]:visible, .oh-kanban:visible, .oh-card-list:visible, .oh-card-container:visible');
-  const active = card.locator("xpath=self::*[@aria-pressed='true' or @aria-selected='true' or contains(@class,'active')]");
-  await expect.poll(async () => (await vungCard.count()) > 0 || (await active.count()) > 0).toBe(true);
-  const quyTrinh = page.getByText(a, { exact: true }).first();
-  await expect(quyTrinh).toBeVisible();
-  const control = quyTrinh.locator("xpath=ancestor-or-self::*[@data-target or @hx-get][1]");
-  bs.can(await control.count() === 1, "control mở chi tiết quy trình");
-  const target = await control.getAttribute("data-target");
-  const hx = await control.getAttribute("hx-get");
-  bs.can((target && target.startsWith("#Offboarding")) || (hx && /individual-view|detail|view-offboarding/.test(hx)), "control chỉ đọc chi tiết quy trình");
-  await control.click();
-  if (target && target.startsWith("#Offboarding")) await expect(page.locator(target)).toBeVisible();
-  else await expect(page.locator('[role=dialog]:visible, .oh-modal--show:visible').getByText(a, { exact: true }).first()).toBeVisible();
+  const main = page.locator("#ohMainContent");
+  const list = main.locator('[title="List"], [aria-label="List"]').first();
+  const card = main.locator('[title="Card"], [aria-label="Card"]').first();
+  await expect(list).toBeVisible();
+  await expect(card).toBeVisible();
+  await bs.capNhat(page, () => list.click());
+  await bs.tabTheoTen(page, "#Offboarding", a);
+  await bs.capNhat(page, () => card.click());
+  // Card của v2 là kanban nhân viên; tab quy trình vẫn tồn tại.
+  const info = (await bs.docTab(page)).find(t => t.ten === a);
+  expect(info).toBeTruthy();
+  await info.tab.click();
+  const content = page.locator(info.target);
+  await expect(content).toBeVisible();
+  const detail = content.locator('[hx-get*="offboarding-individual-view"]').first();
+  await expect(detail, "Card phải chứa hồ sơ có thể mở chi tiết").toBeVisible();
+  const ten = (await detail.innerText()).trim().split("\n")[0].trim();
+  expect(ten).not.toBe("");
+  await detail.click();
+  const modal = page.locator("#genericModal");
+  await expect(modal).toBeVisible();
+  await expect(modal.getByText(ten, { exact: true }).first()).toBeVisible();
 });
 
 test("OF-12 Tìm quy trình theo tên", async ({ page }) => {
@@ -277,11 +277,16 @@ test("OF-14 Xóa tìm kiếm để khôi phục", async ({ page }) => {
 test("OF-15 Lọc theo stage", async ({ page }) => {
   await moQuyTrinhOF(page);
   const cot = [/^Stage$/i];
-  const ds = await bs.giaTriBang(page, cot, true);
-  const stages = [...new Set(ds.map(d => d[0]).filter(Boolean))];
+  const rows = await docDongOF(page, cot);
+  const stages = [...new Set(rows.map(d => d.giaTri[0]).filter(Boolean))];
   bs.can(stages.length >= 2, "hai stage có dữ liệu và cột Stage đọc được");
-  const loc = await bs.boLoc(page, 'select[name="stage_id"], select[name="stage"]', /stage/i, stages[0]);
-  await bs.apDungLoc(page, loc.panel);
+  const panel = await bs.moLoc(page);
+  await bs.moAccordion(panel, /^stage$/i);
+  const field = panel.locator('select[name="stage_id"], select[name="stage"]');
+  // Stage Type không đồng nghĩa tên Stage. Không thay tiêu chí để Pass.
+  bs.can(await field.count() === 1, "phiên bản demo chỉ có Stage Type, không có lọc tên Stage");
+  await bs.chonLoc(page, field, stages[0]);
+  await bs.apDungLoc(page, panel);
   await expect.poll(async () => {
     const sau = await bs.giaTriBang(page, cot, true);
     return sau.length > 0 && sau.every(d => bs.chuanHoa(d[0]) === bs.chuanHoa(stages[0]));
@@ -302,10 +307,10 @@ async function moFormStageOF(page) {
 async function moFormTaskOF(page) {
   await moTrang(page, duongDanNghiViec);
   const dot = await bs.tabDau(page, "#Offboarding");
-  for (const stage of await dot.content.locator(".oh-accordion-meta__item").all()) {
-    const body = stage.locator(".oh-accordion-meta__body");
+  for (const stage of await dot.content.locator(bs.selectorStage).all()) {
+    const body = stage.locator(".oh-tabs__movable-body, .oh-accordion-meta__body");
     if (await body.count() && !(await body.isVisible())) {
-      const head = await bs.hienThi(stage.locator(".oh-accordion-meta__header"));
+      const head = await bs.hienThi(stage.locator(".oh-tabs__movable-header, .oh-accordion-meta__header"));
       if (head) await head.click();
     }
     const selector = '[hx-get*="offboarding-add-task"]:not([hx-get*="instance_id"])';
