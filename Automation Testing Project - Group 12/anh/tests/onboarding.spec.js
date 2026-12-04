@@ -175,7 +175,13 @@ test("ON-10 Kết hợp lọc và tìm", async ({ page }) => {
 });
 
 test("ON-11 Bỏ lọc sau kết quả rỗng", async ({ page }) => {
-  const { a, o } = await locVaTimON(page);
+  const o = await moUngVienON(page);
+  const { a, b } = await haiDotON(page);
+  const loc = await locDotON(page, b[1]);
+  await bs.apDungLoc(page, loc.panel);
+  await kiemTraDotON(page, b[1]);
+  await bs.tim(page, o, tuKhoaKhongTonTai);
+  await bs.thongBaoRong(page);
   const panel = await bs.moLoc(page);
   // Clear all là thao tác thật của drawer; sau đó nhập lại tên A.
   const clear = panel.getByRole("button", { name: /^Clear all$/i });
