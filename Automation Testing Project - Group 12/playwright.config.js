@@ -65,7 +65,7 @@ module.exports = defineConfig({
       dependencies: ['nam-setup'], use: { storageState: 'nam/playwright/.auth/admin.json' },
     },
     {
-      name: 'anh',
+      name: '23130017_DoanNgocAnh',
       testDir: './23130017_DoanNgocAnh',
       testMatch: /.*\.spec\.js/,
       use: { video: 'on' },
