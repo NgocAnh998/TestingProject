@@ -14,7 +14,7 @@ function dongDuLieu(bang) {
 async function cotTheoTen(bang, tenCot) {
   // Người dùng có thể đổi thứ tự cột. Tra vị trí bằng tiêu đề đang hiển thị.
   const tieuDe = await bang.getByRole("columnheader").allTextContents();
-  const viTri = tieuDe.findIndex(ten => tenCot.test(ten.trim()));
+  const viTri = tieuDe.findIndex(ten => tenCot.test(ten.replace(/[\uE000-\uF8FF]/g, "").trim()));
   expect(viTri, "Không tìm thấy cột " + tenCot).toBeGreaterThanOrEqual(0);
   return viTri;
 }
