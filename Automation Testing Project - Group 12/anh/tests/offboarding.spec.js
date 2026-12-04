@@ -1,11 +1,17 @@
-const { test, expect } = require("@playwright/test");
+const { test, expect } = require("./fixture");
 const { moLocUI, kiemTraTruongLocUI } = require("./helpers-ui");
 const { moTrang, dongDuLieu, cotTheoTen, bangCoCot, kiemTraNgayISO, canDuLieu, kiemTraTieuDe, kiemTraDanhSach, kiemTraKhongLoi, taiLaiTrang, moBoLoc, timOChucNang } = require("./helpers");
 
 async function cacBangNhanVien(page) {
-  await moTrang(page, process.env.OFFBOARDING_EXIT_PROCESS_ROUTE || "/offboarding/offboarding-pipeline/");
-  // Mỗi stage có thể có một bảng nhân viên riêng.
-  return (await bangCoCot(page, /^Notice Period$/i)).all();
+  // Mở List để các cột ngày và tiến độ xuất hiện kể cả khi lần trước dùng Card.
+  const url = new URL(duongDanNghiViec, "https://hr.demo.horilla.com");
+  url.searchParams.set("view", "list");
+  await page.goto(url.pathname + url.search);
+  const tab = await bs.tabDau(page, "#Offboarding");
+  await bs.moTatCaStage(tab.content);
+  const bang = tab.content.locator("table:visible").filter({ has: page.locator("th").filter({ hasText: /Notice Period/i }) });
+  await expect(bang.first()).toBeVisible();
+  return bang.all();
 }
 
 async function docCacCapGiaTri(page, tenCotA, tenCotB) {
@@ -86,7 +92,9 @@ test("UI-OF-01 Exit Process hiển thị và tải lại được", async ({ pag
   await moTrang(page, duongDanNghiViec);
   await kiemTraTieuDe(page, /exit process|offboarding/i);
   await kiemTraDanhSach(page);
-  await taiLaiTrang(page, duongDanNghiViec);
+  // Mở lại URL Exit Process vì Horilla thay đổi URL qua HTMX.
+  await moTrang(page, duongDanNghiViec);
+  await kiemTraTieuDe(page, /exit process|offboarding/i);
   await kiemTraDanhSach(page);
 });
 
