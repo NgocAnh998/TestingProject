@@ -134,7 +134,10 @@ async function chonLoc(page, field, nhan) {
     const combo = wrapper.getByRole("combobox").first();
     if (await combo.isVisible()) await combo.click();
     else await wrapper.click();
-    const search = page.locator(".select2-container--open .select2-search__field:visible, .select2-search__field:visible").last();
+    // Select2 nhiều lựa chọn có ô tìm kiếm riêng trong từng trường lọc.
+    const search = (await field.getAttribute("multiple")) !== null
+      ? wrapper.locator(".select2-search__field")
+      : page.locator(".select2-container--open .select2-search__field:visible").last();
     if (await search.isVisible()) await search.fill(nhan);
     const opt = page.getByRole("option", { name: nhan, exact: true }).or(page.locator(".select2-results__option").filter({ hasText: new RegExp("^" + nhan.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g, "\\$&") + "$", "i") })).first();
     await expect(opt, "lựa chọn " + nhan).toBeVisible();
