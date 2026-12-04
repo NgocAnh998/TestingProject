@@ -83,7 +83,9 @@ test("UI-AT-02 Danh sách và cột lịch sử chấm công", async ({ page }) 
 test("UI-AT-03 Mở bộ lọc và kiểm tra trường lọc", async ({ page }) => {
   await moTrang(page, duongDanChamCong.caNhan);
   const { panel } = await moLocUI(page);
-  await expect(panel.getByRole("textbox", { name: "Attendance Date", exact: true })).toBeEnabled();
+  const date = panel.locator('input[name="attendance_date"]');
+  await expect(date).toBeVisible();
+  await expect(date).toBeEditable();
   await expect(panel).toContainText(/min hour|validated|ot approved/i);
 });
 
@@ -117,54 +119,85 @@ const cotNhanVienAT = /^employee( name)?$/i;
 
 async function moLichSuAT(page) {
   await moTrang(page, duongDanChamCong.caNhan);
-  await bs.doiDanhSach(page, cotNgayAT);
+  await expect(page.getByRole("heading", { name: "My Attendances", exact: true })).toBeVisible();
+  // Dùng cùng cách định vị bảng đã chạy được ở AT-01/02/03.
+  return (await bangCoCot(page, /check.in/i)).first();
+}
+
+async function docDongAT(bang, cacCot) {
+  const viTri = [];
+  for (const c of cacCot) viTri.push(await cotTheoTen(bang, c));
+  const ds = [];
+  for (const dong of await dongDuLieu(bang).all()) {
+    const cells = dong.getByRole("cell");
+    if (await cells.count() <= Math.max(...viTri)) continue;
+    const giaTri = [];
+    for (const i of viTri) giaTri.push((await cells.nth(i).innerText()).trim());
+    ds.push({ dong, giaTri });
+  }
+  return ds;
+}
+
+function ngayAT(v) {
+  // Phiên cũ dùng DD/MM/YYYY (snapshot Admin), phiên mới có ISO.
+  const iso = bs.ngayISO(v);
+  if (iso) return iso;
+  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v);
+  return m ? m[3] + "-" + m[2] + "-" + m[1] : null;
 }
 
 test("AT-04 Đối chiếu giờ vào trong chi tiết", async ({ page }) => {
-  await moLichSuAT(page);
-  const ds = await bs.docBang(page, [cotNhanVienAT, cotNgayAT, /^check.in$/i]);
+  const bang = await moLichSuAT(page);
+  const ds = await docDongAT(bang, [/employee/i, /date/i, /check.in/i]);
   const mau = ds.find(d => d.giaTri.every(v => v && !["-", "None", "—"].includes(v)));
-  bs.can(mau, "dòng có nhân viên, ngày và giờ vào");
+  bs.can(mau, "không có dòng đã check-in");
   const [ten, ngay, gio] = mau.giaTri;
-  const modal = await bs.moChiTiet(page, mau.dong, '[hx-get*="my-attendance-detail"], [hx-get*="user-request-one-view"], [title="View Details"], [aria-label="View Details"]');
-  await expect(modal.getByText(ten, { exact: true }).first()).toBeVisible();
-  await expect(modal.getByText(ngay, { exact: true }).first()).toBeVisible();
-  await expect(modal.getByText(gio, { exact: true }).first()).toBeVisible();
+  // Hàng My Attendances có hx-get my-attendance-detail; bấm ô Employee.
+  const cell = mau.dong.getByText(ten, { exact: true }).first();
+  await expect(cell).toBeVisible();
+  await cell.click();
+  const detail = page.locator("#genericModal #detailViewContainer");
+  await expect(detail).toBeVisible();
+  await expect(detail.getByText(ten, { exact: true }).first()).toBeVisible();
+  await expect(detail.getByText(ngay, { exact: true }).first()).toBeVisible();
+  await expect(detail.getByText(gio, { exact: true }).first()).toBeVisible();
 });
 
 test("AT-06 Lọc đúng ca làm", async ({ page }) => {
-  await moLichSuAT(page);
-  const cot = [/^shift$/i];
-  const ds = await bs.giaTriBang(page, cot);
-  const ca = [...new Set(ds.map(d => d[0]).filter(Boolean))];
-  bs.can(ca.length >= 2, "hai ca làm khác nhau trong lịch sử");
+  // Shift là trường của Attendances dành cho Admin, không phải My Attendances.
+  await moTrang(page, "/attendance/attendance-view/");
+  await expect(page.getByRole("heading", { name: /^Attendances$/i }).first()).toBeVisible();
+  const bang = (await bangCoCot(page, /shift/i)).first();
+  const ds = await docDongAT(bang, [/shift/i]);
+  const ca = [...new Set(ds.map(d => d.giaTri[0]).filter(v => v && !["-", "None", "—"].includes(v)))];
+  bs.can(ca.length > 0, "không có ca làm đối chứng trên Attendances");
   const panel = await bs.moLoc(page);
-  // My Attendances 2.0 không có Shift trong bộ lọc chuẩn. Chỉ kiểm thử
-  // nếu phiên bản đang chạy thật sự cung cấp trường này.
-  const field = panel.locator('select[name="shift_id"], select[name="employee_id__employee_work_info__shift_id"]');
-  bs.can(await field.count() === 1, "My Attendances không cung cấp bộ lọc Shift");
+  const field = panel.locator('select[name="shift_id"]');
+  await expect(field).toHaveCount(1);
   await bs.chonLoc(page, field, ca[0]);
-  const loc = { panel };
-  await bs.apDungLoc(page, loc.panel);
-  await expect.poll(async () => (await bs.giaTriBang(page, cot)).map(d => d[0]).every(v => bs.chuanHoa(v) === bs.chuanHoa(ca[0]))).toBe(true);
-  const sau = await bs.giaTriBang(page, cot);
-  expect(sau.length).toBeGreaterThan(0);
-  for (const [v] of sau) expect(bs.chuanHoa(v)).toBe(bs.chuanHoa(ca[0]));
+  await bs.apDungLoc(page, panel);
+  // Không chấp nhận bảng rỗng và không bỏ qua bản ghi khác ca.
+  await expect.poll(async () => {
+    const rows = await bs.giaTriBang(page, [/^shift$/i], true);
+    return rows.length > 0 && rows.every(([v]) => bs.chuanHoa(v) === bs.chuanHoa(ca[0]));
+  }).toBe(true);
 });
 
 async function ngayLichSu(page) {
-  return (await bs.giaTriBang(page, [cotNgayAT])).map(d => d[0]);
+  return (await bs.giaTriBang(page, [cotNgayAT])).map(d => ngayAT(d[0]));
 }
 
 async function locKhoangNgay(page, tu, den) {
   const panel = await bs.moLoc(page);
   await bs.moAccordion(panel, /^advanced$/i);
-  const from = await bs.truongLoc(panel, 'input[name="attendance_date__gte"], input[name="attendance_date_from"]', "Attendance From");
-  const to = await bs.truongLoc(panel, 'input[name="attendance_date__lte"], input[name="attendance_date_to"]', "Attendance Till");
+  const from = panel.getByLabel("Attendance From", { exact: true });
+  const to = panel.getByLabel("Attendance Till", { exact: true });
   await expect(from).toBeEditable();
   await expect(to).toBeEditable();
   await from.fill(tu);
   await to.fill(den);
+  await expect(from).toHaveValue(tu);
+  await expect(to).toHaveValue(den);
   return { panel, from, to };
 }
 
@@ -173,15 +206,12 @@ async function kiemTraLocNgay(page, ngay) {
     const ds = await ngayLichSu(page);
     return ds.length > 0 && ds.every(v => v === ngay);
   }).toBe(true);
-  const ds = await ngayLichSu(page);
-  expect(ds.length).toBeGreaterThan(0);
-  for (const v of ds) expect(v).toBe(ngay);
 }
 
 test("AT-08 Lọc đúng một ngày", async ({ page }) => {
   await moLichSuAT(page);
-  const ds = (await ngayLichSu(page)).filter(v => /^\d{4}-\d{2}-\d{2}$/.test(v));
-  bs.can(ds.length > 0, "ngày đối chứng dạng ISO");
+  const ds = (await ngayLichSu(page)).filter(Boolean);
+  bs.can(ds.length > 0, "không có ngày chấm công đối chứng");
   const loc = await locKhoangNgay(page, ds[0], ds[0]);
   await bs.apDungLoc(page, loc.panel);
   await kiemTraLocNgay(page, ds[0]);
@@ -189,69 +219,66 @@ test("AT-08 Lọc đúng một ngày", async ({ page }) => {
 
 test("AT-09 Loại ngày ngoài khoảng", async ({ page }) => {
   await moLichSuAT(page);
-  const ds = [...new Set((await ngayLichSu(page)).filter(v => /^\d{4}-\d{2}-\d{2}$/.test(v)))].sort();
-  const i = ds.findIndex((d, i) => i + 1 < ds.length && Date.parse(ds[i+1]) - Date.parse(d) === 86400000);
-  bs.can(i >= 0, "hai ngày liền kề có dữ liệu");
-  const loc = await locKhoangNgay(page, ds[i+1], ds[i+1]);
+  const ds = [...new Set((await ngayLichSu(page)).filter(Boolean))].sort();
+  // Hai ngày khác nhau là đủ để chứng minh lọc loại ngày ngoài khoảng;
+  // không cần bắt buộc hai ngày liên tiếp (nghỉ cuối tuần).
+  bs.can(ds.length >= 2, "cần hai ngày khác nhau để đối chứng");
+  const loc = await locKhoangNgay(page, ds[1], ds[1]);
   await bs.apDungLoc(page, loc.panel);
-  await kiemTraLocNgay(page, ds[i+1]);
-  expect(await ngayLichSu(page)).not.toContain(ds[i]);
+  await kiemTraLocNgay(page, ds[1]);
+  expect(await ngayLichSu(page)).not.toContain(ds[0]);
 });
 
 test("AT-10 Khoảng ngày đảo ngược", async ({ page }) => {
   await moLichSuAT(page);
-  // Khoảng đảo không cần dữ liệu đối chứng ở cả hai ngày.
   const loc = await locKhoangNgay(page, "2026-11-02", "2026-11-01");
   const invalid = await loc.from.evaluate(e => !e.checkValidity()) || await loc.to.evaluate(e => !e.checkValidity());
   if (invalid) {
     expect(invalid).toBe(true);
     return;
   }
-  const nut = await bs.canNut(loc.panel.getByRole("button", { name: /^Apply( Filters?)?$/i }), "nút Apply");
-  if (!(await nut.isEnabled())) {
-    await expect(nut).toBeDisabled();
+  const apply = loc.panel.getByRole("button", { name: /^Apply$/i });
+  if (!(await apply.isEnabled())) {
+    await expect(apply).toBeDisabled();
     return;
   }
   await bs.apDungLoc(page, loc.panel);
-  const loi = page.getByText(/invalid date range|start date.*(?:before|after|greater)|from.*(?:before|after|greater).*to|end date.*(?:before|after)/i);
-  await expect.poll(async () => (await bs.hienThi(loi)) !== null || (await ngayLichSu(page)).length === 0).toBe(true);
-  if (!(await bs.hienThi(loi))) await bs.thongBaoRong(page);
+  // Có thể báo lỗi validation hoặc trả kết quả rỗng; không chấp nhận hàng cũ.
+  const main = page.locator("#ohMainContent");
+  const loi = main.getByText(/invalid date range|start date.*(?:before|after|greater)|from.*(?:before|after|greater).*to|end date.*(?:before|after)/i);
+  const rong = main.getByText(/no (?:filtered |matching )?(?:records?|attendance records?|data|results?)(?: found| available)?(?: at the moment)?[.!]?$/i);
+  await expect.poll(async () => (await bs.hienThi(loi)) !== null || ((await bs.hienThi(rong)) !== null && (await ngayLichSu(page)).length === 0)).toBe(true);
 });
 
 async function kiemTraThangAT(page, thang, soNgay) {
   await page.goto(duongDanChamCong.tongHop + "?view=daily");
-  await expect(page.getByRole("heading", { name: /monthly attendance summary/i })).toBeVisible();
-  const input = await bs.hienThi(page.locator('input[type="month"]'));
-  if (input) {
-    await bs.capNhat(page, async () => {
-      await input.fill(thang);
-      await input.press("Enter");
-    });
-    await expect(input).toHaveValue(thang);
-  } else {
-    // Horilla v2 dùng Date Range trong Filter thay vì input month.
-    const panel = await bs.moLoc(page);
-    const tu = await bs.truongLoc(panel, '#ms-from-date, input[name="from_date"]', "From Date");
-    const den = await bs.truongLoc(panel, '#ms-to-date, input[name="to_date"]', "To Date");
-    await expect(tu).toBeEditable();
-    await expect(den).toBeEditable();
-    await tu.fill(thang + "-01");
-    await den.fill(thang + "-" + soNgay);
-    await expect(tu).toHaveValue(thang + "-01");
-    await expect(den).toHaveValue(thang + "-" + soNgay);
-    await bs.apDungLoc(page, panel);
-  }
+  await expect(page.getByRole("heading", { name: "Monthly Attendance Summary", exact: true })).toBeVisible();
+  const panel = await bs.moLoc(page);
+  const tu = panel.locator("#ms-from-date");
+  const den = panel.locator("#ms-to-date");
+  await expect(tu).toBeEditable();
+  await expect(den).toBeEditable();
+  await tu.fill(thang + "-01");
+  await den.fill(thang + "-" + soNgay);
+  await expect(tu).toHaveValue(thang + "-01");
+  await expect(den).toHaveValue(thang + "-" + soNgay);
+  await bs.apDungLoc(page, panel);
+  // Dựa vào accessible header và title ngày thật, không đọc textContent
+  // kiểu "1Sun" (số ngày và thứ nằm trong các node khác nhau).
   const cot = page.getByRole("columnheader", { name: /^\d{1,2}\s+(Mon|Tue|Wed|Thu|Fri|Sat|Sun)$/i });
-  await expect(cot).toHaveCount(soNgay);
-  const labels = await cot.allTextContents();
-  // Đối chiếu cả thứ trong tuần để tránh đọc nhầm lịch tháng khác cùng số ngày.
   const [y, m] = thang.split("-").map(Number);
   const thu = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  labels.forEach((label, i) => {
-    const [ngay, t] = label.trim().split(/\s+/);
-    expect(Number(ngay)).toBe(i + 1);
-    expect(t).toBe(thu[new Date(Date.UTC(y, m-1, i+1)).getUTCDay()]);
-  });
+  const kyVong = Array.from({ length: soNgay }, (_, i) => (i + 1) + " " + thu[new Date(Date.UTC(y, m-1, i+1)).getUTCDay()]);
+  await expect(cot).toHaveCount(soNgay);
+  for (let i = 0; i < soNgay; i++) {
+    await expect(cot.nth(i)).toHaveAccessibleName(kyVong[i]);
+  }
+  // Nếu table v2 có title ngày, kiểm tra cả năm/tháng để không đọc nhầm lịch.
+  const header = page.locator("th.dv-day").first();
+  if (await header.count()) {
+    const tenThang = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    await expect(header).toHaveAttribute("title", new RegExp("01 " + tenThang[m-1] + " " + y));
+  }
 }
 
 test("AT-15 Ngày cuối tháng 30 ngày", async ({ page }) => {
@@ -267,18 +294,21 @@ test("AT-17 Ngày cuối tháng thường", async ({ page }) => {
 });
 
 test("AT-22 Tìm người đang có trong bảng", async ({ page }) => {
-  await moTrang(page, duongDanChamCong.tongHop);
-  const cot = [cotNhanVienAT];
-  await bs.doiDanhSach(page, cotNhanVienAT);
-  const ds = await bs.giaTriBang(page, cot);
-  const ten = ds.find(d => d[0])?.[0];
-  bs.can(ten, "tên nhân viên đối chứng");
-  const o = await bs.oTimKiem(page);
-  await bs.tim(page, o, "QA_NO_EMPLOYEE_91744");
-  await expect.poll(async () => (await bs.giaTriBang(page, cot)).length).toBe(0);
-  await bs.tim(page, o, ten);
-  await expect.poll(async () => {
-    const sau = await bs.giaTriBang(page, cot);
-    return sau.some(d => bs.chuanHoa(d[0]) === bs.chuanHoa(ten)) && sau.every(d => bs.tenKhop(d[0], ten));
-  }).toBe(true);
+  // Day-wise có selector tên riêng, không lẫn badge ID vào từ khóa.
+  await page.goto(duongDanChamCong.tongHop + "?view=daily");
+  await expect(page.getByRole("heading", { name: "Monthly Attendance Summary", exact: true })).toBeVisible();
+  const names = page.locator("#summary-table-container .dv-emp-name");
+  await expect(names.first()).toBeVisible();
+  const ten = (await names.first().innerText()).trim();
+  expect(ten).not.toBe("");
+  const o = page.locator("#ms-search-input");
+  await expect(o).toBeEditable();
+  await o.fill("QA_NO_EMPLOYEE_91744");
+  await expect(names).toHaveCount(0);
+  await expect(page.getByText(/no employees match the filters/i)).toBeVisible();
+  await o.fill(ten);
+  await expect(names.filter({ hasText: ten }).first()).toBeVisible();
+  const sau = await names.allInnerTexts();
+  expect(sau.map(bs.chuanHoa)).toContain(bs.chuanHoa(ten));
+  for (const v of sau) expect(bs.tenKhop(v, ten)).toBe(true);
 });
