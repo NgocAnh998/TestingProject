@@ -38,7 +38,7 @@ test("AT-13 Tuyến Daily Work Status", async ({ page }) => {
   await page.goto("/attendance/work-status/");
   await expect.poll(() => new URL(page.url()).pathname).toBe("/attendance/monthly-summary/");
   // Kiểm tra chế độ theo ngày trên giao diện thay vì phụ thuộc query string.
-  await expect(page.getByRole("heading", { name: "Monthly Attendance Summary" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Monthly Attendance Summary", exact: true })).toBeVisible();
   const bang = page.getByRole("table").filter({ has: page.getByRole("columnheader", { name: /^1\s+(Mon|Tue|Wed|Thu|Fri|Sat|Sun)$/i }) });
   await expect(bang).toBeVisible();
   const cotNgay = bang.getByRole("columnheader", { name: /^\d{1,2}\s+(Mon|Tue|Wed|Thu|Fri|Sat|Sun)$/i });
