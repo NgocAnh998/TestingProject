@@ -1,6 +1,6 @@
-const { test, expect } = require("./fixture");
-const { moLocUI, kiemTraTruongLocUI } = require("./helpers-ui");
-const { moTrang, dongDuLieu, cotTheoTen, bangCoCot, kiemTraNgayISO, canDuLieu, kiemTraTieuDe, kiemTraDanhSach, kiemTraKhongLoi } = require("./helpers");
+const { test, expect } = require("../Support/fixture");
+const { moLocUI, kiemTraTruongLocUI } = require("../Support/helpers-ui");
+const { moTrang, dongDuLieu, cotTheoTen, bangCoCot, kiemTraNgayISO, canDuLieu, kiemTraTieuDe, kiemTraDanhSach, kiemTraKhongLoi } = require("../Support/helpers");
 
 async function cacBangNhanVien(page) {
   // Mở List để các cột ngày và tiến độ xuất hiện kể cả khi lần trước dùng Card.
@@ -57,10 +57,9 @@ test("OF-02 Tiến độ nhiệm vụ trong giới hạn", async ({ page }) => {
 
 test("OF-03 Chọn đúng một nhân viên", async ({ page }) => {
   for (const bang of await cacBangNhanVien(page)) {
-    const nut = bang.getByRole("checkbox", { name: /^Select Row$/i, checked: false });
-    if (await nut.count() < 2) continue;
-    // Định vị lại bằng hàng để việc tích chọn không làm đổi chỉ số checkbox.
-    const dong = dongDuLieu(bang).filter({ has: page.getByRole("checkbox", { name: /^Select Row$/i }) });
+    const dong = bang.locator("tbody tr[data-instance-id]");
+    if (await dong.count() < 2) continue;
+    // Chọn hai hồ sơ trong cùng một stage để xác nhận thao tác chọn không lan sang hồ sơ khác.
     const dau = dong.nth(0).getByRole("checkbox");
     const sau = dong.nth(1).getByRole("checkbox");
     await expect(dau).not.toBeChecked();
@@ -72,7 +71,7 @@ test("OF-03 Chọn đúng một nhân viên", async ({ page }) => {
     await expect(dau).not.toBeChecked();
     return;
   }
-  test.skip(true, "Cần hai dòng nhân viên trong cùng một stage");
+  expect(false, "Không tìm thấy stage có ít nhất hai nhân viên để kiểm tra chọn dòng").toBe(true);
 });
 
 test("OF-04 Khoảng báo trước đã kết thúc", async ({ page }) => {
@@ -130,7 +129,7 @@ test("UI-OF-04 Mở bộ lọc Exit Process", async ({ page }) => {
 
 
 // 12 ca bổ sung từ Excel 60TC.
-const bs = require("./helpers-bo-sung");
+const bs = require("../Support/helpers-bo-sung");
 
 test("OF-05 Khoảng báo trước còn hiệu lực", async ({ page }) => {
   const homNay = await page.evaluate(() => new Date().toLocaleDateString("sv-SE"));

@@ -17,10 +17,9 @@
     "check:coverage": "node nam/scripts/check-coverage.cjs",
     "prepare:data": "node nam/scripts/prepare-test-files.cjs",
     "test:anh": "playwright test --project=anh",
-    "test:anh:attendance": "playwright test --project=anh anh/tests/attendance.spec.js",
-    "test:anh:onboarding": "playwright test --project=anh anh/tests/onboarding.spec.js",
-    "test:anh:offboarding": "playwright test --project=anh anh/tests/offboarding.spec.js",
-    "auth:save:anh": "node anh/scripts/save-auth.js"
+    "test:anh:attendance": "playwright test --project=anh Member01/Attendence",
+    "test:anh:onboarding": "playwright test --project=anh Member01/Onboarding",
+    "test:anh:offboarding": "playwright test --project=anh Member01/Offboarding"
   },
   "devDependencies": {
     "@playwright/test": "^1.64.1",

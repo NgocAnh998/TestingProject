@@ -66,7 +66,7 @@ module.exports = defineConfig({
     },
     {
       name: 'anh',
-      testDir: './anh/tests',
+      testDir: './Member01',
       testMatch: /.*\.spec\.js/,
     },
   ],

@@ -1,6 +1,6 @@
-const { test, expect } = require("./fixture");
-const { moLocUI, kiemTraTruongLocUI, kiemTraUngVienUI } = require("./helpers-ui");
-const { moTrang, dongDuLieu, cotTheoTen, bangCoCot, kiemTraTieuDe, kiemTraDanhSach, taiLaiTrang, moBoLoc } = require("./helpers");
+const { test, expect } = require("../Support/fixture");
+const { moLocUI, kiemTraTruongLocUI, kiemTraUngVienUI } = require("../Support/helpers-ui");
+const { moTrang, dongDuLieu, cotTheoTen, bangCoCot, kiemTraTieuDe, kiemTraDanhSach, taiLaiTrang, moBoLoc } = require("../Support/helpers");
 
 const tuKhoaKhongTonTai = "QA_NO_CANDIDATE_91744";
 
@@ -71,7 +71,7 @@ test("UI-ON-04 Tải lại hai trang Onboarding", async ({ page }) => {
 
 
 // 13 ca bổ sung từ Excel 60TC.
-const bs = require("./helpers-bo-sung");
+const bs = require("../Support/helpers-bo-sung");
 const cotTenON = /^(candidate( name)?|name)$/i;
 const cotDotON = /^recruitment$/i;
 
