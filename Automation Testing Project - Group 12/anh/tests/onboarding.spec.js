@@ -218,9 +218,10 @@ test("ON-13 Đối chiếu ứng viên với pipeline", async ({ page }) => {
   bs.can(a, "Candidate View có tên, Recruitment và Stage để đối chiếu độc lập");
   await moTrang(page, duongDanOnboarding.quyTrinh);
   const dot = await bs.tabTheoTen(page, "#tab_", a[1]);
-  const stage = dot.locator('[id^="onboarding_stage"]').filter({ has: page.locator(".oh-accordion-meta__title").getByText(a[2], { exact: true }) });
+  const stage = dot.locator('[id^="onboarding_stage"]').filter({ has: page.getByText(a[2], { exact: true }) });
   await expect(stage).toHaveCount(1);
-  await expect(stage.locator(".oh-profile__name").getByText(a[0], { exact: true }).first()).toBeVisible();
+  await moStageON(stage);
+  await expect(stage.getByText(a[0], { exact: true }).first()).toBeVisible();
 });
 
 async function cacStageON(page) {

@@ -147,7 +147,7 @@ test("AT-06 Lọc đúng ca làm", async ({ page }) => {
 });
 
 async function ngayLichSu(page) {
-  return (await bs.giaTriBang(page, [cotNgayAT])).map(d => d[0]).filter(v => /^\d{4}-\d{2}-\d{2}$/.test(v));
+  return (await bs.giaTriBang(page, [cotNgayAT])).map(d => d[0]);
 }
 
 async function locKhoangNgay(page, tu, den) {
@@ -174,7 +174,7 @@ async function kiemTraLocNgay(page, ngay) {
 
 test("AT-08 Lọc đúng một ngày", async ({ page }) => {
   await moLichSuAT(page);
-  const ds = await ngayLichSu(page);
+  const ds = (await ngayLichSu(page)).filter(v => /^\d{4}-\d{2}-\d{2}$/.test(v));
   bs.can(ds.length > 0, "ngày đối chứng dạng ISO");
   const loc = await locKhoangNgay(page, ds[0], ds[0]);
   await bs.apDungLoc(page, loc.panel);
@@ -183,7 +183,7 @@ test("AT-08 Lọc đúng một ngày", async ({ page }) => {
 
 test("AT-09 Loại ngày ngoài khoảng", async ({ page }) => {
   await moLichSuAT(page);
-  const ds = [...new Set(await ngayLichSu(page))].sort();
+  const ds = [...new Set((await ngayLichSu(page)).filter(v => /^\d{4}-\d{2}-\d{2}$/.test(v)))].sort();
   const i = ds.findIndex((d, i) => i + 1 < ds.length && Date.parse(ds[i+1]) - Date.parse(d) === 86400000);
   bs.can(i >= 0, "hai ngày liền kề có dữ liệu");
   const loc = await locKhoangNgay(page, ds[i+1], ds[i+1]);
@@ -194,7 +194,7 @@ test("AT-09 Loại ngày ngoài khoảng", async ({ page }) => {
 
 test("AT-10 Khoảng ngày đảo ngược", async ({ page }) => {
   await moLichSuAT(page);
-  const ds = [...new Set(await ngayLichSu(page))].sort();
+  const ds = [...new Set((await ngayLichSu(page)).filter(v => /^\d{4}-\d{2}-\d{2}$/.test(v)))].sort();
   bs.can(ds.length > 1, "hai ngày khác nhau");
   const loc = await locKhoangNgay(page, ds.at(-1), ds[0]);
   const invalid = await loc.from.evaluate(e => !e.checkValidity()) || await loc.to.evaluate(e => !e.checkValidity());
@@ -217,12 +217,25 @@ async function kiemTraThangAT(page, thang, soNgay) {
   await page.goto(duongDanChamCong.tongHop + "?view=daily");
   await expect(page.getByRole("heading", { name: /monthly attendance summary/i })).toBeVisible();
   const input = await bs.hienThi(page.locator('input[type="month"]'));
-  bs.can(input, "trường chọn tháng/năm dạng month trên Monthly Summary");
-  await bs.capNhat(page, async () => {
-    await input.fill(thang);
-    await input.press("Enter");
-  });
-  await expect(input).toHaveValue(thang);
+  if (input) {
+    await bs.capNhat(page, async () => {
+      await input.fill(thang);
+      await input.press("Enter");
+    });
+    await expect(input).toHaveValue(thang);
+  } else {
+    // Horilla v2 dùng Date Range trong Filter thay vì input month.
+    const panel = await moBoLoc(page);
+    const tu = await bs.truongLoc(panel, '#ms-from-date, input[name="from_date"]', "From Date");
+    const den = await bs.truongLoc(panel, '#ms-to-date, input[name="to_date"]', "To Date");
+    await expect(tu).toBeEditable();
+    await expect(den).toBeEditable();
+    await tu.fill(thang + "-01");
+    await den.fill(thang + "-" + soNgay);
+    await expect(tu).toHaveValue(thang + "-01");
+    await expect(den).toHaveValue(thang + "-" + soNgay);
+    await bs.apDungLoc(page, panel);
+  }
   const cot = page.getByRole("columnheader", { name: /^\d{1,2}\s+(Mon|Tue|Wed|Thu|Fri|Sat|Sun)$/i });
   await expect(cot).toHaveCount(soNgay);
   const labels = await cot.allTextContents();

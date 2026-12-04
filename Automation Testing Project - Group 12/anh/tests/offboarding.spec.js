@@ -229,7 +229,8 @@ test("OF-11 Hiển thị qua List và Card", async ({ page }) => {
   const vungCard = page.locator('[data-view="card"]:visible, .oh-kanban:visible, .oh-card-list:visible, .oh-card-container:visible');
   const active = card.locator("xpath=self::*[@aria-pressed='true' or @aria-selected='true' or contains(@class,'active')]");
   await expect.poll(async () => (await vungCard.count()) > 0 || (await active.count()) > 0).toBe(true);
-  const quyTrinh = await bs.canNut(page.getByText(a, { exact: true }), "quy trình trong Card");
+  const quyTrinh = page.getByText(a, { exact: true }).first();
+  await expect(quyTrinh).toBeVisible();
   const control = quyTrinh.locator("xpath=ancestor-or-self::*[@data-target or @hx-get][1]");
   bs.can(await control.count() === 1, "control mở chi tiết quy trình");
   const target = await control.getAttribute("data-target");
@@ -275,13 +276,13 @@ test("OF-14 Xóa tìm kiếm để khôi phục", async ({ page }) => {
 test("OF-15 Lọc theo stage", async ({ page }) => {
   await moQuyTrinhOF(page);
   const cot = [/^Stage$/i];
-  const ds = await docDongOF(page, cot);
-  const stages = [...new Set(ds.map(d => d.giaTri[0]).filter(Boolean))];
+  const ds = await bs.giaTriBang(page, cot, true);
+  const stages = [...new Set(ds.map(d => d[0]).filter(Boolean))];
   bs.can(stages.length >= 2, "hai stage có dữ liệu và cột Stage đọc được");
   const loc = await bs.boLoc(page, 'select[name="stage_id"], select[name="stage"]', /stage/i, stages[0]);
   await bs.apDungLoc(page, loc.panel);
   await expect.poll(async () => {
-    const sau = await bs.giaTriBang(page, cot);
+    const sau = await bs.giaTriBang(page, cot, true);
     return sau.length > 0 && sau.every(d => bs.chuanHoa(d[0]) === bs.chuanHoa(stages[0]));
   }).toBe(true);
 });

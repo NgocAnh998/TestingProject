@@ -28,7 +28,8 @@ function tenKhop(giaTri, tuKhoa) {
 }
 
 // Hỗ trợ cả bảng HTML và bảng sticky của Horilla; lấy cột theo tiêu đề.
-async function docBang(scope, cacCot) {
+async function docBang(scope, cacCot, tatCaBang = false) {
+  const tong = [];
   const bang = scope.locator("table:visible, [role=table]:visible, .oh-sticky-table__table:visible");
   for (const b of await bang.all()) {
     let tieuDe = b.getByRole("columnheader");
@@ -45,16 +46,22 @@ async function docBang(scope, cacCot) {
       if (!(await o.count())) o = d.locator(":scope > .oh-sticky-table__td, :scope > .oh-sticky-table__sd");
       if (await o.count() <= Math.max(...viTri)) continue;
       const giaTri = [];
-      for (const i of viTri) giaTri.push((await o.nth(i).innerText()).trim());
+      for (const i of viTri) {
+        const cell = o.nth(i);
+        const daChon = cell.locator("select option:checked");
+        if (await daChon.count() === 1) giaTri.push((await daChon.innerText()).trim());
+        else giaTri.push((await cell.innerText()).trim());
+      }
       ketQua.push({ dong: d, giaTri });
     }
-    return ketQua;
+    if (!tatCaBang) return ketQua;
+    tong.push(...ketQua);
   }
-  return [];
+  return tong;
 }
 
-async function giaTriBang(scope, cacCot) {
-  return (await docBang(scope, cacCot)).map(d => d.giaTri);
+async function giaTriBang(scope, cacCot, tatCaBang = false) {
+  return (await docBang(scope, cacCot, tatCaBang)).map(d => d.giaTri);
 }
 
 // Chờ request đọc dữ liệu được phát sinh sau hành động. Kết quả vẫn phải được
@@ -103,7 +110,7 @@ async function truongLoc(panel, selector, ten) {
 }
 
 async function apDungLoc(page, panel) {
-  const nut = await canNut(panel.locator("#filterSubmit, .filterButton, button[type=submit]").or(panel.getByRole("button", { name: /^(filter|apply)$/i })), "nút áp dụng bộ lọc");
+  const nut = await canNut(panel.locator("#ms-apply-filter, #filterSubmit, .filterButton, button[type=submit]").or(panel.getByRole("button", { name: /^(filter|apply|apply filters?)$/i })), "nút áp dụng bộ lọc");
   await capNhat(page, () => nut.click());
 }
 
@@ -144,7 +151,9 @@ async function moChiTiet(page, dong, selector) {
   const nut = await hienThi(dong.locator(selector));
   const trenDong = await dong.evaluate((el, sel) => el.matches(sel), selector);
   can(nut || trenDong, "control xem chi tiết đúng dòng");
-  await (nut || dong).click();
+  const ten = trenDong ? await hienThi(dong.locator(".oh-profile__name")) : null;
+  can(nut || ten, "control chi tiết hoặc tên nhân viên trong dòng");
+  await (nut || ten).click();
   const modal = page.locator('[role=dialog]:visible, .oh-modal--show:visible, .oh-modal.show:visible, .oh-modal[aria-hidden=false]:visible').last();
   await expect(modal).toBeVisible();
   return modal;
@@ -167,9 +176,35 @@ async function dongForm(modal) {
   await expect(modal).toBeHidden();
 }
 
+async function dienTruongBatBuocKhac(form) {
+  // Chỉ điền các trường bắt buộc trong form tạo mới, không gửi biểu mẫu.
+  const truong = form.modal.locator("form input[required], form select[required], form textarea[required]");
+  const name = await form.field.getAttribute("name");
+  for (const o of await truong.all()) {
+    if (await o.getAttribute("name") === name) continue;
+    if (await o.evaluate(el => !el.willValidate || el.validity.valid)) continue;
+    const tag = await o.evaluate(el => el.tagName.toLowerCase());
+    const type = await o.getAttribute("type");
+    // Không kích hoạt control có request riêng hay chức năng tự lưu.
+    can(!(await o.getAttribute("hx-post")) && !(await o.getAttribute("hx-put")) && !(await o.getAttribute("hx-get")), "trường bắt buộc có request riêng");
+    if (tag === "select") {
+      const option = o.locator('option:not([disabled]):not([value=""])').first();
+      can(await option.count() > 0, "có tùy chọn cho trường bắt buộc");
+      const nhan = (await option.innerText()).trim();
+      await chonLoc(o.page(), o, nhan);
+    } else if (await o.isVisible() && ["text", "search", null].includes(type)) {
+      await o.fill("QA validation only");
+    } else {
+      can(false, "không thể điền an toàn trường bắt buộc " + (await o.getAttribute("name")));
+    }
+    expect(await o.evaluate(el => el.validity.valid)).toBe(true);
+  }
+}
+
 async function tenRong(form) {
   // checkValidity() là kiểm tra HTML5, không gửi POST. Nếu form chỉ validate
   // phía server thì không thể xác minh an toàn trên demo chung.
+  await dienTruongBatBuocKhac(form);
   await form.field.fill("");
   const required = await form.field.evaluate(el => el.required && el.willValidate);
   can(required, "form không có validation HTML5 cho trường tên; không thử POST");
