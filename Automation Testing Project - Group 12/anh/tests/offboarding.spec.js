@@ -1,5 +1,5 @@
 const { test, expect } = require("@playwright/test");
-const { moTrang, dongDuLieu, cotTheoTen, bangCoCot, kiemTraNgayISO, canDuLieu } = require("./helpers");
+const { moTrang, dongDuLieu, cotTheoTen, bangCoCot, kiemTraNgayISO, canDuLieu, kiemTraTieuDe, kiemTraDanhSach, kiemTraKhongLoi, taiLaiTrang, moBoLoc, timOChucNang } = require("./helpers");
 
 async function cacBangNhanVien(page) {
   await moTrang(page, process.env.OFFBOARDING_EXIT_PROCESS_ROUTE || "/offboarding/offboarding-pipeline/");
@@ -76,4 +76,48 @@ test("OF-04 Khoảng báo trước đã kết thúc", async ({ page }) => {
   const daHet = duLieu.filter(([ngay]) => /^\d{4}-\d{2}-\d{2}$/.test(ngay) && ngay < homNay);
   canDuLieu(daHet.length, "hồ sơ có ngày kết thúc trong quá khứ");
   for (const [, trangThai] of daHet) expect(trangThai).toMatch(/notice period ended/i);
+});
+
+
+const duongDanNghiViec = process.env.OFFBOARDING_EXIT_PROCESS_ROUTE || "/offboarding/offboarding-pipeline/";
+
+test("UI-OF-01 Exit Process hiển thị và tải lại được", async ({ page }) => {
+  await moTrang(page, duongDanNghiViec);
+  await kiemTraTieuDe(page, /exit process|offboarding/i);
+  await kiemTraDanhSach(page);
+  await taiLaiTrang(page, duongDanNghiViec);
+  await kiemTraDanhSach(page);
+});
+
+test("UI-OF-02 Nhập và xóa từ khóa tìm kiếm", async ({ page }) => {
+  await moTrang(page, duongDanNghiViec);
+  const oTim = page.locator('input[placeholder*="search" i]:visible, input[name="search"]:visible, input[type="search"]:visible').first();
+  await expect(oTim).toBeEditable();
+  // Chỉ kiểm tra thao tác nhập/xóa và không lỗi, không khẳng định tính đúng của kết quả lọc.
+  await oTim.fill("QA_NO_EMPLOYEE_91744");
+  await oTim.press("Enter");
+  await expect(oTim).toHaveValue("QA_NO_EMPLOYEE_91744");
+  await kiemTraKhongLoi(page);
+  await oTim.fill("");
+  await oTim.press("Enter");
+  await expect(oTim).toHaveValue("");
+  await kiemTraDanhSach(page);
+});
+
+test("UI-OF-03 Thao tác chuyển List và Card", async ({ page }) => {
+  await moTrang(page, duongDanNghiViec);
+  await kiemTraDanhSach(page);
+  const nutCard = await timOChucNang(page, "Card");
+  const nutList = await timOChucNang(page, "List");
+  test.skip(!nutCard || !nutList, "Demo không cung cấp đủ hai nút List và Card");
+  await nutCard.click();
+  await kiemTraDanhSach(page);
+  await nutList.click();
+  await kiemTraDanhSach(page);
+});
+
+test("UI-OF-04 Mở bộ lọc Exit Process", async ({ page }) => {
+  await moTrang(page, duongDanNghiViec);
+  const bangLoc = await moBoLoc(page);
+  await expect(bangLoc.locator("input:visible, select:visible, textarea:visible").first()).toBeEnabled();
 });

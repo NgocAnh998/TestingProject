@@ -1,5 +1,5 @@
 const { test, expect } = require("@playwright/test");
-const { moTrang, dongDuLieu, cotTheoTen, bangCoCot, kiemTraNgayISO, canDuLieu } = require("./helpers");
+const { moTrang, dongDuLieu, cotTheoTen, bangCoCot, kiemTraNgayISO, canDuLieu, kiemTraTieuDe, kiemTraDanhSach, taiLaiTrang, moBoLoc, dongBoLoc } = require("./helpers");
 
 async function docCotLichSu(page, tenCot) {
   await moTrang(page, "/attendance/view-my-attendance/");
@@ -55,4 +55,56 @@ test("AT-14 Các ngày trong lịch liên tiếp", async ({ page }) => {
   expect(cacNgay.length).toBeLessThanOrEqual(31);
   // Cột đầu là ngày 1. Mỗi cột kế tiếp phải tăng đúng một ngày.
   cacNgay.forEach((ngay, viTri) => expect(ngay).toBe(viTri + 1));
+});
+
+
+// Kiểm tra giao diện bổ sung từ ZIP. Mã UI không trùng mã nghiệp vụ trong Excel.
+const duongDanChamCong = {
+  dashboard: "/attendance/dashboard/",
+  caNhan: "/attendance/view-my-attendance/",
+  tongHop: "/attendance/monthly-summary/"
+};
+
+test("UI-AT-01 Dashboard chấm công hiển thị", async ({ page }) => {
+  await moTrang(page, duongDanChamCong.dashboard);
+  await kiemTraTieuDe(page, /attendance|dashboard/i);
+});
+
+test("UI-AT-02 Danh sách và cột lịch sử chấm công", async ({ page }) => {
+  await moTrang(page, duongDanChamCong.caNhan);
+  await kiemTraDanhSach(page);
+  const bang = (await bangCoCot(page, /check.in/i)).first();
+  await expect(bang.getByRole("columnheader", { name: /date/i }).first()).toBeVisible();
+  await expect(bang.getByRole("columnheader", { name: /check.in/i }).first()).toBeVisible();
+  await expect(bang.getByRole("columnheader", { name: /check.out/i }).first()).toBeVisible();
+});
+
+test("UI-AT-03 Mở bộ lọc và kiểm tra trường lọc", async ({ page }) => {
+  await moTrang(page, duongDanChamCong.caNhan);
+  const bangLoc = await moBoLoc(page);
+  await expect(bangLoc).toContainText(/attendance date/i);
+  await expect(bangLoc).toContainText(/min hour|validated|ot approved/i);
+  await expect(bangLoc.locator("input:visible, select:visible, textarea:visible").first()).toBeEnabled();
+});
+
+test("UI-AT-04 Đóng bộ lọc chấm công", async ({ page }) => {
+  await moTrang(page, duongDanChamCong.caNhan);
+  const bangLoc = await moBoLoc(page);
+  await dongBoLoc(page, bangLoc);
+});
+
+test("UI-AT-05 Tải lại lịch sử chấm công", async ({ page }) => {
+  await moTrang(page, duongDanChamCong.caNhan);
+  await kiemTraDanhSach(page);
+  await taiLaiTrang(page, duongDanChamCong.caNhan);
+  await kiemTraDanhSach(page);
+});
+
+test("UI-AT-06 Monthly Summary hiển thị và tải lại được", async ({ page }) => {
+  await moTrang(page, duongDanChamCong.tongHop);
+  await kiemTraTieuDe(page, /^Monthly Attendance Summary$/i);
+  await kiemTraDanhSach(page);
+  await taiLaiTrang(page, duongDanChamCong.tongHop);
+  await kiemTraTieuDe(page, /^Monthly Attendance Summary$/i);
+  await kiemTraDanhSach(page);
 });
