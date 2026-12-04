@@ -43,7 +43,7 @@ Một số testcase kiểm tra control tùy chọn sẽ dùng test.skip() với 
 ## Chạy kiểm thử
 
 ~~~bash
-# Chạy toàn bộ 63 testcase của Ngọc Ánh
+# Chạy toàn bộ 12 ca tự động của Ngọc Ánh
 npm run test:anh
 
 # Chạy riêng từng module
@@ -58,17 +58,15 @@ npx playwright test --project=anh --list
 npm run report
 ~~~
 
-## Nguyên tắc kiểm thử
+## Đối chiếu với Excel
 
-- Dùng một worker vì các module chia sẻ tài khoản Admin của website demo.
-- Điều hướng trực tiếp đến trang cần kiểm thử, không cần tải Dashboard và rê chuột qua menu trước mỗi testcase.
-- Chấp nhận dữ liệu dạng bảng, danh sách, card/kanban hoặc trạng thái rỗng hợp lệ.
-- Chờ các bảng nạp bất đồng bộ trước khi kết luận trang không có dữ liệu.
-- Drawer Filter của Horilla vẫn nằm trong DOM khi đóng; kiểm tra trạng thái bằng class `oh-filter-panel--open`, không dùng `toBeHidden()`.
-- Daily Work Status là URL cũ; Horilla chuyển hướng đến Monthly Summary với `view=daily`, vì vậy AT21 kiểm tra chuyển hướng và chế độ Day-wise.
-- Không submit form tạo mới, xóa bản ghi, gửi email hoặc thay đổi trạng thái nghiệp vụ.
-- Khi website chuyển về trang đăng nhập hoặc chuyển sang URL khác, testcase cần báo rõ để phân biệt lỗi session/quyền với lỗi giao diện.
+Workbook phiên bản 2 có 88 ca. Cột **Cách chạy** đánh dấu 12 ca Playwright và 76 ca thủ công. Tên test trong báo cáo bắt đầu bằng mã ở cột **Mã ca**. Chạy riêng một ca từ thư mục chứa package.json:
 
-## Trạng thái xác nhận
+```bash
+npx playwright test --project=anh -g "OF-02"
+```
 
-Bản mở rộng hiện có 63 testcase và đã được kiểm tra cú pháp JavaScript. Cần chạy lại trên máy có session Admin hợp lệ để xác nhận kết quả thực tế; việc kiểm tra cú pháp không thay thế cho một lần chạy Playwright thành công.
+- Attendance đọc lịch sử của Admin và kiểm tra lịch Day-wise.
+- Onboarding dùng tên ứng viên đang hiển thị để tìm kiếm và khôi phục danh sách.
+- Offboarding đối chiếu ngày báo trước và số nhiệm vụ hoàn tất trên cùng dòng.
+- Chỉ ghi Đạt hoặc Không đạt sau khi kiểm tra kết quả chạy thật. Nếu thiếu dữ liệu tiên quyết hoặc phiên Admin hết hạn, ghi Bị chặn và lưu lý do. Ghi kết quả thực tế và minh chứng vào dòng tương ứng trong Excel.
