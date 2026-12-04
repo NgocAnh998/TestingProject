@@ -152,15 +152,15 @@ test("AT-04 Đối chiếu giờ vào trong chi tiết", async ({ page }) => {
   const mau = ds.find(d => d.giaTri.every(v => v && !["-", "None", "—"].includes(v)));
   bs.can(mau, "không có dòng đã check-in");
   const [ten, ngay, gio] = mau.giaTri;
-  // Hàng My Attendances có hx-get my-attendance-detail; bấm ô Employee.
-  const cell = mau.dong.getByText(ten, { exact: true }).first();
-  await expect(cell).toBeVisible();
-  await cell.click();
-  const detail = page.locator("#genericModal #detailViewContainer");
+  // Mở chi tiết từ control của chính dòng đã chọn, tránh nhấn chữ tên nếu
+  // click handler của phiên bản Horilla đang gắn trên dòng hoặc icon chi tiết.
+  const modal = await bs.moChiTiet(page, mau.dong,
+    '[hx-get*="my-attendance-detail"], [title*="view" i], [aria-label*="view" i]');
+  const detail = modal.locator("#detailViewContainer");
   await expect(detail).toBeVisible();
-  await expect(detail.getByText(ten, { exact: true }).first()).toBeVisible();
-  await expect(detail.getByText(ngay, { exact: true }).first()).toBeVisible();
-  await expect(detail.getByText(gio, { exact: true }).first()).toBeVisible();
+  await expect(detail).toContainText(ten);
+  await expect(detail).toContainText(ngay);
+  await expect(detail).toContainText(gio);
 });
 
 test("AT-06 Lọc đúng ca làm", async ({ page }) => {
