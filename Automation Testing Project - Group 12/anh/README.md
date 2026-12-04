@@ -1,72 +1,61 @@
 # Bộ kiểm thử Horilla của Ngọc Ánh
 
-Bộ kiểm thử Playwright tập trung vào ba module Attendance, Onboarding và Offboarding trên Horilla Demo, sử dụng tài khoản Admin.
+Sử dụng JavaScript + Playwright với tài khoản Admin của Horilla Demo. Giữ 12 ca nghiệp vụ trên main, tích hợp các tình huống giao diện từ bản ZIP anh_horilla_patched_v3 thành 14 ca bổ sung, không tạo/sửa/xóa dữ liệu nhân viên.
 
-## Phạm vi và số lượng testcase
+| Module | Nghiệp vụ (Excel v2) | UI bổ sung | Tổng tự động |
+|---|---:|---:|---:|
+| Attendance | 5 | 6 | 11 |
+| Onboarding | 3 | 4 | 7 |
+| Offboarding | 4 | 4 | 8 |
+| Tổng | 12 | 14 | 26 |
 
-| Module | Số testcase | Phạm vi chính |
-|---|---:|---|
-| Attendance | 21 | Dashboard, My Attendances, Monthly Summary, Attendances, Attendance Requests, Daily Work Status (kiểm tra redirect sang Day-wise), bộ lọc và tải lại |
-| Onboarding | 21 | Onboarding View, Candidate View, stage/pipeline, tìm kiếm, bộ lọc, chọn bản ghi và điều hướng |
-| Offboarding | 21 | Exit Process, tìm kiếm, bộ lọc, List/Card, menu Actions và điều hướng |
-| **Tổng** | **63** | **21 testcase cho mỗi module** |
+## Đối chiếu với 33 ca trong ZIP
 
-Các testcase tập trung vào điều hướng, nội dung, cấu trúc dữ liệu, trạng thái rỗng, tìm kiếm, bộ lọc, chế độ hiển thị và hành vi trình duyệt. Các thao tác có thể làm thay đổi dữ liệu như tạo/xóa quy trình, thêm nhân viên, gửi email hoặc cập nhật trạng thái không được submit trong bộ test này.
+Các mã cũ không có dấu gạch (AT01...) thuộc ZIP; các mã có tiền tố UI- là mã bổ sung mới, không dùng lại mã nghiệp vụ đã có. Những ca kiểm tra cùng mục tiêu được gom vào một ca có nhiều assertion. ON08 được thay bằng ba ca tìm kiếm nghiệp vụ đã có.
 
-Một số testcase kiểm tra control tùy chọn sẽ dùng test.skip() với lý do rõ ràng khi tài khoản hoặc giao diện hiện tại không cung cấp control đó.
+| Mã ZIP | Mã sau tích hợp |
+|---|---|
+| AT01–AT03 | UI-AT-01 |
+| AT04–AT06 | UI-AT-02 |
+| AT07, AT08, AT10 | UI-AT-03 |
+| AT09 | UI-AT-04 |
+| AT13 | UI-AT-05 |
+| AT11, AT12, AT14 | UI-AT-06 |
+| ON01–ON04 | UI-ON-01 |
+| ON05–ON07 | UI-ON-02 |
+| ON08 | ON-01, ON-02, ON-03 |
+| ON09 | UI-ON-03 |
+| ON10, ON11 | UI-ON-04 |
+| OF01, OF02, OF07, OF08 | UI-OF-01 |
+| OF03, OF04 | UI-OF-02 |
+| OF05 | UI-OF-03 |
+| OF06 | UI-OF-04 |
 
 ## Chuẩn bị
 
-1. Tại thư mục gốc dự án, cài thư viện và Chromium nếu chưa cài:
+Tại thư mục Automation Testing Project - Group 12:
 
-   ~~~bash
-   npm ci
-   npx playwright install chromium
-   ~~~
+~~~bash
+npm ci
+npx playwright install chromium
+npm run auth:save:anh
+~~~
 
-2. Tạo .env từ .env.example, bảo đảm có:
-
-   ~~~env
-   BASE_URL=https://hr.demo.horilla.com
-   ~~~
-
-3. Tạo hoặc cập nhật phiên Admin trên máy đang chạy test:
-
-   ~~~bash
-   npm run auth:save:anh
-   ~~~
-
-   Đăng nhập trong cửa sổ Chromium. Khi vào được Dashboard, quay lại Terminal và nhấn Enter để lưu phiên vào anh/playwright/.auth/user.json.
-
-   **Không commit hoặc chia sẻ file session.** Thư mục .auth đã được thêm vào .gitignore; sau khi clone/pull branch mới, hãy tạo lại session bằng lệnh trên.
+Tạo .env từ .env.example nếu chưa có. Đăng nhập Admin trong Chromium, quay lại Terminal và nhấn Enter để lưu phiên. Không commit file anh/playwright/.auth/user.json. Chỉ lưu lại khi phiên hết hạn hoặc file bị mất.
 
 ## Chạy kiểm thử
 
 ~~~bash
-# Chạy toàn bộ 12 ca tự động của Ngọc Ánh
 npm run test:anh
-
-# Chạy riêng từng module
 npm run test:anh:attendance
 npm run test:anh:onboarding
 npm run test:anh:offboarding
-
-# Liệt kê testcase mà chưa chạy
 npx playwright test --project=anh --list
-
-# Mở báo cáo HTML sau khi chạy
+npx playwright test --project=anh -g "^UI-" --headed
+npx playwright test --project=anh -g "AT-13" --headed
 npm run report
 ~~~
 
-## Đối chiếu với Excel
+## Ghi nhận kết quả
 
-Workbook phiên bản 2 có 88 ca. Cột **Cách chạy** đánh dấu 12 ca Playwright và 76 ca thủ công. Tên test trong báo cáo bắt đầu bằng mã ở cột **Mã ca**. Chạy riêng một ca từ thư mục chứa package.json:
-
-```bash
-npx playwright test --project=anh -g "OF-02"
-```
-
-- Attendance đọc lịch sử của Admin và kiểm tra lịch Day-wise.
-- Onboarding dùng tên ứng viên đang hiển thị để tìm kiếm và khôi phục danh sách.
-- Offboarding đối chiếu ngày báo trước và số nhiệm vụ hoàn tất trên cùng dòng.
-- Chỉ ghi Đạt hoặc Không đạt sau khi kiểm tra kết quả chạy thật. Nếu thiếu dữ liệu tiên quyết hoặc phiên Admin hết hạn, ghi Bị chặn và lưu lý do. Ghi kết quả thực tế và minh chứng vào dòng tương ứng trong Excel.
+Workbook Excel v2 hiện có 88 ca (12 Playwright, 76 thủ công) chưa được chỉnh sửa trong lần tích hợp code này. 14 ca UI là bộ bổ sung; dùng bảng ánh xạ trên để đối chiếu với ZIP. Không tự ghi kết quả PASS khi chưa chạy. Test bị chặn do thiếu dữ liệu hoặc control tùy chọn cần ghi rõ lý do. UI-OF-02 chỉ kiểm tra thao tác nhập/xóa, UI-OF-03 kiểm tra thao tác chuyển chế độ và danh sách còn hiển thị; không khẳng định tính đúng của thuật toán tìm kiếm hay chế độ xem. Bộ mới cần chạy thật với phiên Admin hợp lệ để xác nhận selector và kết quả.
