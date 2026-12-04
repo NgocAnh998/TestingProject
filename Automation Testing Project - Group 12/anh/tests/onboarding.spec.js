@@ -1,4 +1,5 @@
 const { test, expect } = require("@playwright/test");
+const { moLocUI, kiemTraTruongLocUI, kiemTraUngVienUI } = require("./helpers-ui");
 const { moTrang, dongDuLieu, cotTheoTen, bangCoCot, kiemTraTieuDe, kiemTraDanhSach, taiLaiTrang, moBoLoc } = require("./helpers");
 
 const tuKhoaKhongTonTai = "QA_NO_CANDIDATE_91744";
@@ -64,24 +65,24 @@ test("UI-ON-01 Hiển thị quy trình Onboarding", async ({ page }) => {
 
 test("UI-ON-02 Hiển thị danh sách và thông tin ứng viên", async ({ page }) => {
   await moTrang(page, duongDanOnboarding.ungVien);
-  await kiemTraDanhSach(page);
-  const bang = (await bangCoCot(page, /candidate|^name$/i)).first();
-  await expect(bang.getByRole("columnheader", { name: /^(candidate( name)?|name)$/i }).first()).toBeVisible();
+  await kiemTraUngVienUI(page);
 });
 
 test("UI-ON-03 Mở bộ lọc ứng viên", async ({ page }) => {
   await moTrang(page, duongDanOnboarding.ungVien);
-  const bangLoc = await moBoLoc(page);
-  await expect(bangLoc.locator("input:visible, select:visible, textarea:visible").first()).toBeEnabled();
+  const { panel } = await moLocUI(page);
+  await kiemTraTruongLocUI(panel);
 });
 
 test("UI-ON-04 Tải lại hai trang Onboarding", async ({ page }) => {
   // Kiểm tra cả Candidate View và Onboarding View.
   for (const duongDan of [duongDanOnboarding.ungVien, duongDanOnboarding.quyTrinh]) {
     await moTrang(page, duongDan);
-    await kiemTraDanhSach(page);
+    if (duongDan === duongDanOnboarding.ungVien) await kiemTraUngVienUI(page);
+    else await kiemTraDanhSach(page);
     await taiLaiTrang(page, duongDan);
-    await kiemTraDanhSach(page);
+    if (duongDan === duongDanOnboarding.ungVien) await kiemTraUngVienUI(page);
+    else await kiemTraDanhSach(page);
   }
 });
 

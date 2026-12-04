@@ -1,4 +1,5 @@
 const { test, expect } = require("@playwright/test");
+const { moLocUI, kiemTraTruongLocUI } = require("./helpers-ui");
 const { moTrang, dongDuLieu, cotTheoTen, bangCoCot, kiemTraNgayISO, canDuLieu, kiemTraTieuDe, kiemTraDanhSach, kiemTraKhongLoi, taiLaiTrang, moBoLoc, timOChucNang } = require("./helpers");
 
 async function cacBangNhanVien(page) {
@@ -118,8 +119,8 @@ test("UI-OF-03 Thao tác chuyển List và Card", async ({ page }) => {
 
 test("UI-OF-04 Mở bộ lọc Exit Process", async ({ page }) => {
   await moTrang(page, duongDanNghiViec);
-  const bangLoc = await moBoLoc(page);
-  await expect(bangLoc.locator("input:visible, select:visible, textarea:visible").first()).toBeEnabled();
+  const { panel } = await moLocUI(page);
+  await kiemTraTruongLocUI(panel);
 });
 
 
